@@ -1,0 +1,72 @@
+{
+	"visor.open": {
+		"subtitle": "spacecraft_suit.subtitle.visor.open",
+		"sounds": [
+			{
+				"name": "minecraft:random/fizz",
+				"volume": 0.28,
+				"pitch": 1.7
+			}
+		]
+	},
+	"visor.close": {
+		"subtitle": "spacecraft_suit.subtitle.visor.close",
+		"sounds": [
+			{
+				"name": "minecraft:random/fizz",
+				"volume": 0.2,
+				"pitch": 2.0
+			}
+		]
+	},
+	"nano.open": {
+		"subtitle": "spacecraft_suit.subtitle.nano.open",
+		"sounds": [
+			{
+				"name": "minecraft:block/iron_trapdoor/open1",
+				"volume": 0.45,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:block/iron_trapdoor/open2",
+				"volume": 0.45,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:block/iron_trapdoor/open3",
+				"volume": 0.45,
+				"pitch": 1.9
+			},
+			{
+				"name": "minecraft:block/iron_trapdoor/open4",
+				"volume": 0.45,
+				"pitch": 1.9
+			}
+		]
+	},
+	"nano.close": {
+		"subtitle": "spacecraft_suit.subtitle.nano.close",
+		"sounds": [
+			{
+				"name": "minecraft:block/iron_trapdoor/close1",
+				"volume": 0.45,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:block/iron_trapdoor/close2",
+				"volume": 0.45,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:block/iron_trapdoor/close3",
+				"volume": 0.45,
+				"pitch": 1.6
+			},
+			{
+				"name": "minecraft:block/iron_trapdoor/close4",
+				"volume": 0.45,
+				"pitch": 1.6
+			}
+		]
+	}
+}

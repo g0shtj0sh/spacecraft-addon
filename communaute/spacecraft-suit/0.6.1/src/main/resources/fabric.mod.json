@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_suit",
+	"version": "${version}",
+	"name": "SpaceCraft Suit",
+	"description": "Addon pour SpaceCraft : un onglet d'inventaire pour composer son scaphandre, pièce par pièce. Purement cosmétique.",
+	"license": "All-Rights-Reserved",
+	"icon": "assets/spacecraft_suit/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["fr.spacecraftsuit.SpaceCraftSuit"],
+		"client": ["fr.spacecraftsuit.client.SpaceCraftSuitClient"]
+	},
+	"mixins": [
+		{ "config": "spacecraft_suit.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": "~0.2.0"
+	}
+}

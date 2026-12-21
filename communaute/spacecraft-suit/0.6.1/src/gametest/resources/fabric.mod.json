@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_suit_test",
+	"version": "1.0.0",
+	"name": "SpaceCraft Suit (tests)",
+	"environment": "*",
+	"entrypoints": { "fabric-client-gametest": ["fr.spacecraftsuit.test.SuitClientTest"] },
+	"depends": { "spacecraft_suit": "*" }
+}

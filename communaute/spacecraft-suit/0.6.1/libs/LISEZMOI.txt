@@ -1,0 +1,2 @@
+Mettre ici spacecraft-0.2.0.jar (le mod d'Oxilac) avant de compiler.
+Il n'est pas inclus : il appartient a Oxilac.

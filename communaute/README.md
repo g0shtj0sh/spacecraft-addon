@@ -12,4 +12,4 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid√
 
 | Addon | Auteur | Derni√®re version | Licence |
 |---|---|---|---|
-| (aucun addon pour l'instant) | | | |
+| [SpaceCraft Suit](spacecraft-suit/) | Maxou | [0.6.1](spacecraft-suit/0.6.1/) | MIT |

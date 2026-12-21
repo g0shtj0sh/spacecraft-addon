@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "spacecraft_suit:block/suit_stand"
+	}
+}
