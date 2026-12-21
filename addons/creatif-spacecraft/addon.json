@@ -1,0 +1,36 @@
+{
+  "slug": "creatif-spacecraft",
+  "nom": "Creatif SpaceCraft",
+  "jar": "sc-creatif",
+  "categorie": "Construction",
+  "cote": "client-serveur",
+  "resume": "Des objets créatifs violets pour construire et tester vite : Blueprint créatif qui pose un plan en un clic, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis.",
+  "dependances": [
+    "SpaceCraft 0.2.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": true,
+  "captures": [
+    {
+      "fichier": "1-apercu-hologramme.webp",
+      "legende": "Aperçu en hologramme avant de poser un plan"
+    },
+    {
+      "fichier": "2-blocs-creatifs.webp",
+      "legende": "Blocs créatifs violets posés (batterie avancée, réacteurs)"
+    },
+    {
+      "fichier": "3-bibliotheque-de-plans.webp",
+      "legende": "La bibliothèque des plans du PC, avec aperçu 3D"
+    },
+    {
+      "fichier": "4-objets-violets.webp",
+      "legende": "Les objets créatifs dans l'inventaire"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "ordre": 3,
+  "sous_titre": "addon non officiel pour SpaceCraft",
+  "socle": true
+}

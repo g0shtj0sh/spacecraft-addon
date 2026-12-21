@@ -1,0 +1,793 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_east",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_east",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_north",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_north",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_south",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_south",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_west",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "down_west",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_down",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_down",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_north",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_north",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_south",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_south",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_up",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "east_up",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_down",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_down",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_east",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_east",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_up",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_up",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_west",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "north_west",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_down",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_down",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_east",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_east",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_up",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_up",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_west",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "south_west",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_east",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_east",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_north",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_north",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_south",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_south",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_west",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "up_west",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_down",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_down",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_north",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_north",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_south",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_south",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_up",
+        "paint": "none"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "complete|partial|damaged",
+        "orientation": "west_up",
+        "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
+      },
+      "apply": {
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "down_east"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "down_north"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "down_south"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "down_west"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "east_down"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "east_north"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 90,
+        "z": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "east_south"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 270,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "east_up"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "north_down"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "z": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "north_east"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "north_up"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame"
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "north_west"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "z": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "south_down"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "south_east"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "y": 180,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "south_up"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "south_west"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "y": 180,
+        "z": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "up_east"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "up_north"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "up_south"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "up_west"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "west_down"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "west_north"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 90,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "west_south"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "x": 270,
+        "z": 270
+      }
+    },
+    {
+      "when": {
+        "build_stage": "frame",
+        "orientation": "west_up"
+      },
+      "apply": {
+        "model": "spacecraft:block/armor_slope_2x1_tip_frame",
+        "y": 270
+      }
+    }
+  ]
+}

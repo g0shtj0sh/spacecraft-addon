@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "fr.scaddons.socle.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "SectionSnapshotMixin",
+    "ShipBlockAndTintGetterMixin",
+    "ShipMeshBuilderMixin",
+    "ClientProjectionsMixin",
+    "HologramMeshMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "spacecraft:block/template_armor_inv_corner",
+  "textures": {
+    "all": {
+      "sprite": "spacecraft:block/window_block",
+      "force_translucent": true
+    },
+    "particle": {
+      "sprite": "spacecraft:block/window_block",
+      "force_translucent": true
+    }
+  }
+}

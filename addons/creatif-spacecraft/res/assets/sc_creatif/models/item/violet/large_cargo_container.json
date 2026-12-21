@@ -1,0 +1,8 @@
+{
+  "parent": "spacecraft:block/large_cargo_container",
+  "textures": {
+    "front": "sc_creatif:block/violet/large_cargo_container_front",
+    "side": "sc_creatif:block/violet/large_cargo_container_side",
+    "top": "sc_creatif:block/violet/large_cargo_container_top"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/battery_item",
+  "textures": {
+    "casing": "sc_creatif:block/violet/battery_casing",
+    "common": "sc_creatif:block/violet/machine_parts",
+    "flank": "sc_creatif:block/violet/battery_flank",
+    "frame": "sc_creatif:block/violet/machine_frame",
+    "gauge": "sc_creatif:block/violet/battery_gauge",
+    "lid": "sc_creatif:block/violet/battery_lid",
+    "panel": "sc_creatif:block/violet/machine_panel",
+    "panel_port": "sc_creatif:block/violet/machine_panel_port",
+    "particle": "sc_creatif:block/violet/battery_flank",
+    "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_vent": "sc_creatif:block/violet/se_vent"
+  }
+}

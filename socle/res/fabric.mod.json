@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_addons_core",
+  "version": "0.3.1",
+  "name": "SpaceCraft Addons Core",
+  "description": "Base commune embarquée dans les addons SpaceCraft Painter et Creatif SpaceCraft : retient des « marques » sur les blocs (peinture, bloc créatif) à côté des blocs, sans rien changer aux blocs, états ni données de SpaceCraft. Pas un mod à installer seul. Addon non officiel pour SpaceCraft.",
+  "authors": [
+    "g0shtj0sh"
+  ],
+  "contact": {
+    "sources": "https://github.com/g0shtj0sh/spacecraft-addon"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "fr.scaddons.socle.Socle"
+    ],
+    "client": [
+      "fr.scaddons.socle.client.SocleClient"
+    ]
+  },
+  "mixins": [
+    "sc_addons_core.mixins.json",
+    {
+      "config": "sc_addons_core.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": "0.2.0"
+  }
+}

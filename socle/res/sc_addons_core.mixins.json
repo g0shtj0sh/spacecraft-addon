@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "fr.scaddons.socle.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "LevelChunkMixin",
+    "ShipBlockStorageMixin",
+    "ImportedBlockMixin",
+    "ShipEntityMixin",
+    "ShipAssemblerMixin",
+    "ShipDisassemblerMixin",
+    "MergeServiceMixin",
+    "SerializableChunkDataMixin",
+    "BlueprintDataAccess",
+    "BlueprintDataMixin",
+    "BlueprintFilesMixin",
+    "ProjectorBlockEntityMixin",
+    "BlueprintPrinterAccess",
+    "BlueprintPrinterLayoutMixin",
+    "ProjectionServiceMixin",
+    "ProjectionSyncMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

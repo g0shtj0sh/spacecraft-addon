@@ -1,0 +1,19 @@
+{
+  "parent": "spacecraft:block/large_reactor_item",
+  "textures": {
+    "particle": "sc_creatif:block/violet/large_reactor_cradle",
+    "common": "sc_creatif:block/violet/machine_parts",
+    "console": "sc_creatif:block/violet/large_reactor_console",
+    "cradle": "sc_creatif:block/violet/large_reactor_cradle",
+    "frame": "sc_creatif:block/violet/machine_frame",
+    "panel": "sc_creatif:block/violet/machine_panel",
+    "panel_port": "sc_creatif:block/violet/machine_panel_port",
+    "se_chrome": "sc_creatif:block/violet/se_chrome",
+    "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_grate": "sc_creatif:block/violet/se_grate",
+    "se_plate": "sc_creatif:block/violet/se_plate",
+    "se_port": "sc_creatif:block/violet/se_port",
+    "sphere": "sc_creatif:block/violet/large_reactor_sphere",
+    "uranium": "sc_creatif:block/violet/large_reactor_uranium"
+  }
+}

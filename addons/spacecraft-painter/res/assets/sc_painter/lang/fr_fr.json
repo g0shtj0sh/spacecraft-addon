@@ -1,0 +1,18 @@
+{
+  "item.sc_painter.paint_gun": "Pistolet de peinture",
+  "key.sc_painter.wheel": "Menu des couleurs (maintenir)",
+  "key.category.sc_painter.peinture": "SpaceCraft Painter",
+  "block.sc_painter.glass_slope_1x1": "Vitre en pente",
+  "block.sc_painter.glass_corner": "Vitre en coin",
+  "block.sc_painter.glass_inv_corner": "Vitre en coin inversé",
+  "block.sc_painter.glass_half_block": "Demi-vitre",
+  "block.sc_painter.glass_slope_2x1_base": "Vitre en pente 2×1 (base)",
+  "block.sc_painter.glass_slope_2x1_tip": "Vitre en pente 2×1 (pointe)",
+  "block.sc_painter.glass_corner_2x1_base": "Vitre en coin 2×1 (base)",
+  "block.sc_painter.glass_corner_2x1_tip": "Vitre en coin 2×1 (pointe)",
+  "block.sc_painter.glass_inv_corner_2x1_base": "Vitre en coin inversé 2×1 (base)",
+  "block.sc_painter.glass_inv_corner_2x1_tip": "Vitre en coin inversé 2×1 (pointe)",
+  "block.sc_painter.glass_sloped_corner": "Vitre en coin pentu",
+  "block.sc_painter.glass_inv_sloped_corner": "Vitre en coin pentu inversé",
+  "block.sc_painter.glass": "Vitre peinte"
+}

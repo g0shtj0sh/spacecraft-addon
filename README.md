@@ -1,0 +1,69 @@
+# SpaceCraft Addons
+
+Addons **non officiels** pour [SpaceCraft](https://spacecraftmc.fr), le mod Fabric d'Oxilac qui fait entrer
+l'ingénierie spatiale dans Minecraft. Code source ouvert, sous licence MIT.
+
+Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, support).
+
+> Ce dépôt n'est pas affilié à SpaceCraft. Le site officiel est [spacecraftmc.fr](https://spacecraftmc.fr).
+> Il ne contient **aucun** code, texture ni modèle de SpaceCraft (tous droits réservés à son auteur) :
+> les addons en dépendent, comme n'importe quel mod dépend d'un autre.
+> Les jars des Releases de SpaceCraft Painter et Creatif SpaceCraft contiennent des textures dérivées de SpaceCraft
+> (recolorées), avec l'accord d'Oxilac.
+
+## Les addons
+
+| Addon | Côté | Ce qu'il fait |
+|---|---|---|
+| [SpaceCraft Custom HUD](addons/spacecraft-custom-hud) | client | déplacer, agrandir, masquer les panneaux du HUD de SpaceCraft ; thème de couleurs |
+| [SpaceCraft Painter](addons/spacecraft-painter) | client + serveur | pistolet de peinture (16 couleurs) pour l'armure et les vitres ; vitres en 12 formes |
+| [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
+
+Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **SpaceCraft 0.2.0** et **Fabric API**.
+Chaque addon marche seul : rien d'autre à installer.
+
+## Installer
+1. Télécharge le jar de l'addon dans les [Releases](https://github.com/g0shtj0sh/spacecraft-addon/releases)
+   (ou sur le site).
+2. Mets-le dans le dossier `mods/` de ton instance SpaceCraft (et sur le serveur pour les addons « client + serveur »).
+3. Lance le jeu.
+
+SpaceCraft Painter et Creatif SpaceCraft ne changent rien à SpaceCraft (même empreinte que le mod seul) : tu peux les garder installés pour jouer sur le serveur officiel `play.spacecraftmc.fr`.
+Leurs fonctions marchent sur les serveurs qui les ont (ton monde solo, ton serveur à toi).
+
+## Compiler
+Il faut Java 25 (JDK), `curl`, `zip`, Python 3 et [uv](https://docs.astral.sh/uv/) (pour Pillow).
+
+```bash
+bash outils/recuperer-libs.sh                 # Minecraft 26.2, Fabric Loader et Fabric API dans libs/
+cp <ton instance>/mods/spacecraft-0.2.0.jar libs/
+uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0.jar
+bash outils/compiler.sh                       # tous les addons -> dist/
+bash outils/compiler.sh spacecraft-custom-hud            # ou un seul
+```
+
+`textures_derivees.py` fabrique sur ta machine les textures recolorées à partir de celles de SpaceCraft
+(blocs créatifs violets, vitre neutre). Elles ne sont pas rangées dans les sources : le script les recrée
+à partir de ton propre jar SpaceCraft. Textures dérivées de SpaceCraft, avec l'accord d'Oxilac.
+
+## Organisation
+```
+addons/<addon>/
+  addon.json     fiche lue par le site (nom, résumé, côté, captures)
+  README.md      présentation et utilisation
+  src/           code Java
+  res/           fabric.mod.json, mixins, modèles, langues, textures à nous
+  captures/      captures d'écran
+socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter et Creatif
+                 (jar-in-jar, compilé et ajouté par compiler.sh). Ce n'est pas un mod à installer.
+outils/          récupérer les bibliothèques, textures dérivées, compiler
+```
+
+## Versions
+Une Release par version d'addon, nommée `<addon>-v<version>` (exemple : `spacecraft-custom-hud-v0.3.0`), avec le jar.
+
+## Contribuer
+Idées, bugs : ouvre une issue, ou passe par la page Support du site. Les pull requests sont les bienvenues.
+
+## Licence
+Code et ressources de ce dépôt : [MIT](LICENSE). SpaceCraft reste la propriété de son auteur.

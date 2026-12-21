@@ -1,0 +1,18 @@
+{
+  "item.sc_painter.paint_gun": "Paint gun",
+  "key.sc_painter.wheel": "Color wheel (hold)",
+  "key.category.sc_painter.peinture": "SpaceCraft Painter",
+  "block.sc_painter.glass_slope_1x1": "Window slope",
+  "block.sc_painter.glass_corner": "Window corner",
+  "block.sc_painter.glass_inv_corner": "Window inverted corner",
+  "block.sc_painter.glass_half_block": "Window half block",
+  "block.sc_painter.glass_slope_2x1_base": "Window slope 2x1 (base)",
+  "block.sc_painter.glass_slope_2x1_tip": "Window slope 2x1 (tip)",
+  "block.sc_painter.glass_corner_2x1_base": "Window corner 2x1 (base)",
+  "block.sc_painter.glass_corner_2x1_tip": "Window corner 2x1 (tip)",
+  "block.sc_painter.glass_inv_corner_2x1_base": "Window inverted corner 2x1 (base)",
+  "block.sc_painter.glass_inv_corner_2x1_tip": "Window inverted corner 2x1 (tip)",
+  "block.sc_painter.glass_sloped_corner": "Window sloped corner",
+  "block.sc_painter.glass_inv_sloped_corner": "Window inverted sloped corner",
+  "block.sc_painter.glass": "Painted window"
+}

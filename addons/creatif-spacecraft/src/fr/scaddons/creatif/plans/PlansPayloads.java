@@ -1,0 +1,53 @@
+package fr.scaddons.creatif.plans;
+
+import fr.scaddons.creatif.Creatif;
+import io.netty.buffer.ByteBuf;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+
+/**
+ * Paquets de l'interface des plans (communs au client et au serveur).
+ * <ul>
+ *   <li>{@link Ouvrir} serveur -> client : ouvrir la bibliothèque (clic droit avec un Blueprint créatif vierge, sans vaisseau visé).</li>
+ *   <li>{@link Nommer} serveur -> client : un vaisseau est visé, demander un nom avant de le capturer.</li>
+ *   <li>{@link Capturer} client -> serveur : capturer ce vaisseau sous ce nom dans le plan en main.</li>
+ * </ul>
+ * Le chargement d'un plan du PC dans le plan en main passe par le paquet d'envoi de SpaceCraft lui-même
+ * (BlueprintUploadPayload), voir BlueprintTransferMixin.
+ */
+public final class PlansPayloads {
+    private PlansPayloads() {}
+
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(Creatif.MOD_ID, path);
+    }
+
+    public record Ouvrir() implements CustomPacketPayload {
+        public static final Type<Ouvrir> TYPE = new Type<>(id("plans_ouvrir"));
+        public static final StreamCodec<ByteBuf, Ouvrir> CODEC = StreamCodec.unit(new Ouvrir());
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record Nommer(int shipId, String suggestion) implements CustomPacketPayload {
+        public static final Type<Nommer> TYPE = new Type<>(id("plans_nommer"));
+        public static final StreamCodec<ByteBuf, Nommer> CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, Nommer::shipId, ByteBufCodecs.stringUtf8(64), Nommer::suggestion, Nommer::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record Capturer(int shipId, String name) implements CustomPacketPayload {
+        public static final Type<Capturer> TYPE = new Type<>(id("plans_capturer"));
+        public static final StreamCodec<ByteBuf, Capturer> CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, Capturer::shipId, ByteBufCodecs.stringUtf8(64), Capturer::name, Capturer::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public static void register() {
+        PayloadTypeRegistry.clientboundPlay().register(Ouvrir.TYPE, Ouvrir.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Nommer.TYPE, Nommer.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(Capturer.TYPE, Capturer.CODEC);
+    }
+}

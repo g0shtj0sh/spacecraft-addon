@@ -1,0 +1,13 @@
+{
+  "parent": "spacecraft:block/template_armor_slope_1x1",
+  "textures": {
+    "all": {
+      "sprite": "sc_painter:block/window_tinted",
+      "force_translucent": true
+    },
+    "particle": {
+      "sprite": "sc_painter:block/window_tinted",
+      "force_translucent": true
+    }
+  }
+}

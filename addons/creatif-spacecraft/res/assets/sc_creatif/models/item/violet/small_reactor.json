@@ -1,0 +1,20 @@
+{
+  "parent": "spacecraft:block/small_reactor_item",
+  "textures": {
+    "casing": "sc_creatif:block/violet/small_reactor_casing",
+    "common": "sc_creatif:block/violet/machine_parts",
+    "console": "sc_creatif:block/violet/small_reactor_console",
+    "frame": "sc_creatif:block/violet/machine_frame",
+    "panel": "sc_creatif:block/violet/machine_panel",
+    "panel_port": "sc_creatif:block/violet/machine_panel_port",
+    "particle": "sc_creatif:block/violet/small_reactor_casing",
+    "se_chrome": "sc_creatif:block/violet/se_chrome",
+    "se_copper": "sc_creatif:block/violet/se_copper",
+    "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_plate": "sc_creatif:block/violet/se_plate",
+    "se_port": "sc_creatif:block/violet/se_port",
+    "se_vent": "sc_creatif:block/violet/se_vent",
+    "uranium": "sc_creatif:block/violet/small_reactor_uranium",
+    "vessel": "sc_creatif:block/violet/small_reactor_vessel"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "fr.scaddons.hud.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GuiGraphicsMixin",
+    "GuiScreenMixin",
+    "HudPaletteMixin",
+    "ScreenMixin",
+    "ShortcutMarkerMixin",
+    "TabBarMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

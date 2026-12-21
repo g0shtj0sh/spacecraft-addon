@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "build_stage=complete": { "model": "sc_painter:block/window_tinted" },
+    "build_stage=damaged": { "model": "spacecraft:block/window_block_damaged" },
+    "build_stage=frame": { "model": "spacecraft:block/construction_frame" },
+    "build_stage=partial": { "model": "spacecraft:block/window_block_partial" }
+  }
+}

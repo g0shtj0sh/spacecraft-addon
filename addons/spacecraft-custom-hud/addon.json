@@ -1,0 +1,35 @@
+{
+  "slug": "spacecraft-custom-hud",
+  "nom": "SpaceCraft Custom HUD",
+  "jar": "sc-custom-hud",
+  "categorie": "Interface",
+  "cote": "client",
+  "resume": "Déplace, agrandis et masque chaque panneau du HUD de SpaceCraft, ajoute tes infos et change les couleurs de toutes ses interfaces.",
+  "dependances": [
+    "SpaceCraft 0.2.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": true,
+  "captures": [
+    {
+      "fichier": "1-mode-edition.webp",
+      "legende": "Le mode édition (F6) : liste des panneaux et de leurs lignes"
+    },
+    {
+      "fichier": "2-panneau-deplace.webp",
+      "legende": "Panneau SUIT déplacé, agrandi, avec position, direction et FPS ajoutés"
+    },
+    {
+      "fichier": "3-theme.webp",
+      "legende": "L'écran Thème : couleur d'accent, fond et opacité, aperçu en direct"
+    },
+    {
+      "fichier": "4-outil-de-build.webp",
+      "legende": "Les panneaux des outils en main se règlent aussi (outil de build)"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "ordre": 1,
+  "sous_titre": "addon non officiel pour SpaceCraft"
+}

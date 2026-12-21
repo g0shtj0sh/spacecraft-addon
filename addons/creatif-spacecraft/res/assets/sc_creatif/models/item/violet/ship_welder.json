@@ -1,0 +1,12 @@
+{
+  "parent": "spacecraft:block/ship_welder",
+  "textures": {
+    "down": "sc_creatif:block/violet/ship_welder_side",
+    "east": "sc_creatif:block/violet/ship_welder_side",
+    "north": "sc_creatif:block/violet/ship_welder_front",
+    "particle": "sc_creatif:block/violet/ship_welder_side",
+    "south": "sc_creatif:block/violet/ship_welder_back",
+    "up": "sc_creatif:block/violet/ship_welder_side",
+    "west": "sc_creatif:block/violet/ship_welder_side"
+  }
+}

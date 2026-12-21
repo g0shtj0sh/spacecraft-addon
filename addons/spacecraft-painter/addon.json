@@ -1,0 +1,36 @@
+{
+  "slug": "spacecraft-painter",
+  "nom": "SpaceCraft Painter",
+  "jar": "sc-painter",
+  "categorie": "Construction",
+  "cote": "client-serveur",
+  "resume": "Un pistolet de peinture pour colorer l'armure et teinter les vitres de SpaceCraft en 16 couleurs, au sol comme sur les vaisseaux, plus des vitres en 12 formes.",
+  "dependances": [
+    "SpaceCraft 0.2.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": true,
+  "captures": [
+    {
+      "fichier": "1-menu-radial.webp",
+      "legende": "Le menu radial des couleurs (Ctrl maintenu, pistolet en main)"
+    },
+    {
+      "fichier": "2-vitres-en-formes.webp",
+      "legende": "Les 12 vitres en formes, claires et teintées"
+    },
+    {
+      "fichier": "3-vitres-teintees.webp",
+      "legende": "Armure peinte et vitres teintées"
+    },
+    {
+      "fichier": "4-vaisseau-repeint.webp",
+      "legende": "Un vaisseau repeint en une commande"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "ordre": 2,
+  "sous_titre": "addon non officiel pour SpaceCraft",
+  "socle": true
+}
