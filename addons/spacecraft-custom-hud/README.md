@@ -11,6 +11,7 @@ ligne par ligne, et un thème change les couleurs de toutes les interfaces du mo
 ## Ce que ça fait
 - **Mode édition** (touche **F6**, ou `/hud`) : glisser un panneau = le déplacer, molette = changer sa taille,
   clic droit = le masquer ou le réafficher.
+  Un panneau peut être posé sur un autre ; recliquer au même endroit prend celui du dessous.
 - Panneaux pris en charge : combinaison (SUIT), vaisseau, siège, alertes, navigation spatiale, outil de build,
   soudeuse et meuleuse, projection, panneau de boutons, barre du siège, messages d'action, GPS, réticule d'orbite.
 - Lignes à cocher dans les panneaux SUIT, vaisseau et siège (les suivantes remontent).

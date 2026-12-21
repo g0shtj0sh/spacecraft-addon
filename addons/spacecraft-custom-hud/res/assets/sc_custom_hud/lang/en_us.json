@@ -52,7 +52,7 @@
  "sc_custom_hud.editor.save": "Save",
  "sc_custom_hud.editor.rename": "Panel title",
  "sc_custom_hud.editor.empty_panel": "(tick some info)",
- "sc_custom_hud.editor.hint": "Drag = move · Wheel = scale · Right click = hide · Esc = cancel · Enter = save",
+ "sc_custom_hud.editor.hint": "Drag = move · Click again = panel below · Wheel = scale · Right click = hide · Esc = cancel · Enter = save",
  "sc_custom_hud.theme.title": "INTERFACE THEME",
  "sc_custom_hud.theme.accent": "Accent colour",
  "sc_custom_hud.theme.background": "Panel background",
@@ -66,5 +66,6 @@
  "sc_custom_hud.theme.sample_button": "Button",
  "sc_custom_hud.theme.sample_button2": "Active",
  "sc_custom_hud.theme.sample_text": "A block screen",
- "sc_custom_hud.msg.reset": "SpaceCraft HUD reset (positions, lines, theme)."
+ "sc_custom_hud.msg.reset": "SpaceCraft HUD reset (positions, lines, theme).",
+ "sc_custom_hud.editor.next": "(click again = next)"
 }

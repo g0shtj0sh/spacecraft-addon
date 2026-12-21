@@ -52,7 +52,7 @@
  "sc_custom_hud.editor.save": "Enregistrer",
  "sc_custom_hud.editor.rename": "Titre du panneau",
  "sc_custom_hud.editor.empty_panel": "(cocher des infos)",
- "sc_custom_hud.editor.hint": "Glisser = déplacer · Molette = échelle · Clic droit = masquer · Échap = annuler · Entrée = enregistrer",
+ "sc_custom_hud.editor.hint": "Glisser = déplacer · Reclic = panneau dessous · Molette = échelle · Clic droit = masquer · Échap = annuler · Entrée = enregistrer",
  "sc_custom_hud.theme.title": "THÈME DES INTERFACES",
  "sc_custom_hud.theme.accent": "Couleur d'accent",
  "sc_custom_hud.theme.background": "Fond des panneaux",
@@ -66,5 +66,6 @@
  "sc_custom_hud.theme.sample_button": "Bouton",
  "sc_custom_hud.theme.sample_button2": "Actif",
  "sc_custom_hud.theme.sample_text": "Écran d'un bloc",
- "sc_custom_hud.msg.reset": "HUD SpaceCraft remis d'origine (positions, lignes, thème)."
+ "sc_custom_hud.msg.reset": "HUD SpaceCraft remis d'origine (positions, lignes, thème).",
+ "sc_custom_hud.editor.next": "(reclic = suivant)"
 }

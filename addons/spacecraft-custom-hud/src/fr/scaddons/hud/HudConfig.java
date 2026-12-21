@@ -19,6 +19,8 @@ import net.minecraft.client.Minecraft;
 
 /** Réglages d'un joueur (un profil par compte dans config/sc-custom-hud.json). */
 public final class HudConfig {
+    /** Format du fichier : absent = 0.3.0 ou avant. */
+    public int format = 2;
     public String accent = Theme.hex(Theme.DEF_ACCENT);
     public String fond = Theme.hex(Theme.DEF_BG);
     public int opacite = Theme.DEF_ALPHA;
@@ -29,6 +31,9 @@ public final class HudConfig {
     public static final class PanelCfg {
         /** false = position d'origine de SpaceCraft. */
         public boolean deplace;
+        /** Éléments « outil en main » posés à la souris (0.3.1) : x/y = place fixe à l'écran (voir HudWrap.place).
+         *  false = ancien réglage : décalage par rapport à la place de SpaceCraft, gardé tel quel jusqu'au prochain glisser. */
+        public boolean absolu;
         /** Panneaux SUIT/VAISSEAU/SIÈGE/INFOS : coin haut-gauche ; autres éléments : décalage. */
         public float x;
         public float y;
@@ -40,6 +45,7 @@ public final class HudConfig {
         PanelCfg copy() {
             PanelCfg c = new PanelCfg();
             c.deplace = deplace;
+            c.absolu = absolu;
             c.x = x;
             c.y = y;
             c.echelle = echelle;
@@ -104,6 +110,17 @@ public final class HudConfig {
         }
     }
 
+    /** Jusqu'à la 0.3.0, déplacer SUIT faisait remonter VAISSEAU et SIÈGE en haut de l'écran : on garde cette place chez ceux qui l'ont. */
+    private void reprise030() {
+        if (panneaux == null || panneaux.get("suit") == null || !panneaux.get("suit").deplace) return;
+        for (String id : List.of("ship", "seat")) {
+            PanelCfg c = panel(id);
+            if (c.deplace) continue;
+            c.deplace = true;
+            c.x = c.y = 6;
+        }
+    }
+
     public static void load() {
         HudConfig cfg = new HudConfig();
         try {
@@ -113,6 +130,7 @@ public final class HudConfig {
                 if (profiles.has(profile())) {
                     HudConfig read = GSON.fromJson(profiles.get(profile()), HudConfig.class);
                     if (read != null) cfg = read;
+                    if (read != null && !profiles.getAsJsonObject(profile()).has("format")) cfg.reprise030();
                 }
             }
         } catch (Exception e) {

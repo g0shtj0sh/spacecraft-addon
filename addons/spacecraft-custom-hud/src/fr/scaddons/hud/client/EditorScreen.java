@@ -45,8 +45,14 @@ public final class EditorScreen extends Screen {
 
     // glisser
     private @Nullable String dragId;
-    private double dragStartX, dragStartY;
-    private float cfgStartX, cfgStartY;
+    private double grabX, grabY;
+    private boolean dragMoved;
+    /** Le panneau saisi était déjà sélectionné : relâché sans bouger, il laisse la main au suivant de la superposition. */
+    private boolean dragAgain;
+
+    /** Place par défaut des panneaux non affichés et jamais déplacés : choisie une fois, puis figée (voir slot). */
+    private final java.util.Map<String, float[]> slots = new java.util.HashMap<>();
+    private int slotsW, slotsH;
 
     /** Zones cliquables du volet, refaites à chaque image. */
     private record Hit(int x0, int y0, int x1, int y1, Runnable action) {
@@ -88,6 +94,12 @@ public final class EditorScreen extends Screen {
     @Override
     protected void init() {
         this.toTheme = false;
+        this.dragId = null;
+        if (this.slotsW != this.width || this.slotsH != this.height) {
+            this.slots.clear();
+            this.slotsW = this.width;
+            this.slotsH = this.height;
+        }
         if (!this.sideChosen) {
             this.sideChosen = true;
             Panels.Def sd = this.selectedDef();
@@ -172,6 +184,8 @@ public final class EditorScreen extends Screen {
     private void resetLayout() {
         this.cfg().panneaux.clear();
         this.cfg().nouveaux.clear();
+        this.slots.clear();
+        this.dragId = null;
         this.select("suit");
     }
 
@@ -218,98 +232,129 @@ public final class EditorScreen extends Screen {
         g.text(this.font, th, hx, this.height - 12, LogicUi.TEXT, true);
     }
 
-    /** Rectangle d'un panneau à l'écran : dessiné, sinon fantôme (voir ghostLayout). */
+    /** Rectangle d'un panneau à l'écran : celui dessiné à l'instant, sinon celui du fantôme. */
     private Layout.@Nullable Rect rectOf(Panels.Def d) {
         Layout.Rect r = Layout.current(d.id());
-        if (r != null) return r;
-        return this.ghostLayout().get(d.id());
+        if (r == null) return this.ghostRect(d);
+        // s'il disparaît (alerte finie, clignotement), son fantôme reste là où il était
+        if (!this.cfg().peek(d.id()).deplace) {
+            Layout.Rect home = this.home(d, r);
+            if (home != null) this.slots.put(d.id(), new float[] {home.x(), home.y()});
+        }
+        return r;
     }
 
     private static final int GHOST_H = 32;
 
-    /** Place de tous les fantômes, en une passe : un élément « outil en main » va à sa vraie place (dernière boîte vue, sinon
-     *  place par défaut Panels.ghost, réglages appliqués comme en jeu) si elle ne cache ni un panneau affiché ni un autre
-     *  fantôme ; sinon, comme les panneaux à lignes absents, dans une pile sous le SUIT (colonnes à gauche). */
-    private java.util.Map<String, Layout.Rect> ghostLayout() {
-        java.util.Map<String, Layout.Rect> out = new java.util.LinkedHashMap<>();
-        java.util.List<Layout.Rect> taken = new java.util.ArrayList<>();
-        java.util.List<Panels.Def> all = Panels.all();
-        for (Panels.Def o : all) {
-            Layout.Rect shown = Layout.current(o.id());
-            if (shown != null) taken.add(shown);
+    /** Fantôme d'un panneau pas affiché. Posé par le joueur : exactement là, même sur un autre. Sinon : sa place par défaut. */
+    private Layout.@Nullable Rect ghostRect(Panels.Def d) {
+        float[] size = this.ghostSize(d);
+        if (size == null) return null;
+        HudConfig.PanelCfg c = this.cfg().peek(d.id());
+        float s = HudWrap.scale(c);
+        float bx = 6, by = 6;
+        if (!c.deplace) {
+            float[] slot = this.slot(d);
+            bx = slot[0];
+            by = slot[1];
+        } else if (d.kind() == Panels.Kind.MOVABLE) {
+            float[] real = this.realPlace(d);
+            bx = real[0];
+            by = real[1];
         }
-        java.util.List<Panels.Def> stack = new java.util.ArrayList<>();
-        for (Panels.Def o : all) {
-            if (Layout.current(o.id()) != null) continue;
-            HudConfig.PanelCfg c = this.cfg().peek(o.id());
-            float s = HudWrap.scale(c);
-            if (o.kind() == Panels.Kind.PANEL) {
-                if (c.deplace) {
-                    Layout.Rect g = new Layout.Rect(c.x, c.y, HudWrap.WIDTH * s, GHOST_H * s, -1);
-                    out.put(o.id(), g);
-                    taken.add(g);
-                } else {
-                    stack.add(o);
-                }
-            } else if (o.kind() == Panels.Kind.MOVABLE) {
-                Layout.Rect g = this.preferredGhost(o);
-                if (g != null && taken.stream().noneMatch(t -> overlap(g, t))) {
-                    out.put(o.id(), g);
-                    taken.add(g);
-                } else {
-                    stack.add(o);
-                }
+        return HudWrap.place(d, c, bx, by, size[0] * s, size[1] * s, this.width, this.height);
+    }
+
+    /** Taille d'un fantôme à l'échelle 1, ou null (un panneau « INFOS » est toujours dessiné, il n'a pas de fantôme). */
+    private float @Nullable [] ghostSize(Panels.Def d) {
+        if (d.kind() == Panels.Kind.PANEL) {
+            Layout.Rect r = Layout.last(d.id());
+            return new float[] {HudWrap.WIDTH, r == null ? GHOST_H : r.h() * HudWrap.WIDTH / r.w()};
+        }
+        if (d.kind() != Panels.Kind.MOVABLE) return null;
+        Layout.Rect base = Layout.base(d.id());
+        if (base != null) return Layout.recent(d.id()) ? new float[] {base.w(), base.h()} : new float[] {Math.max(base.w(), 60), Math.max(base.h(), 20)};
+        float[] g = Panels.ghost(d.id(), this.width, this.height);
+        return new float[] {g[2], g[3]};
+    }
+
+    /** Place d'origine d'un élément « outil en main » : dernière boîte vue, sinon place par défaut. */
+    private float[] realPlace(Panels.Def d) {
+        Layout.Rect base = Layout.base(d.id());
+        return base != null ? new float[] {base.x(), base.y()} : Panels.ghost(d.id(), this.width, this.height);
+    }
+
+    /** Place par défaut d'un fantôme jamais déplacé. L'anti-chevauchement ne sert qu'ici, et une seule fois : les places sont
+     *  ensuite figées, déplacer un panneau n'en fait bouger aucun autre. */
+    private float[] slot(Panels.Def d) {
+        if (!this.slots.containsKey(d.id())) this.assignSlots();
+        return this.slots.get(d.id());
+    }
+
+    private void assignSlots() {
+        List<Layout.Rect> taken = new ArrayList<>();
+        List<Panels.Def> missing = new ArrayList<>();
+        for (Panels.Def o : Panels.all()) {
+            float[] size = this.ghostSize(o), at = this.slots.get(o.id());
+            Layout.Rect shown = Layout.last(o.id());
+            if (shown != null) {
+                Layout.Rect home = this.home(o, shown);
+                if (home == null) continue;
+                taken.add(home);
+                if (size != null) this.slots.put(o.id(), new float[] {home.x(), home.y()});
+            } else if (at != null && size != null) taken.add(new Layout.Rect(at[0], at[1], size[0], size[1], -1));
+            else if (size != null) missing.add(o);
+        }
+        List<Panels.Def> stack = new ArrayList<>();
+        for (Panels.Def o : missing) {
+            float[] size = this.ghostSize(o);
+            float[] at = o.kind() == Panels.Kind.MOVABLE ? this.realPlace(o) : null;
+            Layout.Rect g = at == null ? null : new Layout.Rect(at[0], at[1], size[0], size[1], -1);
+            if (g != null && taken.stream().noneMatch(t -> overlap(g, t))) {
+                this.slots.put(o.id(), new float[] {g.x(), g.y()});
+                taken.add(g);
+            } else {
+                stack.add(o);
             }
         }
-        Layout.Rect suit = Layout.current("suit");
-        float top = suit != null && !this.cfg().peek("suit").deplace ? suit.bottom() + 6 : 6;
+        // les autres : pile sous le SUIT, en colonnes à gauche
+        Layout.Rect suit = Layout.last("suit");
+        float top = suit != null ? this.home(Panels.SUIT, suit).bottom() + 6 : 6;
         float x = 6, y = top;
         for (Panels.Def o : stack) {
-            HudConfig.PanelCfg c = this.cfg().peek(o.id());
-            float s = HudWrap.scale(c);
-            float h = GHOST_H * s, w = HudWrap.WIDTH * s;
+            float[] size = this.ghostSize(o);
             Layout.Rect slot = null;
             for (int guard = 0; guard < 200 && slot == null; guard++) {
-                if (y + h > this.height - 20 && y > top) {
+                if (y + size[1] > this.height - 20 && y > top) {
                     x += HudWrap.WIDTH + 6;
                     y = top;
                 }
-                Layout.Rect cand = new Layout.Rect(x, y, w, h, -1);
+                Layout.Rect cand = new Layout.Rect(x, y, size[0], size[1], -1);
                 Layout.Rect hit = null;
                 for (Layout.Rect t : taken) if (overlap(cand, t)) { hit = t; break; }
                 if (hit == null) slot = cand;
                 else y = hit.bottom() + 4;
             }
-            if (slot == null) slot = new Layout.Rect(x, y, w, h, -1);
+            if (slot == null) slot = new Layout.Rect(x, y, size[0], size[1], -1);
             taken.add(slot);
             y = slot.bottom() + 4;
-            if (o.kind() == Panels.Kind.MOVABLE && c.deplace) slot = new Layout.Rect(slot.x() + c.x, slot.y() + c.y, w, h, -1);
-            out.put(o.id(), slot);
+            this.slots.put(o.id(), new float[] {slot.x(), slot.y()});
         }
-        return out;
     }
 
-    /** Vraie place d'un élément « outil en main » absent : dernière boîte vue, sinon place par défaut ; réglages appliqués. */
-    private Layout.@Nullable Rect preferredGhost(Panels.Def d) {
-        Layout.Rect base = Layout.base(d.id());
-        float bx, by, bw, bh;
-        if (base != null) {
-            bx = base.x();
-            by = base.y();
-            bw = Math.max(base.w(), 60);
-            bh = Math.max(base.h(), 20);
-        } else {
-            float[] gh = Panels.ghost(d.id(), this.width, this.height);
-            if (gh == null) return null;
-            bx = gh[0];
-            by = gh[1];
-            bw = gh[2];
-            bh = gh[3];
-        }
-        HudConfig.PanelCfg c = this.cfg().peek(d.id());
-        float s = HudWrap.scale(c);
-        float dx = c.deplace ? c.x : 0, dy = c.deplace ? c.y : 0;
-        return new Layout.Rect(bx + dx, by + dy, bw * s, bh * s, -1);
+    /** Place d'origine d'un panneau affiché, où que le joueur l'ait mis : les places par défaut n'en dépendent jamais. */
+    private Layout.@Nullable Rect home(Panels.Def d, Layout.Rect shown) {
+        if (d.kind() == Panels.Kind.MOVABLE) return Layout.base(d.id());
+        if (d.kind() == Panels.Kind.CUSTOM) return this.cfg().peek(d.id()).deplace ? null : shown;
+        float h = shown.h() * HudWrap.WIDTH / shown.w();
+        Layout.Rect suit = d == Panels.SUIT ? null : Layout.last("suit");
+        float y = suit == null ? 6 : 6 + suit.h() * HudWrap.WIDTH / suit.w() + 4;
+        return new Layout.Rect(6, y, HudWrap.WIDTH, h, -1);
+    }
+
+    /** Panneau dessiné au-dessus des autres : celui qui est saisi, sinon le sélectionné. */
+    public boolean isRaised(String id) {
+        return id.equals(this.dragId != null ? this.dragId : this.selected);
     }
 
     private static boolean overlap(Layout.Rect a, Layout.Rect b) {
@@ -317,39 +362,58 @@ public final class EditorScreen extends Screen {
     }
 
     private void extractFrames(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+        Panels.Def raised = null;
+        List<Panels.Def> under = this.inSide(mouseX, mouseY) ? List.of() : this.panelsAt(mouseX, mouseY);
+        Panels.Def target = this.dragId != null ? Panels.byId(this.dragId) : this.pick(under);
         for (Panels.Def d : Panels.all()) {
             if (!d.movable()) continue;
-            Layout.Rect r = this.rectOf(d);
-            if (r == null) continue;
-            HudConfig.PanelCfg c = this.cfg().peek(d.id());
-            boolean ghost = r.frame() < 0;
-            boolean sel = d.id().equals(this.selected);
-            boolean hover = r.contains(mouseX, mouseY);
-            int x0 = (int) Math.floor(r.x()), y0 = (int) Math.floor(r.y()), x1 = (int) Math.ceil(r.x() + r.w()), y1 = (int) Math.ceil(r.y() + r.h());
-            if (ghost) {
-                float s = HudWrap.scale(c);
-                g.pose().pushMatrix();
-                g.pose().translate(r.x(), r.y());
-                g.pose().scale(s);
-                int gw = Math.round(r.w() / s), gh = Math.round(r.h() / s);
-                HudWrap.frame(g, this.font, 0, 0, gw, gh, Component.literal(this.font.plainSubstrByWidth(Panels.name(d), gw - 10)));
-                if (gh >= 26) {
-                    g.text(this.font, Component.translatable(K + "inactive"), 5, 17, LogicUi.TEXT_DIM, false);
-                }
-                g.pose().popMatrix();
-            }
-            if (c.masque) g.fill(x0, y0, x1, y1, 0x70E5583F);
-            int color = sel ? LogicUi.AMBER : (hover ? 0xFFFFFFFF : 0xA0FFFFFF);
-            g.outline(x0 - 1, y0 - 1, x1 - x0 + 2, y1 - y0 + 2, color);
-            if (sel) g.outline(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4, color);
-            if (ghost || (d.kind() == Panels.Kind.PANEL && !sel && !hover && !c.masque)) continue;
-            String label = Panels.name(d) + (c.masque ? " · " + Component.translatable(K + "hidden").getString() : "")
-                + (Math.abs(HudWrap.scale(c) - 1F) > 0.01F ? String.format(" · x%.1f", HudWrap.scale(c)) : "");
-            int ly = y0 - 11 < 0 ? y1 + 3 : y0 - 11;
-            int lw = this.font.width(label);
-            g.fill(x0 - 1, ly - 1, x0 + lw + 3, ly + 9, 0xC0000000);
-            g.text(this.font, label, x0 + 1, ly, sel ? LogicUi.AMBER : LogicUi.TEXT, false);
+            if (this.isRaised(d.id())) raised = d;
+            else this.extractFrame(g, d, d.equals(target), "");
         }
+        HudWrap.drawOnTop(g);
+        if (raised == null) return;
+        String more = "";
+        if (this.dragId == null && under.size() > 1 && raised.equals(target)) {
+            more = " · " + (under.indexOf(raised) + 1) + "/" + under.size() + " " + Component.translatable(K + "next").getString();
+        }
+        this.extractFrame(g, raised, raised.equals(target), more);
+    }
+
+    private void extractFrame(GuiGraphicsExtractor g, Panels.Def d, boolean hover, String more) {
+        Layout.Rect r = this.rectOf(d);
+        if (r == null) return;
+        HudConfig.PanelCfg c = this.cfg().peek(d.id());
+        boolean ghost = this.isGhost(d);
+        boolean sel = d.id().equals(this.selected);
+        int x0 = (int) Math.floor(r.x()), y0 = (int) Math.floor(r.y()), x1 = (int) Math.ceil(r.x() + r.w()), y1 = (int) Math.ceil(r.y() + r.h());
+        if (ghost) {
+            float s = HudWrap.scale(c);
+            g.pose().pushMatrix();
+            g.pose().translate(r.x(), r.y());
+            g.pose().scale(s);
+            int gw = Math.round(r.w() / s), gh = Math.round(r.h() / s);
+            HudWrap.frame(g, this.font, 0, 0, gw, gh, Component.literal(this.font.plainSubstrByWidth(Panels.name(d), gw - 10)));
+            if (gh >= 26) {
+                g.text(this.font, Component.translatable(K + "inactive"), 5, 17, LogicUi.TEXT_DIM, false);
+            }
+            g.pose().popMatrix();
+        }
+        if (c.masque) g.fill(x0, y0, x1, y1, 0x70E5583F);
+        int color = sel ? LogicUi.AMBER : (hover ? 0xFFFFFFFF : 0xA0FFFFFF);
+        g.outline(x0 - 1, y0 - 1, x1 - x0 + 2, y1 - y0 + 2, color);
+        if (sel) g.outline(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4, color);
+        if (more.isEmpty() && (ghost || (d.kind() == Panels.Kind.PANEL && !sel && !hover && !c.masque))) return;
+        String label = Panels.name(d) + (c.masque ? " · " + Component.translatable(K + "hidden").getString() : "")
+            + (Math.abs(HudWrap.scale(c) - 1F) > 0.01F ? String.format(" · x%.1f", HudWrap.scale(c)) : "") + more;
+        int ly = y0 - 11 < 0 ? y1 + 3 : y0 - 11;
+        int lw = this.font.width(label);
+        int lx = Math.max(1, Math.min(x0, this.width - lw - 4));
+        g.fill(lx - 1, ly - 1, lx + lw + 3, ly + 9, 0xC0000000);
+        g.text(this.font, label, lx + 1, ly, sel ? LogicUi.AMBER : LogicUi.TEXT, false);
+    }
+
+    private boolean isGhost(Panels.Def d) {
+        return Layout.current(d.id()) == null && !Layout.recent(d.id());
     }
 
     private void extractSide(GuiGraphicsExtractor g, int mouseX, int mouseY) {
@@ -398,6 +462,7 @@ public final class EditorScreen extends Screen {
                     this.smallButton(g, x + w - bw, y, back, mouseX, mouseY, top, bottom, () -> {
                         HudConfig.PanelCfg pc = c(d.id());
                         pc.deplace = false;
+                        pc.absolu = false;
                         pc.x = pc.y = 0;
                         pc.echelle = 1F;
                     });
@@ -483,11 +548,7 @@ public final class EditorScreen extends Screen {
         HudConfig.PanelCfg c = this.c(d.id());
         if (!c.deplace && d.kind() != Panels.Kind.MOVABLE) {
             Layout.Rect r = this.rectOf(d);
-            if (r != null) {
-                c.deplace = true;
-                c.x = r.x();
-                c.y = r.y();
-            }
+            if (r != null) HudWrap.moveTo(d, c, r.x(), r.y(), r.w(), r.h(), this.width, this.height);
         }
         c.echelle = Math.round(Math.max(0.5F, Math.min(3F, HudWrap.scale(c) + delta)) * 10F) / 10F;
     }
@@ -499,20 +560,24 @@ public final class EditorScreen extends Screen {
         return mx >= sx && mx < sx + SIDE_W && my >= PAD && my < this.height - PAD;
     }
 
-    private Panels.@Nullable Def panelAt(double mx, double my) {
-        List<Panels.Def> all = Panels.all();
-        Panels.Def sel = this.selectedDef();
-        if (sel != null && sel.movable()) {
-            Layout.Rect r = this.rectOf(sel);
-            if (r != null && r.contains(mx, my)) return sel;
-        }
-        for (int i = all.size() - 1; i >= 0; i--) {
-            Panels.Def d = all.get(i);
+    /** Tous les panneaux sous ce point, du dessus vers le dessous (ordre du jeu, fantômes par-dessus), sélection ignorée. */
+    private List<Panels.Def> panelsAt(double mx, double my) {
+        List<Panels.Def> shown = new ArrayList<>(), ghosts = new ArrayList<>();
+        for (Panels.Def d : Panels.all()) {
             if (!d.movable()) continue;
             Layout.Rect r = this.rectOf(d);
-            if (r != null && r.contains(mx, my)) return d;
+            if (r != null && r.contains(mx, my)) (this.isGhost(d) ? ghosts : shown).add(d);
         }
-        return null;
+        shown.sort(java.util.Comparator.comparingInt(d -> Layout.order(d.id())));
+        shown.addAll(ghosts);
+        java.util.Collections.reverse(shown);
+        return shown;
+    }
+
+    /** Panneau visé dans une superposition : celui déjà sélectionné s'il en fait partie, sinon celui du dessus. */
+    private Panels.@Nullable Def pick(List<Panels.Def> under) {
+        for (Panels.Def d : under) if (d.id().equals(this.selected)) return d;
+        return under.isEmpty() ? null : under.get(0);
     }
 
     @Override
@@ -530,8 +595,10 @@ public final class EditorScreen extends Screen {
             }
             return true;
         }
-        Panels.Def d = this.panelAt(mx, my);
+        if (this.dragId != null) return true; // un panneau est saisi : la cible ne change pas avant le relâchement
+        Panels.Def d = this.pick(this.panelsAt(mx, my));
         if (d == null) return false;
+        boolean again = d.id().equals(this.selected);
         this.select(d.id());
         if (event.button() == 1) {
             HudConfig.PanelCfg c = this.c(d.id());
@@ -539,17 +606,12 @@ public final class EditorScreen extends Screen {
             return true;
         }
         if (event.button() == 0) {
-            HudConfig.PanelCfg c = this.c(d.id());
             Layout.Rect r = this.rectOf(d);
-            if (d.kind() != Panels.Kind.MOVABLE && !c.deplace && r != null) {
-                c.x = r.x();
-                c.y = r.y();
-            }
             this.dragId = d.id();
-            this.dragStartX = mx;
-            this.dragStartY = my;
-            this.cfgStartX = c.x;
-            this.cfgStartY = c.y;
+            this.dragMoved = false;
+            this.dragAgain = again;
+            this.grabX = mx - r.x();
+            this.grabY = my - r.y();
             return true;
         }
         return false;
@@ -557,36 +619,43 @@ public final class EditorScreen extends Screen {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-        if (this.dragId != null) {
-            HudConfig.PanelCfg c = this.c(this.dragId);
-            float nx = Math.round(this.cfgStartX + (float) (event.x() - this.dragStartX));
-            float ny = Math.round(this.cfgStartY + (float) (event.y() - this.dragStartY));
-            if (c.deplace || nx != this.cfgStartX || ny != this.cfgStartY) {
-                c.deplace = true;
-                c.x = nx;
-                c.y = ny;
-            }
-            return true;
-        }
-        return super.mouseDragged(event, dx, dy);
+        if (this.dragId == null) return super.mouseDragged(event, dx, dy);
+        Panels.Def d = Panels.byId(this.dragId);
+        Layout.Rect r = d == null ? null : this.rectOf(d);
+        if (r == null) return true;
+        float left = Math.round(event.x() - this.grabX), top = Math.round(event.y() - this.grabY);
+        if (!this.dragMoved && Math.abs(left - r.x()) < 1 && Math.abs(top - r.y()) < 1) return true;
+        this.dragMoved = true;
+        HudWrap.moveTo(d, this.c(d.id()), left, top, r.w(), r.h(), this.width, this.height);
+        return true;
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (this.dragId != null) {
-            this.dragId = null;
-            return true;
+        if (this.dragId == null) return super.mouseReleased(event);
+        if (event.button() != 0) return true;
+        String id = this.dragId;
+        this.dragId = null;
+        if (!this.dragMoved && this.dragAgain) {
+            // clic répété sans bouger : panneau suivant de la superposition
+            List<Panels.Def> under = this.panelsAt(event.x(), event.y());
+            for (int i = 0; i < under.size(); i++) {
+                if (under.get(i).id().equals(id)) {
+                    this.select(under.get((i + 1) % under.size()).id());
+                    break;
+                }
+            }
         }
-        return super.mouseReleased(event);
+        return true;
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
-        if (this.inSide(mx, my)) {
+        if (this.dragId == null && this.inSide(mx, my)) {
             this.scroll = Math.max(0, this.scroll - (int) Math.signum(sy) * ROW * 2);
             return true;
         }
-        Panels.Def d = this.panelAt(mx, my);
+        Panels.Def d = this.dragId != null ? Panels.byId(this.dragId) : this.pick(this.panelsAt(mx, my));
         if (d != null) {
             this.select(d.id());
             this.rescale(d, sy > 0 ? 0.1F : -0.1F);

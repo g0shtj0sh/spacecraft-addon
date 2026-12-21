@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -13,6 +14,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
@@ -37,6 +39,7 @@ public final class HudWrap {
         HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath("sc_custom_hud", "frame_start"), (g, dt) -> {
             ThemeCtx.reset();
             Layout.newFrame();
+            onTop = null;
         });
         int ok = 0;
         for (Panels.Def def : Panels.BUILTIN) {
@@ -99,6 +102,28 @@ public final class HudWrap {
     private static void render(GuiGraphicsExtractor g, DeltaTracker dt, Panels.Def def, HudElement orig) {
         HudConfig.PanelCfg cfg = HudConfig.get().peek(def.id());
         if (cfg.masque && !editing()) return;
+        Layout.touch(def.id());
+        if (def.movable() && raised(def.id())) {
+            onTop = top -> renderNow(top, dt, def, orig, HudConfig.get().peek(def.id())); // réglage relu : il vient peut-être de changer
+            return;
+        }
+        renderNow(g, dt, def, orig, cfg);
+    }
+
+    /** Éditeur : panneau sélectionné ou saisi, dessiné par l'éditeur après tous les autres (au-dessus). */
+    private static Consumer<GuiGraphicsExtractor> onTop;
+
+    private static boolean raised(String id) {
+        return Minecraft.getInstance().gui.screen() instanceof EditorScreen e && e.isRaised(id);
+    }
+
+    public static void drawOnTop(GuiGraphicsExtractor g) {
+        Consumer<GuiGraphicsExtractor> r = onTop;
+        onTop = null;
+        if (r != null) r.accept(g);
+    }
+
+    private static void renderNow(GuiGraphicsExtractor g, DeltaTracker dt, Panels.Def def, HudElement orig, HudConfig.PanelCfg cfg) {
         // marqueurs GPS : couleur = type d'émetteur (Balise orange, Antenne cyan) -> jamais retouchée par le thème
         if (def.kind() == Panels.Kind.HIDE_ONLY && "gps".equals(def.id())) {
             orig.extractRenderState(g, dt);
@@ -216,10 +241,11 @@ public final class HudWrap {
     /** SpaceCraft empile VAISSEAU/SIÈGE sous SUIT : on suit la vraie hauteur de SUIT (lignes masquées, échelle). */
     private static float stackedY(float original) {
         HudConfig.PanelCfg suit = HudConfig.get().peek("suit");
-        if (suit.deplace) return 6;
         if (suit.masque && !editing()) return 6;
         Layout.Rect r = Layout.current("suit");
-        return r != null ? r.bottom() + 4 : 6;
+        if (r == null) return 6;
+        // SUIT posé ailleurs par le joueur : les autres ne bougent pas, sa place d'origine reste comptée
+        return suit.deplace ? 6 + r.h() / scale(suit) + 4 : r.bottom() + 4;
     }
 
     private static String rowId(Panels.Def def, Component c) {
@@ -265,24 +291,79 @@ public final class HudWrap {
     // ---------- autres éléments (déplacer + échelle) ----------
 
     private static void renderMovable(GuiGraphicsExtractor g, DeltaTracker dt, Panels.Def def, HudElement orig, HudConfig.PanelCfg cfg) {
-        Layout.Rect base = Layout.base(def.id());
-        float dx = cfg.deplace ? cfg.x : 0, dy = cfg.deplace ? cfg.y : 0, s = scale(cfg);
-        float ax = base != null ? base.x() : 0, ay = base != null ? base.y() : 0;
-        g.pose().pushMatrix();
+        float s = scale(cfg);
+        if (!cfg.deplace && s == 1F) {
+            Bounds.start();
+            boolean any = false;
+            try {
+                orig.extractRenderState(g, dt);
+            } finally {
+                any = Bounds.stop();
+            }
+            if (any) {
+                float w = Bounds.maxX() - Bounds.minX(), h = Bounds.maxY() - Bounds.minY();
+                Layout.base(def.id(), Bounds.minX(), Bounds.minY(), w, h);
+                Layout.drawn(def.id(), Bounds.minX(), Bounds.minY(), w, h);
+            }
+            return;
+        }
+        // boîte d'origine mesurée à cette image même (dessin à blanc) : aucun retard quand le contenu change de taille
         Bounds.start();
+        boolean any = false;
         try {
-            g.pose().translate(dx + ax, dy + ay);
+            orig.extractRenderState(new GuiGraphicsExtractor(Minecraft.getInstance(), new GuiRenderState(), 0, 0), dt);
+        } finally {
+            any = Bounds.stop();
+        }
+        if (!any) return;
+        float bx = Bounds.minX(), by = Bounds.minY(), w = Bounds.maxX() - bx, h = Bounds.maxY() - by;
+        Layout.base(def.id(), bx, by, w, h);
+        Layout.Rect r = place(def, cfg, bx, by, w * s, h * s, g.guiWidth(), g.guiHeight());
+        g.pose().pushMatrix();
+        try {
+            g.pose().translate(r.x(), r.y());
             g.pose().scale(s);
-            g.pose().translate(-ax, -ay);
+            g.pose().translate(-bx, -by);
             orig.extractRenderState(g, dt);
         } finally {
-            boolean any = Bounds.stop();
             g.pose().popMatrix();
-            if (any) {
-                float x0 = Bounds.minX(), y0 = Bounds.minY(), w = Bounds.maxX() - x0, h = Bounds.maxY() - y0;
-                Layout.drawn(def.id(), x0, y0, w, h);
-                Layout.base(def.id(), (x0 - dx - ax) / s + ax, (y0 - dy - ay) / s + ay, w / s, h / s);
+        }
+        Layout.drawn(def.id(), r.x(), r.y(), r.w(), r.h());
+    }
+
+    // ---------- place d'un panneau (jeu et éditeur : même calcul) ----------
+
+    /** Boîte à l'écran d'un panneau de taille w x h (échelle comprise) dont la place d'origine est (bx, by). */
+    public static Layout.Rect place(Panels.Def d, HudConfig.PanelCfg c, float bx, float by, float w, float h, int sw, int sh) {
+        float x = bx, y = by;
+        if (c.deplace && d.kind() == Panels.Kind.MOVABLE && !c.absolu) {
+            // réglage d'avant la 0.3.1 : décalage, jamais ramené dans l'écran (comme avant)
+            return new Layout.Rect(bx + c.x, by + c.y, w, h, -1);
+        }
+        if (c.deplace) {
+            x = c.x;
+            y = c.y;
+            if (d.kind() == Panels.Kind.MOVABLE) {
+                float[] a = Panels.anchor(d.id()), ref = Panels.screenRef(d.id(), sw, sh);
+                x = Math.round(ref[0] + c.x - a[0] * w);
+                y = Math.round(ref[1] + c.y - a[1] * h);
             }
+            x = clamp(x, 0, sw - w);
+            y = clamp(y, 0, sh - h);
+        }
+        return new Layout.Rect(x, y, w, h, -1);
+    }
+
+    /** Pose un panneau de taille w x h (échelle comprise) avec son coin haut-gauche en (left, top) : l'inverse de place(). */
+    public static void moveTo(Panels.Def d, HudConfig.PanelCfg c, float left, float top, float w, float h, int sw, int sh) {
+        c.deplace = true;
+        c.x = clamp(left, 0, sw - w);
+        c.y = clamp(top, 0, sh - h);
+        if (d.kind() == Panels.Kind.MOVABLE) {
+            float[] a = Panels.anchor(d.id()), ref = Panels.screenRef(d.id(), sw, sh);
+            c.absolu = true;
+            c.x += a[0] * w - ref[0];
+            c.y += a[1] * h - ref[1];
         }
     }
 
@@ -301,30 +382,46 @@ public final class HudWrap {
                 int i = index++;
                 if (cfg.masque && !editing) continue;
                 int height = 22 + Math.max(1, cfg.infos.size()) * 10;
-                float s = scale(cfg);
-                float x = cfg.deplace ? cfg.x : g.guiWidth() - 6 - WIDTH * s;
-                float y = cfg.deplace ? cfg.y : 6 + i * 12 * s;
-                x = clamp(x, 0, g.guiWidth() - WIDTH * s);
-                y = clamp(y, 0, g.guiHeight() - height * s);
-                g.pose().pushMatrix();
-                try {
-                    g.pose().translate(x, y);
-                    g.pose().scale(s);
-                    String title = e.getValue() == null || e.getValue().isBlank() ? "INFOS" : e.getValue();
-                    frame(g, font, 0, 0, WIDTH, height, Component.literal(title));
-                    if (cfg.infos.isEmpty()) {
-                        g.text(font, Component.translatable("sc_custom_hud.editor.empty_panel"), 5, 17, LABEL, false);
-                    } else {
-                        infoRows(g, font, cfg.infos, 17);
-                    }
-                } finally {
-                    g.pose().popMatrix();
+                Layout.touch(e.getKey());
+                if (raised(e.getKey())) {
+                    onTop = top -> {
+                        ThemeCtx.push();
+                        try {
+                            drawCustom(top, font, e.getKey(), e.getValue(), HudConfig.get().peek(e.getKey()), i, height);
+                        } finally {
+                            ThemeCtx.pop();
+                        }
+                    };
+                    continue;
                 }
-                Layout.drawn(e.getKey(), x, y, WIDTH * s, height * s);
+                drawCustom(g, font, e.getKey(), e.getValue(), cfg, i, height);
             }
         } finally {
             ThemeCtx.pop();
         }
+    }
+
+    private static void drawCustom(GuiGraphicsExtractor g, Font font, String id, String name, HudConfig.PanelCfg cfg, int i, int height) {
+        float s = scale(cfg);
+        float x = cfg.deplace ? cfg.x : g.guiWidth() - 6 - WIDTH * s;
+        float y = cfg.deplace ? cfg.y : 6 + i * 12 * s;
+        x = clamp(x, 0, g.guiWidth() - WIDTH * s);
+        y = clamp(y, 0, g.guiHeight() - height * s);
+        g.pose().pushMatrix();
+        try {
+            g.pose().translate(x, y);
+            g.pose().scale(s);
+            String title = name == null || name.isBlank() ? "INFOS" : name;
+            frame(g, font, 0, 0, WIDTH, height, Component.literal(title));
+            if (cfg.infos.isEmpty()) {
+                g.text(font, Component.translatable("sc_custom_hud.editor.empty_panel"), 5, 17, LABEL, false);
+            } else {
+                infoRows(g, font, cfg.infos, 17);
+            }
+        } finally {
+            g.pose().popMatrix();
+        }
+        Layout.drawn(id, x, y, WIDTH * s, height * s);
     }
 
     // ---------- outils ----------

@@ -76,6 +76,25 @@ public final class Panels {
         "messages", new float[] {0.5F, -75, 1F, -72, 150, 32},
         "toolbar", new float[] {0.5F, -92, 1F, -23, 184, 23});
 
+    /** Point de la boîte qui reste fixe quand le contenu change de taille {part de la largeur, part de la hauteur} : textes
+     *  centrés au milieu, navigation en bas à droite, panneaux d'outils en haut à gauche (défaut). */
+    private static final Map<String, float[]> ANCHORS = Map.of(
+        "button_panel", new float[] {0.5F, 0},
+        "alerts", new float[] {0.5F, 0},
+        "messages", new float[] {0.5F, 0},
+        "toolbar", new float[] {0.5F, 0},
+        "navigation", new float[] {1F, 1F});
+
+    public static float[] anchor(String id) {
+        return ANCHORS.getOrDefault(id, new float[] {0, 0});
+    }
+
+    /** Point de l'écran auquel la position d'un élément MOVABLE est rattachée (centre, bas…) : suit la taille de la fenêtre. */
+    public static float[] screenRef(String id, int width, int height) {
+        float[] g = GHOSTS.get(id);
+        return g == null ? new float[] {0, 0} : new float[] {g[0] * width, g[2] * height};
+    }
+
     /** Boîte fantôme par défaut (coordonnées écran, sans réglage), ou null. */
     public static float[] ghost(String id, int width, int height) {
         float[] g = GHOSTS.get(id);

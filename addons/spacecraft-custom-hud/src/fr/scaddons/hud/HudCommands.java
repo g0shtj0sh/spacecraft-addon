@@ -75,6 +75,7 @@ public final class HudCommands {
                             .executes(c -> pos(c, FloatArgumentType.getFloat(c, "echelle")))))))
                 .then(ClientCommands.literal("origine").executes(c -> edit(c, p -> {
                     p.deplace = false;
+                    p.absolu = false;
                     p.x = p.y = 0;
                     p.echelle = 1F;
                 })))
@@ -125,6 +126,7 @@ public final class HudCommands {
         float x = FloatArgumentType.getFloat(c, "x"), y = FloatArgumentType.getFloat(c, "y");
         return edit(c, p -> {
             p.deplace = true;
+            p.absolu = false;
             p.x = x;
             p.y = y;
             if (scale > 0) p.echelle = scale;
