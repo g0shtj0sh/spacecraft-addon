@@ -12,4 +12,4 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid√
 
 | Addon | Auteur | Derni√®re version | Licence |
 |---|---|---|---|
-| (aucun addon pour l'instant) | | | |
+| [Essai technique](essai-technique/) | Essai | [1.0.0](essai-technique/1.0.0/) | Apache-2.0 |
