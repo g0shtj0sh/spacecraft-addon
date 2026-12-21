@@ -22,6 +22,15 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **SpaceCraft 0.2.0** et **Fabric API**.
 Chaque addon marche seul : rien d'autre à installer.
 
+## Communauté
+Le dossier [`communaute/`](communaute) contient le code source des addons déposés par les membres sur
+[addons-spacecraftmc.fr](https://addons-spacecraftmc.fr), publié après validation (un dossier par addon, un
+sous-dossier par version). Il est rempli automatiquement par le site : pour proposer ton addon, passe par
+[la page Publier](https://addons-spacecraftmc.fr/publier).
+
+**Chaque addon de la communauté a sa propre licence**, choisie par son auteur : la licence MIT de la racine
+ne couvre pas `communaute/`.
+
 ## Installer
 1. Télécharge le jar de l'addon dans les [Releases](https://github.com/g0shtj0sh/spacecraft-addon/releases)
    (ou sur le site).
@@ -56,6 +65,7 @@ addons/<addon>/
   captures/      captures d'écran
 socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter et Creatif
                  (jar-in-jar, compilé et ajouté par compiler.sh). Ce n'est pas un mod à installer.
+communaute/      codes sources des addons des membres (rempli par le site, chacun avec SA licence)
 outils/          récupérer les bibliothèques, textures dérivées, compiler
 ```
 
@@ -66,4 +76,5 @@ Une Release par version d'addon, nommée `<addon>-v<version>` (exemple : `spacec
 Idées, bugs : ouvre une issue, ou passe par la page Support du site. Les pull requests sont les bienvenues.
 
 ## Licence
-Code et ressources de ce dépôt : [MIT](LICENSE). SpaceCraft reste la propriété de son auteur.
+Code et ressources de ce dépôt, **sauf `communaute/`** : [MIT](LICENSE). Dans `communaute/`, chaque addon garde la
+licence choisie par son auteur (fichier `LICENSE` de chaque version). SpaceCraft reste la propriété de son auteur.

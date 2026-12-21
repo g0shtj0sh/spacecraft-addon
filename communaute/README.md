@@ -1,0 +1,15 @@
+# Addons de la communauté
+
+Codes sources des addons **communautaires et non officiels** pour le mod SpaceCraft, déposés par leurs
+auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis validés par l'équipe du site.
+
+- Les fichiers `.jar` à installer se téléchargent sur le site : https://addons-spacecraftmc.fr/bibliotheque
+- Un dossier par addon, un sous-dossier par version.
+- **Chaque addon a SA licence**, choisie par son auteur (fichier LICENSE de chaque version) : la licence MIT
+  de la racine du dépôt ne s'applique pas à ce dossier.
+- Aucun code de SpaceCraft ici (© Oxilac) : chaque addon en dépend sans le copier.
+- Dossier rempli automatiquement par le site : pas de pull request ici, l'auteur publie sur le site.
+
+| Addon | Auteur | Dernière version | Licence |
+|---|---|---|---|
+| (aucun addon pour l'instant) | | | |
