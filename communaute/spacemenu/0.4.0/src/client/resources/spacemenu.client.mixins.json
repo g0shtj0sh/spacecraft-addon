@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "fr.spacemenu.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"LoadingOverlayMixin",
+		"TitleScreenMixin",
+		"AbstractButtonMixin",
+		"GuiGraphicsExtractorAccessor",
+		"MouseHandlerMixin",
+		"ScreenMixin",
+		"AbstractSelectionListMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "spacemenu",
+	"version": "${version}",
+	"name": "SpaceMenu",
+	"description": "Un écran titre spatial : planètes carrées, ton skin qui flotte, boutons au style de SpaceCraft. Et l'écran Mojang en bleu nuit.",
+	"license": "All-Rights-Reserved",
+	"icon": "assets/spacemenu/icon.png",
+	"environment": "client",
+	"mixins": [
+		{
+			"config": "spacemenu.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"entrypoints": {
+		"client": [
+			"fr.spacemenu.SpaceMenuClient"
+		]
+	}
+}
