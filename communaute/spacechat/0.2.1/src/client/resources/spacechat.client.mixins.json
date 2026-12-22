@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "fr.spacechat.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ChatComponentMixin",
+		"ChatComponentInvoker",
+		"ChatScreenMixin",
+		"ChatScreenAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

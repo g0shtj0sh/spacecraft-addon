@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "spacechat_test",
+	"version": "1.0.0",
+	"name": "SpaceChat (tests)",
+	"environment": "*",
+	"entrypoints": { "fabric-client-gametest": ["fr.spacechat.test.ChatClientTest"] },
+	"depends": { "spacechat": "*" }
+}
