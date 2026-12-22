@@ -10,6 +10,7 @@
   "contact": {
     "sources": "https://github.com/g0shtj0sh/spacecraft-addon"
   },
+  "icon": "assets/sc_glass/icon.png",
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
