@@ -1,10 +1,10 @@
-# Addons et modèles 3D de la communauté
+# Addons, modèles 3D et texture packs de la communauté
 
-Codes sources des addons et fichiers des modèles 3D **communautaires et non officiels** pour le mod SpaceCraft, déposés par leurs
+Codes sources des addons, fichiers des modèles 3D et des texture packs **communautaires et non officiels** pour le mod SpaceCraft, déposés par leurs
 auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis validés par l'équipe du site.
 
 - Les fichiers `.jar` à installer se téléchargent sur le site : https://addons-spacecraftmc.fr/bibliotheque
-- Un dossier par addon ou modèle, un sous-dossier par version.
+- Un dossier par publication, un sous-dossier par version.
 - **Chaque publication a SA licence**, choisie par son auteur (fichier LICENSE de chaque version) : la licence MIT
   de la racine du dépôt ne s'applique pas à ce dossier.
 - Aucun code de SpaceCraft ici (© Oxilac) : chaque addon en dépend sans le copier.
@@ -13,5 +13,6 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | Titre | Catégorie | Auteur | Dernière version | Licence |
 |---|---|---|---|---|
 | [SpaceCraft Suit](spacecraft-suit/) | Addon | Maxou | [0.6.1](spacecraft-suit/0.6.1/) | MIT |
+| [SpaceCrash](spacecrash/) | Addon | Maxou | [0.3.0](spacecrash/0.3.0/) | MIT |
 | [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.0](spacemenu/0.4.0/) | MIT |
 | [Vitre renforcé Connecté \!](vitre-renforce-connecte/) | Addon | Ileven\_Game | [0.1.1](vitre-renforce-connecte/0.1.1/) | MIT |

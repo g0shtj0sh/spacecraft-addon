@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecrash_test",
+	"version": "1.0.0",
+	"name": "SpaceCrash (tests)",
+	"environment": "*",
+	"entrypoints": { "fabric-client-gametest": ["fr.spacecrash.test.CrashClientTest"] },
+	"depends": { "spacecrash": "*" }
+}
