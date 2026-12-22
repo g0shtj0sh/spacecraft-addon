@@ -9,7 +9,7 @@
     "SpaceCraft 0.2.0",
     "Fabric API"
   ],
-  "serveur_officiel": true,
+  "serveur_officiel": false,
   "captures": [
     {
       "fichier": "1-vol-rapide.webp",
@@ -17,7 +17,7 @@
     },
     {
       "fichier": "2-loin-600.webp",
-      "legende": "Trois vaisseaux vus à 600 blocs, avec 8 chunks de distance de vue (image agrandie)"
+      "legende": "Des vaisseaux vus à 600 blocs, avec 8 chunks de distance de vue (image agrandie)"
     },
     {
       "fichier": "3-cockpit.webp",

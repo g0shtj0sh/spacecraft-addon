@@ -38,7 +38,7 @@ ne couvre pas `communaute/`.
 2. Mets-le dans le dossier `mods/` de ton instance SpaceCraft (et sur le serveur pour les addons « client + serveur »).
 3. Lance le jeu.
 
-SpaceCraft Painter, Creatif SpaceCraft et SpaceCraft Horizon ne changent rien à SpaceCraft (même empreinte que le mod seul) : tu peux les garder installés pour jouer sur le serveur officiel `play.spacecraftmc.fr`.
+SpaceCraft Painter et Creatif SpaceCraft ne changent rien à SpaceCraft (même empreinte que le mod seul) : tu peux les garder installés pour jouer sur le serveur officiel `play.spacecraftmc.fr`.
 Leurs fonctions marchent sur les serveurs qui les ont (ton monde solo, ton serveur à toi).
 
 ## Compiler

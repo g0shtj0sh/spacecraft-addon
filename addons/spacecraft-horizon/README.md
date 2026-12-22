@@ -7,7 +7,7 @@ et leur peinture. Et ton vaisseau ne disparaît plus quand tu voles plus vite qu
 
 - **Côté** : client **et** serveur (les deux doivent l'avoir pour voir au loin).
 - **Dépend de** : SpaceCraft 0.2.0, Fabric API, Minecraft 26.2. Distant Horizons et SpaceCraft Painter sont facultatifs.
-- **Serveur officiel** : compatible, l'addon ne change rien à SpaceCraft (même empreinte que le mod seul). Sur un serveur
+- **Serveur officiel** : pas encore essayé. L'addon ne change rien à SpaceCraft (même empreinte que le mod seul). Sur un serveur
   qui n'a pas Horizon, les vaisseaux lointains ne s'affichent pas.
 
 ## Voir de loin
