@@ -2,6 +2,7 @@ package fr.scaddons.peinture.glass;
 
 import com.mojang.serialization.MapCodec;
 import com.spacecraft.content.block.WindowBlock;
+import com.spacecraft.grid.construction.BuildStage;
 import fr.scaddons.peinture.PaintColor;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -37,6 +38,12 @@ public class TintedGlassBlock extends WindowBlock {
     protected boolean skipRendering(BlockState state, BlockState neighbor, Direction direction) {
         if (neighbor.getBlock() instanceof WindowBlock && neighbor.getBlock() != this) return false;
         if (neighbor.is(this) && neighbor.getValue(PaintColor.PROPERTY) != state.getValue(PaintColor.PROPERTY)) return false;
+        // la vitre en forme qui touche toute notre face, même couleur : pas de cloison
+        if (neighbor.getBlock() instanceof GlassShapeBlock forme && BuildStage.isComplete(state) && BuildStage.isComplete(neighbor)
+                && neighbor.getValue(PaintColor.PROPERTY) == state.getValue(PaintColor.PROPERTY)
+                && (forme.airtightFaces(neighbor) >> direction.getOpposite().get3DDataValue() & 1) != 0) {
+            return true;
+        }
         return super.skipRendering(state, neighbor, direction);
     }
 }

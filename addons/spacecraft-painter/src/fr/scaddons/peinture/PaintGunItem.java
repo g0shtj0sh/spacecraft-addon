@@ -22,9 +22,9 @@ import java.util.Optional;
 
 /**
  * Pistolet de peinture.
- * Menu radial : touche CTRL maintenue (réglable dans Contrôles).
+ * Interface des couleurs : touche CTRL (réglable dans Contrôles).
  * Clic droit sur un bloc d'armure ou une vitre (au sol ou sur un vaisseau) = peindre ; Maj + clic droit sur un bloc = pipette ;
- * clic droit dans le vide = échanger couleur principale et secondaire.
+ * clic droit dans le vide = rien.
  * Le réglage est rangé dans custom_model_data : floats = [couleur d'origine la plus proche (0 = gomme), matériau],
  * colors = [teinte de l'icône, couleur principale, couleur secondaire]. Un Painter 0.6 n'en lit que floats[0] et colors[0].
  */
@@ -84,22 +84,14 @@ public class PaintGunItem extends Item implements ShipTool {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide()) return InteractionResult.SUCCESS;
         Optional<ShipRaycast.Hit> hit = PaintOps.shipHit(player, player.blockInteractionRange());
-        if (hit.isPresent()) {
-            ShipRaycast.Hit h = hit.get();
-            BlockPos local = h.localPos();
-            BlockState st = h.ship().getBlockState(local);
-            apply(player, stack, st, player.isSecondaryUseActive(),
-                () -> PaintOps.colorShip(h.ship(), local, st), c -> PaintOps.paintShip(h.ship(), local, c));
-        } else {
-            // dans le vide : échanger couleur principale et secondaire
-            Peinture p = color(stack);
-            Peinture q = Peinture.de(secondaire(stack), p.materiau());
-            setColor(stack, q, p.peinte() ? p.rvb() : secondaire(stack));
-            player.sendOverlayMessage(Component.translatable("message.sc_painter.couleur", q.nom()));
-            level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4F, 1.6F);
-        }
+        if (hit.isEmpty()) return InteractionResult.PASS; // dans le vide : rien, pas même un geste du bras
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        ShipRaycast.Hit h = hit.get();
+        BlockPos local = h.localPos();
+        BlockState st = h.ship().getBlockState(local);
+        apply(player, stack, st, player.isSecondaryUseActive(),
+            () -> PaintOps.colorShip(h.ship(), local, st), c -> PaintOps.paintShip(h.ship(), local, c));
         return InteractionResult.SUCCESS_SERVER;
     }
 

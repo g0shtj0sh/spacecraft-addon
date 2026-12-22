@@ -13,10 +13,17 @@ Ajoute aussi des vitres en 12 formes (pentes, coins, demi-bloc) qui s'assemblent
 ## Le pistolet de peinture
 Dans l'onglet créatif SpaceCraft, ou `/give @s sc_painter:paint_gun`.
 - Clic droit sur un bloc d'armure ou une vitre (au sol ou sur un vaisseau) : peindre.
-- **Ctrl maintenu** : la roue des couleurs, avec la gomme, tes 16 premières couleurs enregistrées et les récentes. Molette : changer de matériau.
-- **Clic au centre de la roue** : le sélecteur complet (carré, teinte, HEX, RVB, TSL, avant/après).
 - Maj + clic droit sur un bloc : pipette (prend sa couleur), jusqu'à 64 blocs.
-- Clic droit dans le vide : échanger couleur principale et couleur secondaire.
+- **Ctrl**, pistolet en main : ouvre l'interface Peinture (couleur libre en carré, teinte, HEX, RVB ou TSL, couleurs
+  enregistrées et récentes, 16 matériaux, gomme). Ctrl, Échap ou la croix : fermer et appliquer.
+- Double-clic sur une couleur enregistrée ou récente : la prendre et fermer. Molette : changer de matériau.
+- Bouton « Inverser » : échanger couleur principale et couleur secondaire.
+
+## Textures connectées
+Les blocs voisins de même couleur et de même matériau forment une seule surface, sans bord entre eux : murs, pentes,
+demi-blocs, coins et vitres teintées, au sol, sur les vaisseaux et dans l'hologramme du projecteur.
+10 matériaux sont concernés : mat, satiné, brillant, brossé, chromé, poli, anodisé, nacré, rouillé et néon.
+La case « Textures connectées » de l'interface les désactive ; elle ne change que ton affichage.
 
 ## Couleurs enregistrées
 33 au plus, gardées sur ton PC. Clic : prendre ; Maj + clic : remplacer ; clic droit : supprimer ; glisser : ranger ;
@@ -48,10 +55,6 @@ Les vitres en formes réutilisent les gabarits de forme de SpaceCraft (par dépe
 - Seulement l'armure et les vitres (pas la verrière du cockpit ni les blocs fonctionnels).
 - Les vitres prennent la couleur, pas le matériau. Un bloc peint cassé redonne l'objet sans couleur.
 - Sans shader, les reflets du chromé et du poli sont dessinés. Le néon n'éclaire pas les blocs autour.
-- L'hologramme du projecteur montre les couleurs exactes, pas les matériaux.
+- Avec le shader Photon, les vitres d'un vaisseau (peintes ou non) paraissent presque invisibles : celles de SpaceCraft font pareil.
 - Un joueur resté en 0.6 voit l'armure en couleur libre comme non peinte.
 - Les vitres en formes se posent en créatif ou par `/give` (pas dans la palette de construction de SpaceCraft).
-
-## Remerciements
-Le principe de la roue vient de celui d'Orbital Laser (Stink-O, code sous licence MIT) ;
-le code a été réécrit, aucune image n'a été reprise.

@@ -25,11 +25,16 @@ final class Palette {
     static final List<Integer> ENREGISTREES = new ArrayList<>();
     static final List<Integer> RECENTES = new ArrayList<>();
 
+    /** Textures connectées : les blocs voisins peints pareil forment une seule surface. */
+    static volatile boolean connectees = true;
+
     private Palette() {}
 
     private static final class Fichier {
         List<String> enregistrees;
         List<String> recentes;
+        /** Absent (fichier d'avant la 0.8) : activé. */
+        Boolean texturesConnectees;
     }
 
     private static Path chemin() {
@@ -57,6 +62,7 @@ final class Palette {
         } else {
             for (PaintColor c : PaintColor.values()) if (c != PaintColor.NONE) ENREGISTREES.add(c.argb() & 0xFFFFFF);
         }
+        connectees = f == null || f.texturesConnectees == null || f.texturesConnectees;
         if (f != null && f.recentes != null) lire(String.join(" ", f.recentes), RECENTES, MAX_RECENTES);
     }
 
@@ -64,6 +70,7 @@ final class Palette {
         Fichier f = new Fichier();
         f.enregistrees = ENREGISTREES.stream().map(Peinture::hex).toList();
         f.recentes = RECENTES.stream().map(Peinture::hex).toList();
+        f.texturesConnectees = connectees;
         try {
             Path tmp = chemin().resolveSibling("sc_painter.json.tmp");
             Files.createDirectories(tmp.getParent());
@@ -74,7 +81,7 @@ final class Palette {
         }
     }
 
-    /** Ajoute en tête (donc dans la roue) ; une couleur déjà là remonte. Faux si la palette est pleine. */
+    /** Ajoute en tête ; une couleur déjà là remonte. Faux si la palette est pleine. */
     static boolean ajouter(int rvb) {
         if (!ENREGISTREES.contains(rvb) && ENREGISTREES.size() >= MAX) return false;
         ENREGISTREES.remove((Integer) rvb);

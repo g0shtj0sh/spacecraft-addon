@@ -7,7 +7,9 @@
     "ShipBlockAndTintGetterMixin",
     "ShipMeshBuilderMixin",
     "ClientProjectionsMixin",
-    "HologramMeshMixin"
+    "HologramMeshMixin",
+    "HologramCellMixin",
+    "ProjectionAccess"
   ],
   "injectors": {
     "defaultRequire": 1

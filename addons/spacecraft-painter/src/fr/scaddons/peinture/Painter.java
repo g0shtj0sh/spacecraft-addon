@@ -78,7 +78,7 @@ public final class Painter implements ModInitializer {
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, ctx, sel) -> register(dispatcher));
 
-        // Menu radial (client) -> couleur du pistolet tenu en main (main droite d'abord, sinon main gauche)
+        // Interface des couleurs (client) -> couleur du pistolet tenu en main (main droite d'abord, sinon main gauche)
         PayloadTypeRegistry.serverboundPlay().register(SetColorPayload.TYPE, SetColorPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(SetColorPayload.TYPE, (payload, ctx) -> // joueur resté en 0.6
             regler(ctx.player(), Peinture.de(PaintColor.byOrdinal(payload.color())), -1));

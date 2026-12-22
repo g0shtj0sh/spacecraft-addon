@@ -43,6 +43,7 @@ public final class SocleClient implements ClientModInitializer {
         ClientEntityEvents.ENTITY_UNLOAD.register((e, level) -> {
             if (e instanceof ShipEntity) VAISSEAUX.remove(e.getId());
         });
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> Hologramme.tick());
         ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { VAISSEAUX.clear(); Hologramme.vider(); });
         // hologramme du projecteur : marques du plan, reçues juste avant son contenu
         ClientPlayNetworking.registerGlobalReceiver(fr.scaddons.socle.plan.MarquesPlanPayload.TYPE, (p, ctx) -> Hologramme.recu(p.plan(), p.marques()));
@@ -105,11 +106,12 @@ public final class SocleClient implements ClientModInitializer {
 
     /**
      * Marques du bloc rendu à cette position, pour une source de teinte ou un modèle :
-     * vaisseau (vue de rendu de SpaceCraft) ou monde (vanilla / Sodium). 0 ailleurs.
+     * vaisseau (vue de rendu de SpaceCraft), hologramme ou monde (vanilla / Sodium). 0 ailleurs.
      */
     public static int marques(BlockAndTintGetter getter, BlockPos pos) {
         if (getter == null || pos == null) return 0;
         if (getter instanceof ShipBlockAndTintGetter && getter instanceof PorteMarques p) return p.sca$marque(pos);
+        if (getter instanceof VueHologramme v) return v.marque(pos);
         if (getter instanceof ClientLevel || VUES_MONDE.contains(getter.getClass().getName())) {
             ClientLevel level = Minecraft.getInstance().level;
             if (level == null) return 0;

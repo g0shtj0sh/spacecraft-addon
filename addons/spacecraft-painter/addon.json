@@ -4,7 +4,7 @@
   "jar": "sc-painter",
   "categorie": "Construction",
   "cote": "client-serveur",
-  "resume": "Un pistolet de peinture pour l'armure et les vitres de SpaceCraft : couleur libre et 16 matériaux, au sol comme sur les vaisseaux, plus des vitres en 12 formes.",
+  "resume": "Un pistolet de peinture pour l'armure et les vitres de SpaceCraft : couleur libre, 16 matériaux et textures connectées, au sol comme sur les vaisseaux, plus des vitres en 12 formes.",
   "dependances": [
     "SpaceCraft 0.2.0",
     "Fabric API"
@@ -12,36 +12,36 @@
   "serveur_officiel": true,
   "captures": [
     {
-      "fichier": "1-roue.webp",
-      "legende": "La roue des couleurs (Ctrl maintenu, pistolet en main)"
+      "fichier": "1-interface.webp",
+      "legende": "L'interface Peinture (Ctrl, pistolet en main) : couleur libre, couleurs enregistrées, 16 matériaux"
     },
     {
-      "fichier": "5-selecteur.webp",
-      "legende": "Le sélecteur : couleur libre, matériaux, couleurs enregistrées"
+      "fichier": "2-textures-connectees.webp",
+      "legende": "Le même vaisseau sans puis avec les textures connectées"
     },
     {
-      "fichier": "6-materiaux-bsl.webp",
-      "legende": "Des matériaux sur l'armure, avec le shader BSL"
+      "fichier": "3-bsl.webp",
+      "legende": "Textures connectées sur l'armure, avec le shader BSL"
     },
     {
-      "fichier": "7-materiaux-photon.webp",
-      "legende": "Des matériaux sur l'armure, avec le shader Photon"
+      "fichier": "4-materiaux.webp",
+      "legende": "Les matériaux concernés et la vitre, sans puis avec les textures connectées"
+    },
+    {
+      "fichier": "5-hologramme.webp",
+      "legende": "L'hologramme du projecteur montre couleurs et matériaux"
+    },
+    {
+      "fichier": "6-vitres-en-formes.webp",
+      "legende": "Les 12 vitres en formes, claires et teintées (textures connectées désactivées)"
+    },
+    {
+      "fichier": "7-vitres-teintees.webp",
+      "legende": "Armure peinte et vitres teintées (textures connectées désactivées)"
     },
     {
       "fichier": "8-couleurs-libres.webp",
-      "legende": "Un vaisseau en couleurs libres et matériaux mélangés"
-    },
-    {
-      "fichier": "2-vitres-en-formes.webp",
-      "legende": "Les 12 vitres en formes, claires et teintées"
-    },
-    {
-      "fichier": "3-vitres-teintees.webp",
-      "legende": "Armure peinte et vitres teintées"
-    },
-    {
-      "fichier": "4-vaisseau-repeint.webp",
-      "legende": "Un vaisseau repeint en une commande"
+      "legende": "Couleurs libres et matériaux mélangés, avec le shader BSL"
     }
   ],
   "minecraft": "26.2",

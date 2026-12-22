@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.spacecraft.content.block.armor.ArmorMaterial;
 import com.spacecraft.content.block.armor.ArmorShapeBlock;
 import com.spacecraft.content.block.armor.shape.ArmorShape;
+import com.spacecraft.grid.construction.BuildStage;
 import fr.scaddons.peinture.PaintColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -71,6 +72,11 @@ public class GlassShapeBlock extends ArmorShapeBlock {
         if (adjacent.getBlock() instanceof GlassShapeBlock && state.hasProperty(PaintColor.PROPERTY) && adjacent.hasProperty(PaintColor.PROPERTY)
                 && state.getValue(PaintColor.PROPERTY) != adjacent.getValue(PaintColor.PROPERTY)) {
             return false;
+        }
+        // contre une vitre pleine de la même couleur : pas de cloison à l'intérieur de la baie
+        if (adjacent.getBlock() instanceof TintedGlassBlock && BuildStage.isComplete(state) && BuildStage.isComplete(adjacent)
+                && state.getValue(PaintColor.PROPERTY) == adjacent.getValue(PaintColor.PROPERTY)) {
+            return true;
         }
         return super.skipRendering(state, adjacent, direction);
     }

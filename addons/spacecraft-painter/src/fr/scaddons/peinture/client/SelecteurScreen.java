@@ -19,8 +19,8 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * Sélecteur complet : carré saturation / luminosité, teinte, champs HEX RVB TSL, couleurs principale et secondaire,
- * pipette, couleurs enregistrées (clic = prendre, Maj + clic = remplacer, clic droit = supprimer, glisser = ranger),
- * matériaux et aperçu. Le réglage part au serveur à la fermeture (Échap, CTRL ou la croix).
+ * pipette, couleurs enregistrées (clic = prendre, double-clic = prendre et fermer, Maj + clic = remplacer, clic droit =
+ * supprimer, glisser = ranger), matériaux (clic ou molette) et aperçu. S'ouvre avec CTRL, pistolet en main. Le réglage part au serveur à la fermeture (Échap, CTRL ou la croix).
  * Panneau fixe de 312x230 : tient dans l'écran minimal de Minecraft (320x240) à toutes les échelles.
  * Mise en page : maquette/interface.html.
  */
@@ -44,17 +44,20 @@ public final class SelecteurScreen extends Screen {
     private int glisse;
     private int casePrise = -1;
     private boolean toucheSeule;
+    /** Faux tant que l'appui qui a ouvert l'écran n'est pas relâché : tenir la touche ne doit pas refermer aussitôt. */
+    private boolean relachee;
     private Component message;
     private int messageFin;
 
-    public SelecteurScreen(InputConstants.Key key, Peinture avant, Peinture p, int secondaire) {
+    public SelecteurScreen(InputConstants.Key key, Peinture avant, int secondaire) {
         super(Component.translatable("screen.sc_painter.titre"));
         this.key = key;
+        this.relachee = !ToucheInterface.isHeld(key);
         this.avant = avant;
         this.secondaire = this.secondaireAvant = secondaire;
-        this.materiau = p.materiau();
-        this.peinte = p.peinte();
-        this.rvb = p.rvb();
+        this.materiau = avant.materiau();
+        this.peinte = avant.peinte();
+        this.rvb = avant.rvb();
         versTsl();
     }
 
@@ -198,6 +201,7 @@ public final class SelecteurScreen extends Screen {
 
     @Override
     public void tick() {
+        if (!ToucheInterface.isHeld(key)) relachee = true;
         if (messageFin > 0 && --messageFin == 0) message = null;
     }
 
@@ -228,7 +232,7 @@ public final class SelecteurScreen extends Screen {
         return i < Materiau.values().length ? i : -1;
     }
 
-    /** Bouton sous la souris : 1 inverser, 2 pipette, 3 gomme, 4 copier, 5 coller, 6 fermer, 7 « avant », 8 secondaire ; 0 rien. */
+    /** Bouton sous la souris : 1 inverser, 2 pipette, 3 gomme, 4 copier, 5 coller, 6 fermer, 7 « avant », 8 secondaire, 9 textures connectées ; 0 rien. */
     private int boutonSous(double mx, double my) {
         int y = y0 + 123;
         if (dans(mx, my, x0 + 39, y, 52, 14)) return 1;
@@ -239,6 +243,7 @@ public final class SelecteurScreen extends Screen {
         if (dans(mx, my, x0 + W - 13, y0 + 1, 12, 11)) return 6;
         if (dans(mx, my, x0 + 194, y0 + 128, 56, 10)) return 7;
         if (dans(mx, my, x0 + 25, y0 + 126, 10, 15) || dans(mx, my, x0 + 18, y0 + 135, 17, 6)) return 8;
+        if (dans(mx, my, x0 + 7, bas() + 74, 12 + font.width(label("connectees")), 11)) return 9;
         return 0;
     }
 
@@ -278,16 +283,26 @@ public final class SelecteurScreen extends Screen {
                 pal.set(c, rvb);
                 Palette.sauver();
             } else if (c < pal.size()) {
+                prendre(pal.get(c));
+                if (doubleClick) {
+                    onClose();
+                    return true;
+                }
                 glisse = 3;
                 casePrise = c;
-                prendre(pal.get(c));
             } else if (c == pal.size()) {
                 Palette.ajouter(rvb);
             }
             return true;
         }
         int r = recenteSous(mx, my), m = materiauSous(mx, my);
-        if (r >= 0) prendre(Palette.RECENTES.get(r));
+        if (r >= 0) {
+            prendre(Palette.RECENTES.get(r));
+            if (doubleClick) {
+                onClose();
+                return true;
+            }
+        }
         if (m >= 0) {
             materiau = Materiau.values()[m];
             peinte = true;
@@ -313,6 +328,11 @@ public final class SelecteurScreen extends Screen {
                 materiau = avant.materiau();
                 prendre(avant.rvb());
                 peinte = avant.peinte();
+            }
+            case 9 -> {
+                Palette.connectees = !Palette.connectees;
+                Palette.sauver();
+                Rafraichir.tout();
             }
             default -> { }
         }
@@ -355,16 +375,26 @@ public final class SelecteurScreen extends Screen {
         return super.mouseReleased(e);
     }
 
-    // ---------- clavier : la touche de la roue, tapée seule, ferme (CTRL + C / V restent utilisables) ----------
+    @Override
+    public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        if (dy == 0) return false;
+        Materiau[] m = Materiau.values();
+        materiau = m[Math.floorMod(materiau.ordinal() - (int) Math.signum(dy), m.length)];
+        peinte = true;
+        return true;
+    }
+
+    // ---------- clavier : la touche de l'interface, tapée seule, ferme (CTRL + C / V restent utilisables) ----------
 
     @Override
     public boolean keyPressed(KeyEvent e) {
-        toucheSeule = key.getType() == InputConstants.Type.KEYSYM && e.key() == key.getValue();
+        toucheSeule = relachee && key.getType() == InputConstants.Type.KEYSYM && e.key() == key.getValue();
         return super.keyPressed(e);
     }
 
     @Override
     public boolean keyReleased(KeyEvent e) {
+        if (e.key() == key.getValue()) relachee = true;
         if (toucheSeule && e.key() == key.getValue()) {
             onClose();
             return true;
@@ -448,6 +478,12 @@ public final class SelecteurScreen extends Screen {
         g.text(font, label("coller"), xColler(), by + 51, bouton == 5 ? Dessin.AMBER : Dessin.TEXT, false);
         int rec = recenteSous(mx, my);
         for (int i = 0; i < Palette.RECENTES.size(); i++) pastille(g, x0 + 7 + i * CASE, by + 61, 0xFF000000 | Palette.RECENTES.get(i), i == rec);
+
+        // réglage d'affichage : case à cocher
+        g.fill(x0 + 7, by + 75, x0 + 16, by + 84, Dessin.SLOT);
+        Dessin.cadre(g, x0 + 7, by + 75, 9, 9, bouton == 9 ? Dessin.AMBER : Dessin.SLOT_EDGE);
+        if (Palette.connectees) g.fill(x0 + 9, by + 77, x0 + 14, by + 82, Dessin.AMBER);
+        g.text(font, label("connectees"), x0 + 19, by + 76, bouton == 9 ? Dessin.AMBER : Dessin.TEXT, false);
 
         // matériaux, dans la couleur choisie
         int mm = materiauSous(mx, my);

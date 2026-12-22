@@ -30,7 +30,7 @@ public abstract class ShipMeshBuilderMixin {
     private void socle$choix(ModelBlockRenderer renderer, BlockQuadOutput output, float x, float y, float z, BlockAndTintGetter getter,
                                BlockPos pos, BlockState state, BlockStateModel model, long seed, Operation<Void> op) {
         if (model instanceof ChoixModele && getter instanceof PorteMarques p) {
-            model = ChoixModele.resoudre(model, p.sca$marque(pos), p.sca$local(pos));
+            model = ChoixModele.resoudre(model, p.sca$marque(pos), getter, pos, p.sca$local(pos), state);
         }
         TeintePente.debut(blockColors, getter, pos, state);
         try {

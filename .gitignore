@@ -5,5 +5,5 @@ dist/
 # Textures dérivées de celles de SpaceCraft, fabriquées par outils/textures_derivees.py
 addons/creatif-spacecraft/res/assets/sc_creatif/textures/block/violet/
 addons/creatif-spacecraft/res/assets/sc_creatif/textures/item/plan_creatif.png
-addons/spacecraft-painter/res/assets/sc_painter/textures/block/window_tinted.png
+addons/spacecraft-painter/res/assets/sc_painter/textures/block/window_tinted*.png
 __pycache__/

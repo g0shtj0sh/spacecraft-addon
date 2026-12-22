@@ -6,7 +6,8 @@ de compiler :
 
 - Creatif SpaceCraft : versions violettes des blocs créatifs (liste : textures-violettes.txt)
   et icône du « Blueprint créatif » ;
-- SpaceCraft Painter : vitre au verre gris neutre, que la teinte de peinture colore proprement.
+- SpaceCraft Painter : vitre au verre gris neutre, que la teinte de peinture colore proprement,
+  et ses versions à textures connectées (un seul cadre autour de plusieurs vitres).
 
 Usage (depuis la racine du dépôt) :
     uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0.jar
@@ -85,6 +86,62 @@ def vitre(p):
     return (*rvb(gris), alpha)
 
 
+def bord_du_cadre(pixel, a: int, b: int, vertical: bool):
+    """Pixel du cadre d'origine, lu loin des angles ; None si (a, b) est dans le verre."""
+    position = a if vertical else b
+    if 2 <= position <= 12:
+        return None
+    return pixel(position, 8) if vertical else pixel(8, position)
+
+
+def vitres_connectees(neutre: Image.Image) -> dict[str, Image.Image]:
+    """Vitre de 2x2 blocs dont le cadre ne reste que sur les bords voulus.
+
+    _c sans cadre, _cv cadre à gauche et à droite, _ch en haut et en bas, _cvh complet, _ci angles seuls ;
+    _c<k> : bords k (1 gauche, 2 droite, 4 haut, 8 bas), recomposés quart de bloc par quart de bloc.
+    """
+    def pixel(x, y):
+        return neutre.getpixel((x, y))
+
+    verre, reflet = pixel(5, 10), pixel(4, 7)
+
+    def couleur(nom: str, x: int, y: int):
+        a, b = x % 16, y % 16
+        diagonale = (x + y) % 32
+        fond = reflet if 9 <= diagonale < 12 or diagonale == 14 else verre
+        cote, plat = bord_du_cadre(pixel, a, b, True), bord_du_cadre(pixel, a, b, False)
+        da, db = min(a, 15 - a), min(b, 15 - b)  # distance aux bords du bloc
+        if nom == "_cv":
+            return cote or fond
+        if nom == "_ch":
+            return plat or fond
+        if nom == "_ci":
+            return (cote if da >= db else plat) if cote and plat else fond
+        if nom == "_cvh":
+            if da in (2, 3) and db in (2, 3) and da + db <= 5 and pixel(a, b)[3] == 255:
+                return pixel(a, b)
+            if cote and (not plat or da <= db):
+                return cote
+            return plat or fond
+        return fond
+
+    def nom_du_quart(k: int, x: int, y: int) -> str:
+        vertical = k & (1 if x % 16 < 8 else 2)
+        horizontal = k & (4 if y % 16 < 8 else 8)
+        return "_c" + ("v" if vertical else "") + ("h" if horizontal else "")
+
+    def dessiner(choix) -> Image.Image:
+        image = Image.new("RGBA", (32, 32))
+        image.putdata([couleur(choix(x, y), x, y) for y in range(32) for x in range(32)])
+        return image
+
+    sortie = {nom: dessiner(lambda x, y, nom=nom: nom) for nom in ("_c", "_cv", "_ch", "_cvh", "_ci")}
+    for k in range(16):
+        if k not in (0, 3, 12, 15):  # déjà dessinées : _c, _cv, _ch, _cvh
+            sortie[f"_c{k}"] = dessiner(lambda x, y, k=k: nom_du_quart(k, x, y))
+    return sortie
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -103,10 +160,12 @@ def main() -> None:
             RES_CREATIF / "item" / "plan_creatif.png")
 
         (RES_PEINTURE / "block").mkdir(parents=True, exist_ok=True)
-        recolorer(lire(f"{BLOCS_SPACECRAFT}window_block.png"), vitre).save(
-            RES_PEINTURE / "block" / "window_tinted.png")
+        neutre = recolorer(lire(f"{BLOCS_SPACECRAFT}window_block.png"), vitre)
+        neutre.save(RES_PEINTURE / "block" / "window_tinted.png")
+        for nom, image in vitres_connectees(neutre).items():
+            image.save(RES_PEINTURE / "block" / f"window_tinted{nom}.png")
 
-    print(f"{len(noms)} textures violettes, icône du Blueprint créatif et vitre neutre : prêtes.")
+    print(f"{len(noms)} textures violettes, icône du Blueprint créatif et vitres neutres : prêtes.")
 
 
 if __name__ == "__main__":

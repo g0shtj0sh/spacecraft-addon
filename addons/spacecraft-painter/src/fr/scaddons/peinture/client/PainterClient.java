@@ -73,14 +73,15 @@ public final class PainterClient implements ClientModInitializer {
         });
 
         Palette.charger();
-        PaintWheelKey.init();
+        ToucheInterface.init();
 
         ModelLoadingPlugin.register(ctx -> ctx.modifyBlockModelAfterBake().register((model, c) -> {
             BlockState state = c.state();
+            boolean fini = com.spacecraft.grid.construction.BuildStage.isComplete(state);
             if (PaintOps.armure(state)
                 || (state.hasProperty(PaintColor.PROPERTY) && state.getValue(PaintColor.PROPERTY) != PaintColor.NONE)) {
                 return model instanceof PeintModel ? model
-                    : new PeintModel(model, PaintOps.armure(state) && com.spacecraft.grid.construction.BuildStage.isComplete(state));
+                    : new PeintModel(model, PaintOps.armure(state) && fini, !PaintOps.armure(state) && fini);
             }
             return model;
         }));
