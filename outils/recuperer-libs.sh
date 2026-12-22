@@ -23,6 +23,7 @@ FABRIC_API_MODULES=(
     "fabric-lifecycle-events-v1:4.1.5+29b6eb019e"
     "fabric-model-loading-api-v1:8.0.18+c80601bb9e"
     "fabric-networking-api-v1:6.3.6+7c7bbfe49e"
+    "fabric-registry-sync-v0:7.1.2+c7bd5b8e9e"
     "fabric-renderer-api-v1:14.1.5+2b0d8a229e"
     "fabric-rendering-v1:25.3.4+515ac5339e"
     "fabric-screen-api-v1:5.2.2+5087f8249e"

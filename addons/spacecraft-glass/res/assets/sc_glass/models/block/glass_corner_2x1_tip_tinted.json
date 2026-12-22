@@ -1,0 +1,13 @@
+{
+  "parent": "spacecraft:block/template_armor_corner_2x1_tip",
+  "textures": {
+    "all": {
+      "sprite": "sc_glass:block/window_tinted",
+      "force_translucent": true
+    },
+    "particle": {
+      "sprite": "sc_glass:block/window_tinted",
+      "force_translucent": true
+    }
+  }
+}

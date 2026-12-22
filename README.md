@@ -8,7 +8,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 > Ce dépôt n'est pas affilié à SpaceCraft. Le site officiel est [spacecraftmc.fr](https://spacecraftmc.fr).
 > Il ne contient **aucun** code, texture ni modèle de SpaceCraft (tous droits réservés à son auteur) :
 > les addons en dépendent, comme n'importe quel mod dépend d'un autre.
-> Les jars des Releases de SpaceCraft Painter et Creatif SpaceCraft contiennent des textures dérivées de SpaceCraft
+> Les jars des Releases de SpaceCraft Painter, SpaceCraft Glass et Creatif SpaceCraft contiennent des textures dérivées de SpaceCraft
 > (recolorées), avec l'accord d'Oxilac.
 
 ## Les addons
@@ -16,7 +16,8 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | Addon | Côté | Ce qu'il fait |
 |---|---|---|
 | [SpaceCraft Custom HUD](addons/spacecraft-custom-hud) | client | déplacer, agrandir, masquer les panneaux du HUD de SpaceCraft ; thème de couleurs |
-| [SpaceCraft Painter](addons/spacecraft-painter) | client + serveur | pistolet de peinture (couleur libre, 16 matériaux, textures connectées) pour l'armure et les vitres ; vitres en 12 formes |
+| [SpaceCraft Painter](addons/spacecraft-painter) | client + serveur | pistolet de peinture (couleur libre, 16 matériaux, textures connectées) pour l'armure et les vitres |
+| [SpaceCraft Glass](addons/spacecraft-glass) | client + serveur | la vitre de SpaceCraft en 12 formes (pentes, coins, demi-vitre), à teinter avec Painter |
 | [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
 | [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
 
@@ -64,7 +65,7 @@ addons/<addon>/
   src/           code Java
   res/           fabric.mod.json, mixins, modèles, langues, textures à nous
   captures/      captures d'écran
-socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter et Creatif
+socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter, Glass et Creatif
                  (jar-in-jar, compilé et ajouté par compiler.sh). Ce n'est pas un mod à installer.
 communaute/      codes sources des addons des membres (rempli par le site, chacun avec SA licence)
 outils/          récupérer les bibliothèques, textures dérivées, compiler

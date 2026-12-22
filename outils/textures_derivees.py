@@ -7,7 +7,8 @@ de compiler :
 - Creatif SpaceCraft : versions violettes des blocs créatifs (liste : textures-violettes.txt)
   et icône du « Blueprint créatif » ;
 - SpaceCraft Painter : vitre au verre gris neutre, que la teinte de peinture colore proprement,
-  et ses versions à textures connectées (un seul cadre autour de plusieurs vitres).
+  et ses versions à textures connectées (un seul cadre autour de plusieurs vitres) ;
+- SpaceCraft Glass : la même vitre neutre, pour ses formes peintes.
 
 Usage (depuis la racine du dépôt) :
     uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0.jar
@@ -24,6 +25,7 @@ RACINE = Path(__file__).resolve().parent.parent
 LISTE_VIOLETTES = RACINE / "outils" / "textures-violettes.txt"
 RES_CREATIF = RACINE / "addons/creatif-spacecraft/res/assets/sc_creatif/textures"
 RES_PEINTURE = RACINE / "addons/spacecraft-painter/res/assets/sc_painter/textures"
+RES_GLASS = RACINE / "addons/spacecraft-glass/res/assets/sc_glass/textures"
 BLOCS_SPACECRAFT = "assets/spacecraft/textures/block/"
 
 TEINTE_VIOLETTE = 274 / 360  # teinte du Blueprint créatif (#7A2AB8)
@@ -162,6 +164,8 @@ def main() -> None:
         (RES_PEINTURE / "block").mkdir(parents=True, exist_ok=True)
         neutre = recolorer(lire(f"{BLOCS_SPACECRAFT}window_block.png"), vitre)
         neutre.save(RES_PEINTURE / "block" / "window_tinted.png")
+        (RES_GLASS / "block").mkdir(parents=True, exist_ok=True)
+        neutre.save(RES_GLASS / "block" / "window_tinted.png")
         for nom, image in vitres_connectees(neutre).items():
             image.save(RES_PEINTURE / "block" / f"window_tinted{nom}.png")
 

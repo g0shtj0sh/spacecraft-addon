@@ -1,4 +1,4 @@
-package fr.scaddons.peinture.glass;
+package fr.scaddons.socle.verre;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -6,7 +6,6 @@ import com.spacecraft.content.block.armor.ArmorMaterial;
 import com.spacecraft.content.block.armor.ArmorShapeBlock;
 import com.spacecraft.content.block.armor.shape.ArmorShape;
 import com.spacecraft.grid.construction.BuildStage;
-import fr.scaddons.peinture.PaintColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -66,18 +65,13 @@ public class GlassShapeBlock extends ArmorShapeBlock {
         return 1.0F;
     }
 
-    /** Entre deux vitres : face cachée si même couleur (règle des profils de SpaceCraft), gardée si couleurs différentes. */
+    /**
+     * Entre deux vitres terminées : face cachée si même couleur et si l'autre la couvre toute ;
+     * couleurs différentes : gardée. Contre le reste, règle de SpaceCraft.
+     */
     @Override
     protected boolean skipRendering(BlockState state, BlockState adjacent, Direction direction) {
-        if (adjacent.getBlock() instanceof GlassShapeBlock && state.hasProperty(PaintColor.PROPERTY) && adjacent.hasProperty(PaintColor.PROPERTY)
-                && state.getValue(PaintColor.PROPERTY) != adjacent.getValue(PaintColor.PROPERTY)) {
-            return false;
-        }
-        // contre une vitre pleine de la même couleur : pas de cloison à l'intérieur de la baie
-        if (adjacent.getBlock() instanceof TintedGlassBlock && BuildStage.isComplete(state) && BuildStage.isComplete(adjacent)
-                && state.getValue(PaintColor.PROPERTY) == adjacent.getValue(PaintColor.PROPERTY)) {
-            return true;
-        }
-        return super.skipRendering(state, adjacent, direction);
+        if (!Verre.est(adjacent) || !BuildStage.isComplete(state) || !BuildStage.isComplete(adjacent)) return super.skipRendering(state, adjacent, direction);
+        return Verre.couleur(state) == Verre.couleur(adjacent) && Verre.couvre(adjacent, state, direction);
     }
 }

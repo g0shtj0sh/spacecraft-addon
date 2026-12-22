@@ -1,0 +1,14 @@
+{
+  "block.sc_glass.glass_slope_1x1": "Vitre en pente",
+  "block.sc_glass.glass_corner": "Vitre en coin",
+  "block.sc_glass.glass_inv_corner": "Vitre en coin inversé",
+  "block.sc_glass.glass_half_block": "Demi-vitre",
+  "block.sc_glass.glass_slope_2x1_base": "Vitre en pente 2×1 (base)",
+  "block.sc_glass.glass_slope_2x1_tip": "Vitre en pente 2×1 (pointe)",
+  "block.sc_glass.glass_corner_2x1_base": "Vitre en coin 2×1 (base)",
+  "block.sc_glass.glass_corner_2x1_tip": "Vitre en coin 2×1 (pointe)",
+  "block.sc_glass.glass_inv_corner_2x1_base": "Vitre en coin inversé 2×1 (base)",
+  "block.sc_glass.glass_inv_corner_2x1_tip": "Vitre en coin inversé 2×1 (pointe)",
+  "block.sc_glass.glass_sloped_corner": "Vitre en coin pentu",
+  "block.sc_glass.glass_inv_sloped_corner": "Vitre en coin pentu inversé"
+}

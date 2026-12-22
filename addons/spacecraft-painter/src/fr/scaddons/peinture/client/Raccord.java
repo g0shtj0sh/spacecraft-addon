@@ -1,7 +1,7 @@
 package fr.scaddons.peinture.client;
 
 import fr.scaddons.peinture.Materiau;
-import fr.scaddons.peinture.PaintColor;
+import fr.scaddons.socle.verre.PaintColor;
 import fr.scaddons.peinture.PaintOps;
 import fr.scaddons.peinture.Peinture;
 import fr.scaddons.socle.client.SocleClient;

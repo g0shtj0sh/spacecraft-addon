@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_glass",
+  "version": "1.0.0",
+  "name": "SpaceCraft Glass",
+  "description": "La vitre de SpaceCraft en 12 formes : pentes, coins, demi-bloc, formes 2x1. Étanches, utilisables sur les vaisseaux et dans les plans. Se peint avec SpaceCraft Painter. Aucun bloc de SpaceCraft modifié. Addon non officiel pour SpaceCraft.",
+  "authors": [
+    "g0shtj0sh"
+  ],
+  "contact": {
+    "sources": "https://github.com/g0shtj0sh/spacecraft-addon"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "fr.scaddons.vitres.VitresMod"
+    ],
+    "client": [
+      "fr.scaddons.vitres.client.VitresClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": "0.2.0",
+    "sc_addons_core": ">=0.6.0"
+  },
+  "breaks": {
+    "sc_painter": "<0.9.0"
+  }
+}

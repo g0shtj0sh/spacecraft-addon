@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "sc_glass:glass_slope_1x1",
+    "sc_glass:glass_corner",
+    "sc_glass:glass_inv_corner",
+    "sc_glass:glass_half_block",
+    "sc_glass:glass_slope_2x1_base",
+    "sc_glass:glass_slope_2x1_tip",
+    "sc_glass:glass_corner_2x1_base",
+    "sc_glass:glass_corner_2x1_tip",
+    "sc_glass:glass_inv_corner_2x1_base",
+    "sc_glass:glass_inv_corner_2x1_tip",
+    "sc_glass:glass_sloped_corner",
+    "sc_glass:glass_inv_sloped_corner"
+  ]
+}

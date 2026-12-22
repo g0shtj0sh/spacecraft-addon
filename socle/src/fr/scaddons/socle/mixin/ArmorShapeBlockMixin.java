@@ -1,7 +1,7 @@
-package fr.scaddons.peinture.mixin;
+package fr.scaddons.socle.mixin;
 
 import com.spacecraft.content.block.armor.ArmorShapeBlock;
-import fr.scaddons.peinture.glass.GlassShapeBlock;
+import fr.scaddons.socle.verre.GlassShapeBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ArmorShapeBlock.class)
 public abstract class ArmorShapeBlockMixin {
     @Inject(method = "skipRendering", at = @At("HEAD"), cancellable = true)
-    private void painter$keepFaceBehindGlass(BlockState state, BlockState adjacent, Direction direction, CallbackInfoReturnable<Boolean> cir) {
+    private void socle$garderFaceBehindGlass(BlockState state, BlockState adjacent, Direction direction, CallbackInfoReturnable<Boolean> cir) {
         if (adjacent.getBlock() instanceof GlassShapeBlock && !(state.getBlock() instanceof GlassShapeBlock)) {
             cir.setReturnValue(false);
         }

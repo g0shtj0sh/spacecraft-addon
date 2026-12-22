@@ -1,9 +1,10 @@
 package fr.scaddons.peinture.glass;
 
+import fr.scaddons.socle.verre.GlassShapeBlock;
 import com.mojang.serialization.MapCodec;
 import com.spacecraft.content.block.WindowBlock;
 import com.spacecraft.grid.construction.BuildStage;
-import fr.scaddons.peinture.PaintColor;
+import fr.scaddons.socle.verre.PaintColor;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;

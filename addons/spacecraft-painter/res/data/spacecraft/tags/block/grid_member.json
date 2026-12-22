@@ -2,17 +2,53 @@
   "replace": false,
   "values": [
     "sc_painter:glass",
-    "sc_painter:glass_slope_1x1",
-    "sc_painter:glass_corner",
-    "sc_painter:glass_inv_corner",
-    "sc_painter:glass_half_block",
-    "sc_painter:glass_slope_2x1_base",
-    "sc_painter:glass_slope_2x1_tip",
-    "sc_painter:glass_corner_2x1_base",
-    "sc_painter:glass_corner_2x1_tip",
-    "sc_painter:glass_inv_corner_2x1_base",
-    "sc_painter:glass_inv_corner_2x1_tip",
-    "sc_painter:glass_sloped_corner",
-    "sc_painter:glass_inv_sloped_corner"
+    {
+      "id": "sc_painter:glass_slope_1x1",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_corner",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_inv_corner",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_half_block",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_slope_2x1_base",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_slope_2x1_tip",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_corner_2x1_base",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_corner_2x1_tip",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_inv_corner_2x1_base",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_inv_corner_2x1_tip",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_sloped_corner",
+      "required": false
+    },
+    {
+      "id": "sc_painter:glass_inv_sloped_corner",
+      "required": false
+    }
   ]
 }

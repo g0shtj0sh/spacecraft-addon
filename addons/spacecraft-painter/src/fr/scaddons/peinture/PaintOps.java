@@ -1,5 +1,6 @@
 package fr.scaddons.peinture;
 
+import fr.scaddons.socle.verre.PaintColor;
 import com.spacecraft.content.block.ArmorBlock;
 import com.spacecraft.content.block.WindowBlock;
 import com.spacecraft.content.block.armor.ArmorShapeBlock;
@@ -7,7 +8,7 @@ import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipRaycast;
-import fr.scaddons.peinture.glass.GlassShapeBlock;
+import fr.scaddons.socle.verre.GlassShapeBlock;
 import fr.scaddons.peinture.glass.TintedGlassBlock;
 import fr.scaddons.socle.SocleMonde;
 import fr.scaddons.socle.SocleVaisseau;

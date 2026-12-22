@@ -4,7 +4,7 @@
   "jar": "sc-painter",
   "categorie": "Construction",
   "cote": "client-serveur",
-  "resume": "Un pistolet de peinture pour l'armure et les vitres de SpaceCraft : couleur libre, 16 matériaux et textures connectées, au sol comme sur les vaisseaux, plus des vitres en 12 formes.",
+  "resume": "Un pistolet de peinture pour l'armure et les vitres de SpaceCraft : couleur libre, 16 matériaux et textures connectées, au sol comme sur les vaisseaux.",
   "dependances": [
     "SpaceCraft 0.2.0",
     "Fabric API"
@@ -33,7 +33,7 @@
     },
     {
       "fichier": "6-vitres-en-formes.webp",
-      "legende": "Les 12 vitres en formes, claires et teintées"
+      "legende": "Les 12 vitres en formes de l'addon SpaceCraft Glass, claires et teintées"
     },
     {
       "fichier": "7-vitres-teintees.webp",

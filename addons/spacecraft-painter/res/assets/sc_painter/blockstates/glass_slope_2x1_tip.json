@@ -126,7 +126,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip",
-        "x": 90
+        "x": 90,
+        "z": 270
       }
     },
     {
@@ -137,7 +138,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
-        "x": 90
+        "x": 90,
+        "z": 270
       }
     },
     {
@@ -148,7 +150,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip",
-        "x": 270
+        "x": 270,
+        "z": 90
       }
     },
     {
@@ -159,7 +162,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
-        "x": 270
+        "x": 270,
+        "z": 90
       }
     },
     {
@@ -191,7 +195,8 @@
         "paint": "none"
       },
       "apply": {
-        "model": "sc_painter:block/glass_slope_2x1_tip"
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "z": 180
       }
     },
     {
@@ -201,7 +206,8 @@
         "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
       },
       "apply": {
-        "model": "sc_painter:block/glass_slope_2x1_tip_tinted"
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "z": 180
       }
     },
     {
@@ -211,7 +217,8 @@
         "paint": "none"
       },
       "apply": {
-        "model": "sc_painter:block/glass_slope_2x1_tip"
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "z": 90
       }
     },
     {
@@ -221,7 +228,8 @@
         "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
       },
       "apply": {
-        "model": "sc_painter:block/glass_slope_2x1_tip_tinted"
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "z": 90
       }
     },
     {
@@ -251,7 +259,8 @@
         "paint": "none"
       },
       "apply": {
-        "model": "sc_painter:block/glass_slope_2x1_tip"
+        "model": "sc_painter:block/glass_slope_2x1_tip",
+        "z": 270
       }
     },
     {
@@ -261,7 +270,8 @@
         "paint": "white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black"
       },
       "apply": {
-        "model": "sc_painter:block/glass_slope_2x1_tip_tinted"
+        "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
+        "z": 270
       }
     },
     {
@@ -294,7 +304,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip",
-        "y": 180
+        "y": 180,
+        "z": 90
       }
     },
     {
@@ -305,7 +316,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
-        "y": 180
+        "y": 180,
+        "z": 90
       }
     },
     {
@@ -338,7 +350,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip",
-        "y": 180
+        "y": 180,
+        "z": 270
       }
     },
     {
@@ -349,7 +362,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
-        "y": 180
+        "y": 180,
+        "z": 270
       }
     },
     {
@@ -478,7 +492,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip",
-        "x": 90
+        "x": 90,
+        "z": 90
       }
     },
     {
@@ -489,7 +504,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
-        "x": 90
+        "x": 90,
+        "z": 90
       }
     },
     {
@@ -500,7 +516,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip",
-        "x": 270
+        "x": 270,
+        "z": 270
       }
     },
     {
@@ -511,7 +528,8 @@
       },
       "apply": {
         "model": "sc_painter:block/glass_slope_2x1_tip_tinted",
-        "x": 270
+        "x": 270,
+        "z": 270
       }
     },
     {

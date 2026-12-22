@@ -1,5 +1,7 @@
 package fr.scaddons.peinture;
 
+import fr.scaddons.socle.verre.FormesVerre;
+import fr.scaddons.socle.verre.PaintColor;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -12,6 +14,7 @@ import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipRaycast;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.sounds.SoundEvents;
@@ -65,15 +68,16 @@ public final class Painter implements ModInitializer {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "paint_gun"));
         PAINT_GUN = Registry.register(BuiltInRegistries.ITEM, key, new PaintGunItem(new Item.Properties().stacksTo(1).setId(key)));
         CreativeModeTabEvents.modifyOutputEvent(ModCreativeTabs.MAIN_KEY).register(out -> out.accept(PAINT_GUN));
-        fr.scaddons.peinture.glass.GlassShapes.register();
+        // Les vitres en formes sont dans l'addon SpaceCraft Glass. Sans lui, celles déjà posées restent en place (sans être proposées aux joueurs).
+        if (!FabricLoader.getInstance().isModLoaded(FormesVerre.ADDON)) {
+            FormesVerre.enregistrer(MOD_ID);
+            System.out.println("[SpaceCraft Painter] SpaceCraft Glass absent : les vitres en formes déjà posées sont gardées ; l'addon SpaceCraft Glass permet d'en poser d'autres");
+        }
         registerGlass();
         // Plans : nos vitres sont écrites dans le fichier sous forme de blocs SpaceCraft (lisible sans l'addon)
         fr.scaddons.socle.plan.Plans.ajouterSubstitut(st -> {
             if (st.getBlock() instanceof fr.scaddons.peinture.glass.TintedGlassBlock)
                 return fr.scaddons.socle.plan.Plans.copierEtats(st, com.spacecraft.registry.ModBlocks.WINDOW_BLOCK.defaultBlockState());
-            if (st.getBlock() instanceof fr.scaddons.peinture.glass.GlassShapeBlock g)
-                return fr.scaddons.socle.plan.Plans.copierEtats(st, com.spacecraft.registry.ModBlocks.armorShape(
-                    com.spacecraft.content.block.armor.ArmorMaterial.LIGHT, g.shape()).defaultBlockState());
             return null;
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, ctx, sel) -> register(dispatcher));

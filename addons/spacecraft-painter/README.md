@@ -3,7 +3,8 @@
 *Addon non officiel pour SpaceCraft.*
 
 Peins les blocs d'armure et teinte les vitres de SpaceCraft : couleur libre et 16 matériaux, comme dans Space Engineers.
-Ajoute aussi des vitres en 12 formes (pentes, coins, demi-bloc) qui s'assemblent avec les vaisseaux.
+Les vitres en 12 formes (pentes, coins, demi-vitre) sont maintenant dans un addon à part, [SpaceCraft Glass](../spacecraft-glass) : le pistolet les teinte aussi.
+Celles déjà posées avec une version d'avant la 0.9 sont gardées, même sans Glass.
 
 - **Côté** : client **et** serveur (les deux doivent l'avoir).
 - **Dépend de** : SpaceCraft 0.2.0, Fabric API, Minecraft 26.2.
@@ -59,7 +60,6 @@ Aucun bloc de SpaceCraft n'est modifié. La couleur est une « marque » rangée
 dans le chunk ou dans le vaisseau : elle suit l'assemblage, le désassemblage et la sauvegarde, et elle s'efface
 quand le bloc est cassé ou remplacé. La teinte est appliquée au rendu.
 Les mondes peints avec une version d'avant la 0.4.0 sont repris tout seuls au chargement.
-Les vitres en formes réutilisent les gabarits de forme de SpaceCraft (par dépendance, sans les recopier).
 
 ## Limites
 - Seulement l'armure et les vitres (pas la verrière du cockpit ni les blocs fonctionnels).
@@ -67,4 +67,3 @@ Les vitres en formes réutilisent les gabarits de forme de SpaceCraft (par dépe
 - Sans shader, les reflets du chromé et du poli sont dessinés. Le néon n'éclaire pas les blocs autour.
 - Avec le shader Photon, les vitres d'un vaisseau (peintes ou non) paraissent presque invisibles : celles de SpaceCraft font pareil.
 - Un joueur resté en 0.6 voit l'armure en couleur libre comme non peinte.
-- Les vitres en formes se posent en créatif ou par `/give` (pas dans la palette de construction de SpaceCraft).

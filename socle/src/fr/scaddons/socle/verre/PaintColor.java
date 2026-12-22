@@ -1,4 +1,4 @@
-package fr.scaddons.peinture;
+package fr.scaddons.socle.verre;
 
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.DyeColor;
@@ -27,7 +27,7 @@ public enum PaintColor implements StringRepresentable {
     RED("red", DyeColor.RED),
     BLACK("black", DyeColor.BLACK);
 
-    /** Propriété de NOS vitres seulement (sc_painter:glass et sc_painter:glass_<forme>). L'armure de SpaceCraft, elle, est peinte
+    /** Propriété de NOS vitres seulement (vitre peinte de Painter et vitres en formes). L'armure de SpaceCraft, elle, est peinte
      *  par une marque du socle (canal PEINTURE = ordinal) : aucun bloc de SpaceCraft ne reçoit de propriété. */
     public static final EnumProperty<PaintColor> PROPERTY = EnumProperty.create("paint", PaintColor.class);
 

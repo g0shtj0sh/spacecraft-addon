@@ -3,7 +3,7 @@ package fr.scaddons.peinture.client;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
-import fr.scaddons.peinture.PaintColor;
+import fr.scaddons.socle.verre.PaintColor;
 import fr.scaddons.peinture.Peinture;
 import java.io.IOException;
 import java.nio.file.Files;

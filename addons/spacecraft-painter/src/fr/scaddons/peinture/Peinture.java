@@ -1,5 +1,6 @@
 package fr.scaddons.peinture;
 
+import fr.scaddons.socle.verre.PaintColor;
 import fr.scaddons.socle.Canal;
 import java.util.Locale;
 import net.minecraft.network.chat.Component;

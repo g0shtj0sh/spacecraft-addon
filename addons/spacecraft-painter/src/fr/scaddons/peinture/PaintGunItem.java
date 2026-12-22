@@ -1,5 +1,6 @@
 package fr.scaddons.peinture;
 
+import fr.scaddons.socle.verre.PaintColor;
 import com.spacecraft.content.item.HandToolItem;
 import com.spacecraft.ship.ShipRaycast;
 import com.spacecraft.ship.interact.ShipTool;

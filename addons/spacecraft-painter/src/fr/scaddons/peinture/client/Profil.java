@@ -4,7 +4,7 @@ import com.spacecraft.content.block.WindowBlock;
 import com.spacecraft.content.block.armor.ArmorShapeBlock;
 import com.spacecraft.content.block.armor.shape.ShapeGeometry;
 import com.spacecraft.grid.construction.BuildStage;
-import fr.scaddons.peinture.PaintColor;
+import fr.scaddons.socle.verre.PaintColor;
 import fr.scaddons.peinture.PaintOps;
 import java.util.ArrayList;
 import java.util.List;

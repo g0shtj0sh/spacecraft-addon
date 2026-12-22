@@ -1,0 +1,28 @@
+{
+  "slug": "spacecraft-glass",
+  "nom": "SpaceCraft Glass",
+  "jar": "sc-glass",
+  "categorie": "Construction",
+  "cote": "client-serveur",
+  "resume": "La vitre de SpaceCraft en 12 formes : pentes, coins, demi-vitre et formes 2×1, pour des verrières qui suivent la coque. Se teinte avec SpaceCraft Painter.",
+  "dependances": [
+    "SpaceCraft 0.2.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": false,
+  "captures": [
+    {
+      "fichier": "1-douze-formes.webp",
+      "legende": "Les 12 formes"
+    },
+    {
+      "fichier": "2-teintees.webp",
+      "legende": "Les mêmes, teintées au pistolet de SpaceCraft Painter"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "ordre": 4,
+  "sous_titre": "addon non officiel pour SpaceCraft",
+  "socle": true
+}

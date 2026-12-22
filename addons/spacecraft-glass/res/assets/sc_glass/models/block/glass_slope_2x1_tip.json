@@ -1,0 +1,13 @@
+{
+  "parent": "spacecraft:block/template_armor_slope_2x1_tip",
+  "textures": {
+    "all": {
+      "sprite": "spacecraft:block/window_block",
+      "force_translucent": true
+    },
+    "particle": {
+      "sprite": "spacecraft:block/window_block",
+      "force_translucent": true
+    }
+  }
+}

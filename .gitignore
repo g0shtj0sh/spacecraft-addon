@@ -7,3 +7,4 @@ addons/creatif-spacecraft/res/assets/sc_creatif/textures/block/violet/
 addons/creatif-spacecraft/res/assets/sc_creatif/textures/item/plan_creatif.png
 addons/spacecraft-painter/res/assets/sc_painter/textures/block/window_tinted*.png
 __pycache__/
+addons/spacecraft-glass/res/assets/sc_glass/textures/block/window_tinted.png

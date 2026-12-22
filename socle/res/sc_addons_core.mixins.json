@@ -19,7 +19,10 @@
     "BlueprintPrinterLayoutMixin",
     "ProjectionServiceMixin",
     "ProjectionSyncMixin",
-    "BlueprintPreviewServiceMixin"
+    "BlueprintPreviewServiceMixin",
+    "ArmorShapeBlockMixin",
+    "WindowBlockMixin",
+    "MappedRegistryMixin"
   ],
   "injectors": {
     "defaultRequire": 1
