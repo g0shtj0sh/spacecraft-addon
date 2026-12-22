@@ -1,0 +1,13 @@
+{
+  "key.sc_horizon.reglages": "Horizon : réglages",
+  "sc_horizon.reglages.titre": "SpaceCraft Horizon",
+  "sc_horizon.reglages.vaisseaux": "Vaisseaux lointains : %s",
+  "sc_horizon.reglages.joueurs": "Joueurs lointains : %s",
+  "sc_horizon.reglages.blocs": "%s blocs",
+  "sc_horizon.reglages.pseudos": "Pseudos au loin (si le serveur les donne) : %s",
+  "sc_horizon.reglages.reperes": "Point lumineux sur les joueurs : %s",
+  "sc_horizon.reglages.qualite": "Détail des vaisseaux : %s",
+  "sc_horizon.reglages.qualite.0": "Rapide",
+  "sc_horizon.reglages.qualite.1": "Normal",
+  "sc_horizon.reglages.qualite.2": "Fin"
+}

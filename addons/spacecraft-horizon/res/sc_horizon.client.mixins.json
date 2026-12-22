@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "fr.scaddons.horizon.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["BoiteAccessor", "EntityRendererMixin", "LevelExtractorMixin", "ShipEntityRendererMixin", "SpriteContentsAccessor"],
+  "injectors": { "defaultRequire": 0 }
+}

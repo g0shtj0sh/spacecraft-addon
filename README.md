@@ -18,6 +18,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [SpaceCraft Custom HUD](addons/spacecraft-custom-hud) | client | déplacer, agrandir, masquer les panneaux du HUD de SpaceCraft ; thème de couleurs |
 | [SpaceCraft Painter](addons/spacecraft-painter) | client + serveur | pistolet de peinture (couleur libre, 16 matériaux, textures connectées) pour l'armure et les vitres ; vitres en 12 formes |
 | [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
+| [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **SpaceCraft 0.2.0** et **Fabric API**.
 Chaque addon marche seul : rien d'autre à installer.
@@ -37,7 +38,7 @@ ne couvre pas `communaute/`.
 2. Mets-le dans le dossier `mods/` de ton instance SpaceCraft (et sur le serveur pour les addons « client + serveur »).
 3. Lance le jeu.
 
-SpaceCraft Painter et Creatif SpaceCraft ne changent rien à SpaceCraft (même empreinte que le mod seul) : tu peux les garder installés pour jouer sur le serveur officiel `play.spacecraftmc.fr`.
+SpaceCraft Painter, Creatif SpaceCraft et SpaceCraft Horizon ne changent rien à SpaceCraft (même empreinte que le mod seul) : tu peux les garder installés pour jouer sur le serveur officiel `play.spacecraftmc.fr`.
 Leurs fonctions marchent sur les serveurs qui les ont (ton monde solo, ton serveur à toi).
 
 ## Compiler

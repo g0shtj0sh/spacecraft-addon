@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compile un addon (ou tous) : bash outils/compiler.sh [spacecraft-custom-hud|spacecraft-painter|creatif-spacecraft]
+# Compile un addon (ou tous) : bash outils/compiler.sh [spacecraft-custom-hud|spacecraft-painter|creatif-spacecraft|spacecraft-horizon]
 # Jars produits dans dist/. Il faut Java 25 (javac), libs/ rempli (outils/recuperer-libs.sh)
 # et, pour Painter et Creatif, les textures dérivées (outils/textures_derivees.py).
 #
@@ -37,6 +37,11 @@ compiler() {
     travail=$(mktemp -d)
     classpath="$RACINE/libs/*"
     if [ "$(lire "$dossier/addon.json" socle)" = "True" ]; then
+        compiler_socle
+        classpath="$classpath:$SOCLE"
+    fi
+    # "socle_facultatif" : compilé avec le Core (peinture de Painter), sans l'embarquer
+    if [ "$(lire "$dossier/addon.json" socle_facultatif)" = "True" ]; then
         compiler_socle
         classpath="$classpath:$SOCLE"
     fi

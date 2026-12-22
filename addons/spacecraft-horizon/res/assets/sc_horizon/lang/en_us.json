@@ -1,0 +1,13 @@
+{
+  "key.sc_horizon.reglages": "Horizon: settings",
+  "sc_horizon.reglages.titre": "SpaceCraft Horizon",
+  "sc_horizon.reglages.vaisseaux": "Distant ships: %s",
+  "sc_horizon.reglages.joueurs": "Distant players: %s",
+  "sc_horizon.reglages.blocs": "%s blocks",
+  "sc_horizon.reglages.pseudos": "Distant names (if the server sends them): %s",
+  "sc_horizon.reglages.reperes": "Light dot on players: %s",
+  "sc_horizon.reglages.qualite": "Ship detail: %s",
+  "sc_horizon.reglages.qualite.0": "Fast",
+  "sc_horizon.reglages.qualite.1": "Normal",
+  "sc_horizon.reglages.qualite.2": "Fine"
+}

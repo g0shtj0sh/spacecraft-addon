@@ -2,7 +2,7 @@
 # Télécharge dans libs/ tout ce qu'il faut pour compiler les addons, SAUF le jar de SpaceCraft
 # (tous droits réservés : copie-le toi-même depuis ton dossier mods/ dans libs/spacecraft-0.2.0.jar).
 #   bash outils/recuperer-libs.sh
-# Sources officielles uniquement : Mojang (Minecraft 26.2 et ses bibliothèques) et le dépôt Maven de Fabric.
+# Sources officielles uniquement : Mojang (Minecraft 26.2 et ses bibliothèques), le dépôt Maven de Fabric et Modrinth (Distant Horizons).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p libs
@@ -57,6 +57,9 @@ for module in "${FABRIC_API_MODULES[@]}"; do
     nom=${module%%:*}; v=${module#*:}
     telecharger "$FABRIC_MAVEN/fabric-api/$nom/$v/$nom-$v.jar" "$nom-$v.jar"
 done
+
+echo "Distant Horizons (SpaceCraft Horizon s'en sert s'il est installé) :"
+telecharger "https://cdn.modrinth.com/data/uCdwusMi/versions/P7LAZZ88/DistantHorizons-3.4.1-26.2-fabric-neoforge.jar" "DistantHorizons-3.4.1-26.2-fabric-neoforge.jar"
 
 if [ ! -f libs/spacecraft-0.2.0.jar ]; then
     echo

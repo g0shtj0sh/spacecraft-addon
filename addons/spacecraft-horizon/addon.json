@@ -1,0 +1,37 @@
+{
+  "slug": "spacecraft-horizon",
+  "nom": "SpaceCraft Horizon",
+  "jar": "sc-horizon",
+  "categorie": "Interface",
+  "cote": "client-serveur",
+  "resume": "Vois les vaisseaux et les joueurs de très loin, avec leur forme et leur peinture, et garde ton vaisseau à l'écran en vol rapide.",
+  "dependances": [
+    "SpaceCraft 0.2.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": true,
+  "captures": [
+    {
+      "fichier": "1-vol-rapide.webp",
+      "legende": "Vol à 80 blocs/s, terrain pas encore reçu : à gauche sans Horizon, à droite avec"
+    },
+    {
+      "fichier": "2-loin-600.webp",
+      "legende": "Trois vaisseaux vus à 600 blocs, avec 8 chunks de distance de vue (image agrandie)"
+    },
+    {
+      "fichier": "3-cockpit.webp",
+      "legende": "Le cockpit reste affiché en vol rapide, sans terrain autour"
+    },
+    {
+      "fichier": "4-espace.webp",
+      "legende": "Dans l'espace, un X-wing à 600 blocs (image agrandie)"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "ordre": 4,
+  "socle": false,
+  "socle_facultatif": true,
+  "sous_titre": "addon non officiel pour SpaceCraft"
+}

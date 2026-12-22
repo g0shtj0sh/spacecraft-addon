@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_horizon",
+  "version": "1.0.0",
+  "name": "SpaceCraft Horizon",
+  "description": "Voir les vaisseaux et les joueurs de très loin (2 000 blocs et plus). À installer sur le serveur et chez le joueur. Chez le joueur seul : garde ton vaisseau affiché en vol rapide. Distant Horizons facultatif. Addon non officiel pour SpaceCraft.",
+  "authors": ["g0shtj0sh"],
+  "contact": { "sources": "https://github.com/g0shtj0sh/spacecraft-addon" },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fr.scaddons.horizon.Horizon"],
+    "client": ["fr.scaddons.horizon.client.HorizonClient"]
+  },
+  "mixins": ["sc_horizon.mixins.json", { "config": "sc_horizon.client.mixins.json", "environment": "client" }],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": "0.2.0"
+  },
+  "suggests": { "distanthorizons": "*", "sc_painter": "*" }
+}
