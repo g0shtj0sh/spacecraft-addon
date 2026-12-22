@@ -8,6 +8,7 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.block.BlockStateModelSet;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -74,12 +75,12 @@ final class Maillage {
             for (Direction d : Direction.values()) a.faces.addAll(p.getQuads(d));
         }
         a.vide = a.faces.isEmpty();
-        int defaut = teinter(moyenne(modeles.getParticleMaterial(etat).sprite(), 0, 0, 1, 1), peinture);
+        int defaut = teinter(moyenne(modeles.getParticleMaterial(etat).sprite(), 0, 0, 1, 1), peinture != 0 ? peinture : teinteDuBloc(etat, 0));
         a.couleursFaces = new int[a.faces.size()];
         long[][] somme = new long[6][4];
         for (int i = 0; i < a.couleursFaces.length; i++) {
             BakedQuad q = a.faces.get(i);
-            int c = a.couleursFaces[i] = teinter(moyenne(q), peinture);
+            int c = a.couleursFaces[i] = teinter(moyenne(q), peinture != 0 ? peinture : teinteDuBloc(etat, q.materialInfo().tintIndex()));
             long[] s = somme[q.direction().ordinal()];
             s[0] += c >> 16 & 255;
             s[1] += c >> 8 & 255;
@@ -99,6 +100,12 @@ final class Maillage {
         if (p == 0) return 0;
         if (p >= 17) return 0xFF000000 | marque >>> 6 & 0xFFFFFF;
         return 0xFF000000 | DyeColor.byId(p - 1).getTextureDiffuseColor() & 0xFFFFFF;
+    }
+
+    /** Teinte que le bloc porte dans son état (vitre peinte d'une des 16 teintes, feuillage...). 0 = aucune. */
+    private static int teinteDuBloc(BlockState etat, int index) {
+        BlockTintSource t = index < 0 ? null : Minecraft.getInstance().getBlockColors().getTintSource(etat, index);
+        return t == null ? 0 : 0xFF000000 | t.color(etat);
     }
 
     private static int teinter(int c, int peinture) {
