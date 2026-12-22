@@ -123,6 +123,18 @@ public final class CreatifMod implements ModInitializer {
                 }))
                 .then(Banc.node())
                 .then(VioletCmd.node())
+                .then(Commands.literal("vider").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    if (!(p.pick(8.0, 1.0F, false) instanceof BlockHitResult hit)
+                        || !(p.level().getBlockEntity(hit.getBlockPos()) instanceof CargoContainerBlockEntity cargo)) {
+                        c.getSource().sendFailure(Component.literal("Vise un conteneur (au sol)"));
+                        return 0;
+                    }
+                    cargo.clearContent();
+                    cargo.setChanged();
+                    c.getSource().sendSuccess(() -> Component.literal("Conteneur vidé"), false);
+                    return 1;
+                }))
                 .then(Commands.literal("remplir").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     if (!(p.pick(8.0, 1.0F, false) instanceof BlockHitResult hit)

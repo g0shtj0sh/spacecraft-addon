@@ -15,6 +15,11 @@ public interface BlueprintDataAccess {
     @Accessor("blocks")
     ShipBlockStorage sca$blocks();
 
+    @Invoker("keptBounds")
+    static net.minecraft.world.level.levelgen.structure.BoundingBox sca$bornes(ShipBlockStorage source) {
+        throw new AssertionError();
+    }
+
     @Invoker("<init>")
     static BlueprintData sca$creer(UUID id, String name, UUID author, String authorName, long created, BlockPos anchor,
                                   Direction anchorFacing, ShipBlockStorage blocks, int version) {

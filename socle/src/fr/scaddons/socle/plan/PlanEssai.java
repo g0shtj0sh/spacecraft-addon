@@ -60,6 +60,7 @@ public final class PlanEssai {
         try {
             BlueprintData plan = BlueprintData.capture(UUID.randomUUID(), "essai", null, "socle", System.currentTimeMillis(),
                 proche.getStorage(), st -> false);
+            Reglages.capturer(proche, plan);
             dire(src, "vaisseau " + proche.getId() + " : " + texte(SocleVaisseau.de(proche.getStorage())) + " -> plan : " + texte(Plans.de(plan)));
             byte[] bytes = BlueprintFiles.encodeTransfer(plan);
             Files.write(dossier(level).resolve("socle_essai.nbt"), bytes);

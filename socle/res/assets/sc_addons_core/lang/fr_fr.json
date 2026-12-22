@@ -1,0 +1,6 @@
+{
+  "message.sc_addons_core.plan.lost_targets": "Plan : %s action(s) visaient un bloc hors de ce vaisseau, elles ne sont pas gardées.",
+  "message.sc_addons_core.plan.programs_stopped": "Plan : %s programme(s) posé(s) à l'arrêt. Lis-les, puis lance-les depuis leur bloc programmable.",
+  "message.sc_addons_core.plan.sensors_off": "Plan d'un autre joueur : %s capteur(s) ou contrôleur(s) posé(s) éteint(s). Vérifie leurs actions, puis allume-les.",
+  "message.sc_addons_core.plan.too_big": "Plan : trop de réglages pour un seul plan. Les blocs sont enregistrés, pas leurs réglages."
+}

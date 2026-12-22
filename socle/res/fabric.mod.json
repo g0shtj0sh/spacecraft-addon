@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc_addons_core",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "name": "SpaceCraft Addons Core",
   "description": "Base commune embarquée dans les addons SpaceCraft Painter, Creatif SpaceCraft et SpaceCraft Glass : retient des « marques » sur les blocs (peinture, bloc créatif) à côté des blocs, sans rien changer aux blocs, états ni données de SpaceCraft. Pas un mod à installer seul. Addon non officiel pour SpaceCraft.",
   "authors": [

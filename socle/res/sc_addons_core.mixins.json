@@ -13,6 +13,8 @@
     "SerializableChunkDataMixin",
     "BlueprintDataAccess",
     "BlueprintDataMixin",
+    "BlueprintCaptureMixin",
+    "BlueprintPrinterMixin",
     "BlueprintFilesMixin",
     "ProjectorBlockEntityMixin",
     "BlueprintPrinterAccess",

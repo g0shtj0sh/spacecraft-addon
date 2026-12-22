@@ -24,6 +24,12 @@ public abstract class BlueprintDataMixin {
         throw new AssertionError();
     }
 
+    /** Même plan, réglages différents = pas le même plan (SpaceCraft partage en mémoire les plans « identiques »). */
+    @Inject(method = "sameAs", at = @At("RETURN"), cancellable = true)
+    private void socle$memesReglages(BlueprintData other, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ() && !fr.scaddons.socle.plan.Reglages.pareils((BlueprintData) (Object) this, other)) cir.setReturnValue(false);
+    }
+
     @Inject(method = "capture", at = @At("RETURN"))
     private static void socle$capture(UUID id, String name, UUID author, String authorName, long created, ShipBlockStorage source,
                                         Predicate<BlockState> isAnchor, CallbackInfoReturnable<BlueprintData> cir) {

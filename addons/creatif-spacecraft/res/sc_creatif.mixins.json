@@ -7,6 +7,7 @@
     "ReactorMixin",
     "GasTankMixin",
     "ContainerMixin",
+    "CargoMenuMixin",
     "ConveyorSourceMixin",
     "ShipWelderMixin",
     "BlueprintItemMixin",

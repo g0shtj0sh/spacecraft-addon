@@ -10,6 +10,7 @@ import com.spacecraft.ship.ShipEntity;
 import fr.scaddons.socle.SocleMonde;
 import fr.scaddons.socle.SocleVaisseau;
 import fr.scaddons.socle.plan.Plans;
+import fr.scaddons.socle.plan.PoseReglages;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -33,6 +34,11 @@ public abstract class ProjectionServiceMixin {
         if (cir.getReturnValue() == null || !cir.getReturnValue().placed() || context.level().isClientSide()) return;
         BlueprintData plan = buildable.entry().projector().plan();
         if (plan == null) return;
+        try {
+            PoseReglages.projete(context, gridPos, buildable.entry().projector(), buildable.entry().projection().transform(), placer).dire(placer);
+        } catch (RuntimeException e) {
+            fr.scaddons.socle.Socle.log("projection : réglages non remis (" + e + ")");
+        }
         BlockPos planPos = buildable.entry().projection().transform().toPlan(gridPos);
         int v = Plans.pourPose(Plans.de(plan).get(planPos.asLong()), source.infinite());
         if (v == 0) return;

@@ -20,9 +20,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Même règle que l'usure de SpaceCraft : un bloc remplacé par un autre bloc perd ses marques.
  */
 @Mixin(ShipBlockStorage.class)
-public abstract class ShipBlockStorageMixin implements StockageMarques {
+public abstract class ShipBlockStorageMixin implements StockageMarques, fr.scaddons.socle.plan.StockageReglages {
     @Unique private volatile Marques sca$marques;
     @Unique private static final ThreadLocal<Marques> SCA$REPRISE = new ThreadLocal<>();
+
+    @Unique private volatile fr.scaddons.socle.plan.Reglages sca$reglages;
+
+    @Override
+    public fr.scaddons.socle.plan.Reglages sca$reglages() {
+        return sca$reglages;
+    }
+
+    @Override
+    public void sca$setReglages(fr.scaddons.socle.plan.Reglages reglages) {
+        this.sca$reglages = reglages;
+    }
 
     @Shadow public abstract BlockState getBlockState(int x, int y, int z);
 

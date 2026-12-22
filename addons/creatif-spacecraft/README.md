@@ -26,7 +26,22 @@ recherche, aperçu 3D qui tourne, charger, renommer, supprimer, ouvrir le dossie
 Avec [SpaceCraft Painter](../spacecraft-painter), l'aperçu montre aussi la peinture du vaisseau : couleurs, matériaux et vitres teintées.
 Blueprint vierge + clic droit sur un de tes vaisseaux : l'enregistrer en plan, avec son nom.
 
+## Un vaisseau enregistré garde ses réglages (0.7.0)
+Un plan retient maintenant les noms, les groupes, les barres d'actions (siège, cockpit, boutons), les minuteries, capteurs,
+contrôleurs d'événements, filtres de trieurs, portes de hangar, articulations, roues, gravité, connecteurs et programmes.
+Une fois posé, dans n'importe quel sens, le vaisseau retrouve ses commandes, et chaque copie ne commande que ses propres blocs.
+Ça marche avec le Blueprint créatif, l'impression et la construction en survie au Projecteur.
+
+- **Jamais copiés** : contenu des conteneurs, énergie, gaz, carburant, munitions, propriétaire, case « tout le monde peut appuyer ».
+- **Programmes** : posés à l'arrêt. Lis-les, puis lance-les.
+- **Plan d'un autre joueur** : capteurs et contrôleurs sont posés éteints, un message te le dit.
+- **Action vers un bloc hors du vaisseau** (ta base, par exemple) : retirée, un message te le dit.
+- **Plans enregistrés avant la 0.7.0** : ils se posent comme avant, mais leurs réglages n'ont jamais été dans le fichier.
+  Réenregistre le vaisseau d'origine.
+- L'addon doit être à jour sur le serveur **et** chez toi. Sans lui, SpaceCraft lit le même plan, sans les réglages.
+
 ## Commandes (op)
+- `/sccreatif vider` en visant un conteneur : le vide (Maj + clic et les touches 1 à 9 donnent une copie, la case reste pleine).
 - `/sccreatif` : donne tous les objets ; `/sccreatif plan` : rend créatif le premier plan écrit du sac.
 - `/sccreatif remplir` en visant un conteneur : une pile de chaque composant de construction et des munitions.
 - `/sccreatif violet [rayon]` : passe en violet les blocs créatifs d'un ancien monde.

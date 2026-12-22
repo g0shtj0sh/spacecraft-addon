@@ -25,7 +25,7 @@ public abstract class BlueprintFilesMixin {
     private static void socle$encode(BlueprintData data, CallbackInfoReturnable<CompoundTag> cir) throws IOException {
         if (Boolean.TRUE.equals(SCA$DEDANS.get())) return;
         Plans.Copie copie = Plans.copieSansNosBlocs(data);
-        CompoundTag extra = Plans.versNbt(Plans.de(data), copie == null ? null : copie.originaux());
+        CompoundTag extra = Plans.versNbt(Plans.de(data), copie == null ? null : copie.originaux(), fr.scaddons.socle.plan.Reglages.de(data));
         if (extra == null) return;
         BlueprintData cible = copie == null ? data : BlueprintDataAccess.sca$creer(data.id(), data.name(), data.author(), data.authorName(),
             data.created(), data.anchor(), data.anchorFacing(), copie.stockage(), data.version());

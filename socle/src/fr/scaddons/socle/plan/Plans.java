@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  * PLANS (0.2.0) : les marques (peinture, violet) suivent un plan de SpaceCraft, sans toucher à son format.
  * - En mémoire : les marques sont dans le stockage du plan (même champ à nous que pour un vaisseau).
  * - Dans un fichier de plan (.nbt), un transfert ou un projecteur : une clé À CÔTÉ, « sc_addons_core »
- *   { m: marques, b: [ { p: position, s: bloc d'origine } ] } ; SpaceCraft seul l'ignore.
+ *   { m: marques, b: [ { p: position, s: bloc d'origine } ], r: réglages des blocs } ; SpaceCraft seul l'ignore.
  * - Nos BLOCS (vitres peintes, vitres en forme…) n'existent pas sans nos addons : dans le fichier, ils sont écrits
  *   sous la forme d'un bloc de SpaceCraft équivalent (substitut déclaré par l'addon) et le bloc d'origine est gardé
  *   dans « b ». Avec l'addon : le bloc d'origine revient. Sans : le plan reste lisible (le substitut).
@@ -82,36 +82,40 @@ public final class Plans {
     // ---- fichier ----
 
     /** Ce qu'on ajoute au NBT d'un plan, ou null si rien. Les blocs « à nous » ont déjà été remplacés (voir encode). */
-    public static @Nullable CompoundTag versNbt(Marques m, @Nullable ListTag originaux) {
+    public static @Nullable CompoundTag versNbt(Marques m, @Nullable ListTag originaux, @Nullable Reglages reglages) {
         boolean marques = m != null && !m.isEmpty();
         boolean blocs = originaux != null && !originaux.isEmpty();
-        if (!marques && !blocs) return null;
+        if (!marques && !blocs && reglages == null) return null;
         CompoundTag t = new CompoundTag();
         if (marques) t.put("m", Marques.CODEC.encodeStart(NbtOps.INSTANCE, m).getOrThrow());
         if (blocs) t.put("b", originaux);
+        if (reglages != null) t.put(Reglages.CLE, reglages.versNbt());
         return t;
     }
 
     /** Lecture de la clé « sc_addons_core » + reprise des vieux plans (anciennes propriétés dans les états). */
-    public record Lu(Marques marques, @Nullable ListTag originaux) {}
+    public record Lu(Marques marques, @Nullable ListTag originaux, @Nullable Reglages reglages) {}
 
     public static @Nullable Lu lire(CompoundTag racine) {
         Marques anciennes = Migration.vaisseau(racine.get("blocks"));
         Marques m = null;
         ListTag b = null;
+        Reglages r = null;
         if (racine.get(CLE) instanceof CompoundTag t) {
             Tag tm = t.get("m");
             if (tm != null) m = Marques.CODEC.parse(NbtOps.INSTANCE, tm).resultOrPartial(e -> Socle.log("plan : marques illisibles (" + e + ")")).orElse(null);
             b = t.getListOrEmpty("b");
+            r = Reglages.lire(t.get(Reglages.CLE));
         }
         Marques tout = Marques.fusion(anciennes, m);
-        if ((tout == null || tout.isEmpty()) && (b == null || b.isEmpty())) return null;
-        return new Lu(tout == null ? Marques.VIDE : tout, b);
+        if ((tout == null || tout.isEmpty()) && (b == null || b.isEmpty()) && r == null) return null;
+        return new Lu(tout == null ? Marques.VIDE : tout, b, r);
     }
 
     /** Remet nos blocs (si l'addon est là) puis les marques, dans le stockage d'un plan décodé. */
     public static void appliquer(BlueprintData plan, Lu lu) {
         ShipBlockStorage s = stockage(plan);
+        Reglages.ranger(plan, lu.reglages());
         int remis = 0, absents = 0;
         if (lu.originaux() != null) {
             for (Tag t : lu.originaux()) {
