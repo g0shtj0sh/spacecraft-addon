@@ -12,4 +12,9 @@ public interface PorteMarques {
     default int sca$marque(net.minecraft.core.BlockPos pos) {
         return 0;
     }
+
+    /** Position du getter ramenée en position locale du vaisseau. */
+    default net.minecraft.core.BlockPos sca$local(net.minecraft.core.BlockPos pos) {
+        return pos;
+    }
 }

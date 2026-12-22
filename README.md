@@ -16,7 +16,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | Addon | Côté | Ce qu'il fait |
 |---|---|---|
 | [SpaceCraft Custom HUD](addons/spacecraft-custom-hud) | client | déplacer, agrandir, masquer les panneaux du HUD de SpaceCraft ; thème de couleurs |
-| [SpaceCraft Painter](addons/spacecraft-painter) | client + serveur | pistolet de peinture (16 couleurs) pour l'armure et les vitres ; vitres en 12 formes |
+| [SpaceCraft Painter](addons/spacecraft-painter) | client + serveur | pistolet de peinture (couleur libre, 16 matériaux) pour l'armure et les vitres ; vitres en 12 formes |
 | [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **SpaceCraft 0.2.0** et **Fabric API**.

@@ -36,8 +36,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import fr.scaddons.peinture.glass.TintedGlassBlock;
-import fr.scaddons.socle.Canal;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -45,19 +43,22 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.Arrays;
-import java.util.Optional;
 
-/** Addon « Peinture » pour SpaceCraft : pistolet de peinture + commande /paint. Usage privé. */
+/** Addon « Peinture » pour SpaceCraft : pistolet de peinture (couleur libre + matériau) + commande /paint. */
 public final class Painter implements ModInitializer {
     public static final String MOD_ID = "sc_painter";
     public static Item PAINT_GUN;
     /** Vitre de SpaceCraft peinte (notre bloc). */
     public static TintedGlassBlock GLASS;
 
-    private static final SimpleCommandExceptionType BAD_COLOR =
-        new SimpleCommandExceptionType(Component.literal("Couleur inconnue (none, white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red, black)"));
-    private static final SuggestionProvider<CommandSourceStack> COLORS = (ctx, b) ->
-        SharedSuggestionProvider.suggest(Arrays.stream(PaintColor.values()).map(PaintColor::getSerializedName), b);
+    private static final SimpleCommandExceptionType BAD_COLOR = new SimpleCommandExceptionType(Component.translatable("message.sc_painter.inconnue"));
+    /** « <couleur> [matériau] » : propose la couleur, puis le matériau. */
+    private static final SuggestionProvider<CommandSourceStack> COLORS = (ctx, b) -> {
+        String r = b.getRemaining();
+        int i = r.indexOf(' ');
+        return i < 0 ? SharedSuggestionProvider.suggest(Arrays.stream(PaintColor.values()).map(PaintColor::getSerializedName), b)
+            : SharedSuggestionProvider.suggest(Arrays.stream(Materiau.values()).map(m -> m.id), b.createOffset(b.getStart() + i + 1));
+    };
 
     @Override
     public void onInitialize() {
@@ -79,19 +80,25 @@ public final class Painter implements ModInitializer {
 
         // Menu radial (client) -> couleur du pistolet tenu en main (main droite d'abord, sinon main gauche)
         PayloadTypeRegistry.serverboundPlay().register(SetColorPayload.TYPE, SetColorPayload.CODEC);
-        ServerPlayNetworking.registerGlobalReceiver(SetColorPayload.TYPE, (payload, ctx) -> {
-            ServerPlayer player = ctx.player();
-            PaintColor c = PaintColor.byOrdinal(payload.color());
-            for (InteractionHand hand : InteractionHand.values()) {
-                ItemStack stack = player.getItemInHand(hand);
-                if (stack.getItem() instanceof PaintGunItem) {
-                    PaintGunItem.setColor(stack, c);
-                    player.sendOverlayMessage(Component.literal("Couleur : ").append(PaintGunItem.label(c)));
-                    player.level().playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4F, 1.6F);
-                    return;
-                }
-            }
+        ServerPlayNetworking.registerGlobalReceiver(SetColorPayload.TYPE, (payload, ctx) -> // joueur resté en 0.6
+            regler(ctx.player(), Peinture.de(PaintColor.byOrdinal(payload.color())), -1));
+        PayloadTypeRegistry.serverboundPlay().register(ReglerPayload.TYPE, ReglerPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(ReglerPayload.TYPE, (payload, ctx) -> {
+            Peinture p = payload.reglage();
+            if (p != null) regler(ctx.player(), p, payload.secondaire());
         });
+    }
+
+    /** Règle le pistolet tenu en main (main droite d'abord) ; rien si le joueur n'en tient pas. */
+    private static void regler(ServerPlayer player, Peinture p, int secondaire) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!(stack.getItem() instanceof PaintGunItem)) continue;
+            PaintGunItem.setColor(stack, p, secondaire < 0 ? PaintGunItem.secondaire(stack) : secondaire);
+            player.sendOverlayMessage(Component.translatable("message.sc_painter.couleur", p.nom()));
+            player.level().playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4F, 1.6F);
+            return;
+        }
     }
 
     /** La vitre de SpaceCraft (window_block). */
@@ -110,17 +117,22 @@ public final class Painter implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, ikey, new BlockItem(GLASS, new Item.Properties().setId(ikey).useBlockDescriptionPrefix()));
     }
 
-    private static PaintColor color(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        PaintColor c = PaintColor.byId(StringArgumentType.getString(ctx, "couleur"));
-        if (c == null) throw BAD_COLOR.create();
-        return c;
+    private static Peinture color(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        return peinture(StringArgumentType.getString(ctx, "couleur").trim().split(" +"));
+    }
+
+    private static Peinture peinture(String[] mots) throws CommandSyntaxException {
+        Peinture p = Peinture.couleur(mots[0]);
+        Materiau m = mots.length < 2 ? Materiau.STANDARD : Materiau.parId(mots[1]);
+        if (p == null || m == null || mots.length > 2) throw BAD_COLOR.create();
+        return p.peinte() ? Peinture.de(p.rvb(), m) : m == Materiau.STANDARD ? p : Peinture.de(0xFFFFFF, m);
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("paint")
             .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             // /paint couleur <c> : règle la couleur du pistolet tenu en main
-            .then(Commands.literal("couleur").then(Commands.argument("couleur", StringArgumentType.word()).suggests(COLORS)
+            .then(Commands.literal("couleur").then(Commands.argument("couleur", StringArgumentType.greedyString()).suggests(COLORS)
                 .executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     ItemStack s = p.getMainHandItem();
@@ -128,14 +140,14 @@ public final class Painter implements ModInitializer {
                         c.getSource().sendFailure(Component.literal("Tiens le pistolet de peinture en main"));
                         return 0;
                     }
-                    PaintColor col = color(c);
+                    Peinture col = color(c);
                     PaintGunItem.setColor(s, col);
-                    c.getSource().sendSuccess(() -> Component.literal("Couleur : ").append(PaintGunItem.label(col)), false);
+                    c.getSource().sendSuccess(() -> Component.literal("Couleur : ").append(col.nom()), false);
                     return 1;
                 })))
             // /paint bloc <pos> <c>
             .then(Commands.literal("bloc").then(Commands.argument("pos", BlockPosArgument.blockPos())
-                .then(Commands.argument("couleur", StringArgumentType.word()).suggests(COLORS).executes(c -> {
+                .then(Commands.argument("couleur", StringArgumentType.greedyString()).suggests(COLORS).executes(c -> {
                     BlockPos pos = BlockPosArgument.getLoadedBlockPos(c, "pos");
                     boolean ok = PaintOps.paintWorld(c.getSource().getLevel(), pos, color(c));
                     c.getSource().sendSuccess(() -> Component.literal(ok ? "Bloc peint" : "Rien à peindre ici"), false);
@@ -144,7 +156,7 @@ public final class Painter implements ModInitializer {
             // /paint zone <de> <à> <c>
             .then(Commands.literal("zone").then(Commands.argument("de", BlockPosArgument.blockPos())
                 .then(Commands.argument("a", BlockPosArgument.blockPos())
-                .then(Commands.argument("couleur", StringArgumentType.word()).suggests(COLORS).executes(c -> {
+                .then(Commands.argument("couleur", StringArgumentType.greedyString()).suggests(COLORS).executes(c -> {
                     BlockPos a = BlockPosArgument.getLoadedBlockPos(c, "de");
                     BlockPos b = BlockPosArgument.getLoadedBlockPos(c, "a");
                     long vol = (long) (Math.abs(a.getX() - b.getX()) + 1) * (Math.abs(a.getY() - b.getY()) + 1) * (Math.abs(a.getZ() - b.getZ()) + 1);
@@ -152,7 +164,7 @@ public final class Painter implements ModInitializer {
                         c.getSource().sendFailure(Component.literal("Zone trop grande (65 536 blocs max)"));
                         return 0;
                     }
-                    PaintColor col = color(c);
+                    Peinture col = color(c);
                     ServerLevel level = c.getSource().getLevel();
                     int n = 0;
                     for (BlockPos p : BlockPos.betweenClosed(a, b)) {
@@ -162,29 +174,28 @@ public final class Painter implements ModInitializer {
                     c.getSource().sendSuccess(() -> Component.literal(fn + " bloc(s) peint(s)"), false);
                     return n;
                 })))))
-            // /paint vaisseau <c> [id] : tout le vaisseau visé (ou celui de cet id)
-            .then(Commands.literal("vaisseau").then(Commands.argument("couleur", StringArgumentType.word()).suggests(COLORS)
+            // /paint vaisseau <c> [matériau] [id] : tout le vaisseau visé (ou celui de cet id)
+            .then(Commands.literal("vaisseau").then(Commands.argument("couleur", StringArgumentType.greedyString()).suggests(COLORS)
                 .executes(c -> {
-                    ServerPlayer p = c.getSource().getPlayerOrException();
-                    Optional<ShipRaycast.Hit> hit = PaintOps.shipHit(p, 128.0);
-                    if (hit.isEmpty()) {
-                        c.getSource().sendFailure(Component.literal("Aucun vaisseau visé (128 m)"));
-                        return 0;
+                    String[] mots = StringArgumentType.getString(c, "couleur").trim().split(" +");
+                    String fin = mots[mots.length - 1];
+                    ShipEntity ship;
+                    if (mots.length > 1 && fin.matches("[0-9]{1,9}")) {
+                        ship = ShipManager.get(c.getSource().getLevel()).byId(Integer.parseInt(fin));
+                        mots = Arrays.copyOf(mots, mots.length - 1);
+                    } else {
+                        ship = PaintOps.shipHit(c.getSource().getPlayerOrException(), 128.0).map(ShipRaycast.Hit::ship).orElse(null);
                     }
-                    return paintShip(c, hit.get().ship());
-                })
-                .then(Commands.argument("id", IntegerArgumentType.integer()).executes(c -> {
-                    ShipEntity ship = ShipManager.get(c.getSource().getLevel()).byId(IntegerArgumentType.getInteger(c, "id"));
                     if (ship == null) {
-                        c.getSource().sendFailure(Component.literal("Vaisseau introuvable dans cette dimension"));
+                        c.getSource().sendFailure(Component.literal("Vaisseau introuvable (viser à moins de 128 m, ou donner son id)"));
                         return 0;
                     }
-                    return paintShip(c, ship);
-                }))))
+                    return paintShip(c, ship, peinture(mots));
+                })))
             // /paint bloc-vaisseau <id> <x y z locaux> <c> : un bloc d'un vaisseau (tests)
             .then(Commands.literal("bloc-vaisseau").then(Commands.argument("id", IntegerArgumentType.integer())
                 .then(Commands.argument("local", BlockPosArgument.blockPos())
-                .then(Commands.argument("couleur", StringArgumentType.word()).suggests(COLORS).executes(c -> {
+                .then(Commands.argument("couleur", StringArgumentType.greedyString()).suggests(COLORS).executes(c -> {
                     ShipEntity ship = ShipManager.get(c.getSource().getLevel()).byId(IntegerArgumentType.getInteger(c, "id"));
                     if (ship == null) {
                         c.getSource().sendFailure(Component.literal("Vaisseau introuvable"));
@@ -198,10 +209,9 @@ public final class Painter implements ModInitializer {
         );
     }
 
-    private static int paintShip(CommandContext<CommandSourceStack> c, ShipEntity ship) throws CommandSyntaxException {
-        PaintColor col = color(c);
+    private static int paintShip(CommandContext<CommandSourceStack> c, ShipEntity ship, Peinture col) {
         int n = PaintOps.paintWholeShip(ship, col);
-        c.getSource().sendSuccess(() -> Component.literal("Vaisseau " + ship.getId() + " : " + n + " bloc(s) peint(s) en ").append(PaintGunItem.label(col)), false);
+        c.getSource().sendSuccess(() -> Component.literal("Vaisseau " + ship.getId() + " : " + n + " bloc(s) peint(s) en ").append(col.nom()), false);
         return n;
     }
 }

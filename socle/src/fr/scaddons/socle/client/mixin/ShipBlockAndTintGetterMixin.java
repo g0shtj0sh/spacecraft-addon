@@ -37,6 +37,11 @@ public abstract class ShipBlockAndTintGetterMixin implements PorteMarques {
     }
 
     @Override
+    public BlockPos sca$local(BlockPos pos) {
+        return pos.subtract(sca$origine);
+    }
+
+    @Override
     public int sca$marque(BlockPos pos) {
         Marques m = sca$marques;
         if (m == null || m.isEmpty()) return 0;

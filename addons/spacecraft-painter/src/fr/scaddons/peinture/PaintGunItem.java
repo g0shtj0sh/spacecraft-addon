@@ -5,7 +5,6 @@ import com.spacecraft.ship.interact.ShipTool;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -25,28 +24,38 @@ import java.util.Optional;
  * Pistolet de peinture.
  * Menu radial : touche CTRL maintenue (réglable dans Contrôles).
  * Clic droit sur un bloc d'armure ou une vitre (au sol ou sur un vaisseau) = peindre ; Maj + clic droit sur un bloc = pipette ;
- * clic droit dans le vide = couleur suivante, Maj + clic droit dans le vide = couleur précédente.
- * La couleur choisie est rangée dans le composant custom_model_data (floats[0] = n°, colors[0] = teinte de l'icône).
+ * clic droit dans le vide = échanger couleur principale et secondaire.
+ * Le réglage est rangé dans custom_model_data : floats = [couleur d'origine la plus proche (0 = gomme), matériau],
+ * colors = [teinte de l'icône, couleur principale, couleur secondaire]. Un Painter 0.6 n'en lit que floats[0] et colors[0].
  */
 public class PaintGunItem extends Item implements ShipTool {
     public PaintGunItem(Properties properties) {
         super(properties);
     }
 
-    public static PaintColor color(ItemStack stack) {
-        CustomModelData data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
-        if (data == null || data.floats().isEmpty()) return PaintColor.RED;
-        return PaintColor.byOrdinal(Math.round(data.floats().get(0)));
+    private static final int SECONDAIRE = 0xF9FFFE; // blanc d'origine
+
+    public static Peinture color(ItemStack stack) {
+        CustomModelData d = stack.get(DataComponents.CUSTOM_MODEL_DATA);
+        if (d == null || d.floats().isEmpty()) return Peinture.de(PaintColor.RED);
+        if (d.floats().size() < 2 || d.colors().size() < 2) return Peinture.de(PaintColor.byOrdinal(Math.round(d.floats().get(0)))); // pistolet d'avant la 0.7
+        Materiau m = Materiau.parNumero(Math.round(d.floats().get(1)));
+        return Math.round(d.floats().get(0)) == 0 ? Peinture.AUCUNE : Peinture.de(d.colors().get(1), m == null ? Materiau.STANDARD : m);
     }
 
-    public static void setColor(ItemStack stack, PaintColor color) {
-        int icon = color == PaintColor.NONE ? 0xFFB0B0B0 : color.argb();
-        stack.set(DataComponents.CUSTOM_MODEL_DATA,
-            new CustomModelData(List.of((float) color.ordinal()), List.of(), List.of(), List.of(icon)));
+    public static int secondaire(ItemStack stack) {
+        CustomModelData d = stack.get(DataComponents.CUSTOM_MODEL_DATA);
+        return d == null || d.colors().size() < 3 ? SECONDAIRE : d.colors().get(2) & 0xFFFFFF;
     }
 
-    public static MutableComponent label(PaintColor color) {
-        return Component.literal(color.frName()).withColor(color == PaintColor.NONE ? 0xFFFFFF : color.argb() & 0xFFFFFF);
+    public static void setColor(ItemStack stack, Peinture p) {
+        setColor(stack, p, secondaire(stack));
+    }
+
+    public static void setColor(ItemStack stack, Peinture p, int secondaire) {
+        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(
+            List.of((float) p.proche().ordinal(), (float) p.materiau().ordinal()), List.of(), List.of(),
+            List.of(p.peinte() ? p.argb() : 0xFFB0B0B0, p.argb(), 0xFF000000 | secondaire)));
     }
 
     @Override
@@ -56,7 +65,7 @@ public class PaintGunItem extends Item implements ShipTool {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.literal("Pistolet de peinture (").append(label(color(stack))).append(")");
+        return Component.translatable("item.sc_painter.paint_gun").append(" (").append(color(stack).nom()).append(")");
     }
 
     @Override
@@ -84,31 +93,33 @@ public class PaintGunItem extends Item implements ShipTool {
             apply(player, stack, st, player.isSecondaryUseActive(),
                 () -> PaintOps.colorShip(h.ship(), local, st), c -> PaintOps.paintShip(h.ship(), local, c));
         } else {
-            PaintColor next = color(stack).next(player.isSecondaryUseActive() ? -1 : 1);
-            setColor(stack, next);
-            player.sendOverlayMessage(Component.literal("Couleur : ").append(label(next)));
+            // dans le vide : échanger couleur principale et secondaire
+            Peinture p = color(stack);
+            Peinture q = Peinture.de(secondaire(stack), p.materiau());
+            setColor(stack, q, p.peinte() ? p.rvb() : secondaire(stack));
+            player.sendOverlayMessage(Component.translatable("message.sc_painter.couleur", q.nom()));
             level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4F, 1.6F);
         }
         return InteractionResult.SUCCESS_SERVER;
     }
 
     private interface Painter {
-        boolean paint(PaintColor color);
+        boolean paint(Peinture peinture);
     }
 
     private static void apply(Player player, ItemStack stack, BlockState state, boolean pipette,
-                              java.util.function.Supplier<PaintColor> current, Painter painter) {
+                              java.util.function.Supplier<Peinture> current, Painter painter) {
         if (!PaintOps.paintable(state)) {
-            player.sendOverlayMessage(Component.literal("Ce bloc ne se peint pas (armure et vitres SpaceCraft seulement)"));
+            player.sendOverlayMessage(Component.translatable("message.sc_painter.impossible"));
             return;
         }
         if (pipette) {
-            PaintColor c = current.get();
+            Peinture c = current.get();
             setColor(stack, c);
-            player.sendOverlayMessage(Component.literal("Pipette : ").append(label(c)));
+            player.sendOverlayMessage(Component.translatable("message.sc_painter.pipette", c.nom()));
             return;
         }
-        PaintColor c = color(stack);
+        Peinture c = color(stack);
         if (painter.paint(c)) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.SLIME_SQUISH_SMALL, SoundSource.PLAYERS, 0.5F, 1.4F);
         }

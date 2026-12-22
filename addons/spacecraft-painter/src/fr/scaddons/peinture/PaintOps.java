@@ -9,7 +9,6 @@ import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipRaycast;
 import fr.scaddons.peinture.glass.GlassShapeBlock;
 import fr.scaddons.peinture.glass.TintedGlassBlock;
-import fr.scaddons.socle.Canal;
 import fr.scaddons.socle.SocleMonde;
 import fr.scaddons.socle.SocleVaisseau;
 import java.util.ArrayList;
@@ -25,9 +24,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Peindre un bloc au sol ou dans un vaisseau SpaceCraft (0.4.0 : SANS toucher aux blocs de SpaceCraft).
- * - Armure de SpaceCraft : la couleur est une MARQUE du socle (canal PEINTURE), rangée à part du bloc.
+ * - Armure de SpaceCraft : couleur et matériau sont une MARQUE du Core (voir Peinture), rangée à part du bloc.
  * - Vitres : la vitre de SpaceCraft peinte devient NOTRE bloc sc_painter:glass (et redevient window_block à la gomme) ;
- *   nos vitres en formes (sc_painter:glass_<forme>) portent leur couleur dans leur propre état.
+ *   nos vitres portent dans leur état la couleur d'origine la plus proche, et une marque pour la couleur exacte.
  */
 public final class PaintOps {
     private PaintOps() {
@@ -53,16 +52,29 @@ public final class PaintOps {
         return armure(state) || vitreSpaceCraft(state) || vitreNous(state);
     }
 
-    public static PaintColor colorWorld(Level level, BlockPos pos, BlockState state) {
-        if (vitreNous(state)) return state.getValue(PaintColor.PROPERTY);
-        if (armure(state)) return PaintColor.byOrdinal(SocleMonde.get(level, pos, Canal.PEINTURE));
-        return PaintColor.NONE;
+    public static Peinture colorWorld(Level level, BlockPos pos, BlockState state) {
+        return lire(state, SocleMonde.get(level, pos));
     }
 
-    public static PaintColor colorShip(ShipEntity ship, BlockPos local, BlockState state) {
-        if (vitreNous(state)) return state.getValue(PaintColor.PROPERTY);
-        if (armure(state)) return PaintColor.byOrdinal(SocleVaisseau.get(ship, local, Canal.PEINTURE));
-        return PaintColor.NONE;
+    public static Peinture colorShip(ShipEntity ship, BlockPos local, BlockState state) {
+        return lire(state, SocleVaisseau.get(ship, local));
+    }
+
+    /** Peinture d'un bloc : sa marque ; pour une vitre sans marque, la couleur de son état. */
+    public static Peinture lire(BlockState state, int marques) {
+        if (!paintable(state)) return Peinture.AUCUNE;
+        Peinture p = Peinture.lire(marques);
+        return !p.peinte() && vitreNous(state) ? Peinture.de(state.getValue(PaintColor.PROPERTY)) : p;
+    }
+
+    /** Une vitre prend la couleur, jamais le matériau (il cacherait le verre). */
+    private static Peinture pourVitre(Peinture p) {
+        return p.peinte() ? Peinture.de(p.rvb(), Materiau.STANDARD) : p;
+    }
+
+    /** Marques d'une vitre : seulement si la couleur n'est pas une des 16, déjà dite par son état. */
+    private static int marqueVitre(Peinture p, int marques) {
+        return (p.exacte() == null ? p : Peinture.AUCUNE).ecrire(marques);
     }
 
     /** Nouvel état d'une VITRE peinte de cette couleur (le même état si rien à faire). */
@@ -82,37 +94,45 @@ public final class PaintOps {
     }
 
     /** Peint un bloc du monde. Renvoie vrai si quelque chose a changé. */
-    public static boolean paintWorld(Level level, BlockPos pos, PaintColor color) {
+    public static boolean paintWorld(Level level, BlockPos pos, Peinture p) {
         if (!(level instanceof ServerLevel sl)) return false;
         BlockState state = level.getBlockState(pos);
-        if (armure(state)) return SocleMonde.set(sl, pos, Canal.PEINTURE, color.ordinal());
-        BlockState next = vitre(state, color);
-        if (next == state) return false;
-        int flags = next.getBlock() == state.getBlock() ? Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE : Block.UPDATE_ALL;
-        return level.setBlock(pos, next, flags);
+        if (armure(state)) return SocleMonde.setBrut(sl, pos, p.ecrire(SocleMonde.get(level, pos)));
+        if (!paintable(state)) return false;
+        Peinture v = pourVitre(p);
+        BlockState next = vitre(state, v.proche());
+        boolean change = false;
+        if (next != state) {
+            int flags = next.getBlock() == state.getBlock() ? Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE : Block.UPDATE_ALL;
+            change = level.setBlock(pos, next, flags);
+        }
+        if (vitreNous(next)) change |= SocleMonde.setBrut(sl, pos, marqueVitre(v, SocleMonde.get(level, pos)));
+        return change;
     }
 
     /** Peint un bloc d'un vaisseau (coordonnées locales). */
-    public static boolean paintShip(ShipEntity ship, BlockPos local, PaintColor color) {
+    public static boolean paintShip(ShipEntity ship, BlockPos local, Peinture p) {
         BlockState state = ship.getBlockState(local);
-        if (armure(state)) return SocleVaisseau.set(ship, local, Canal.PEINTURE, color.ordinal());
-        BlockState next = vitre(state, color);
-        if (next == state) return false;
-        ship.setBlockState(local, next);
-        return true;
+        if (armure(state)) return SocleVaisseau.changer(ship, List.of(local), p::ecrire) > 0;
+        if (!paintable(state)) return false;
+        Peinture v = pourVitre(p);
+        BlockState next = vitre(state, v.proche());
+        if (next != state) ship.setBlockState(local, next);
+        boolean marque = vitreNous(next) && SocleVaisseau.changer(ship, List.of(local), m -> marqueVitre(v, m)) > 0;
+        return marque || next != state;
     }
 
     /** Peint tous les blocs peignables d'un vaisseau ; renvoie le nombre de blocs changés. */
-    public static int paintWholeShip(ShipEntity ship, PaintColor color) {
+    public static int paintWholeShip(ShipEntity ship, Peinture p) {
         List<BlockPos> armures = new ArrayList<>();
         List<BlockPos> vitres = new ArrayList<>();
         ship.getStorage().forEachBlock((x, y, z, state) -> {
             if (armure(state)) armures.add(new BlockPos(x, y, z));
             else if (vitreNous(state) || vitreSpaceCraft(state)) vitres.add(new BlockPos(x, y, z));
         });
-        int n = SocleVaisseau.setPlusieurs(ship, armures, Canal.PEINTURE, color.ordinal());
-        for (BlockPos p : vitres) {
-            if (paintShip(ship, p, color)) n++;
+        int n = SocleVaisseau.changer(ship, armures, p::ecrire);
+        for (BlockPos v : vitres) {
+            if (paintShip(ship, v, p)) n++;
         }
         return n;
     }

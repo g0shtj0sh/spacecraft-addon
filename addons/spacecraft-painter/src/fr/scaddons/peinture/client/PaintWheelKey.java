@@ -11,7 +11,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Touche du menu radial (CTRL gauche par défaut, réglable dans Options > Contrôles > « SpaceCraft Painter »).
+ * Touche du menu radial (CTRL gauche par défaut, réglable dans Options > Contrôles > SpaceCraft).
  * CTRL sert aussi au sprint en vanilla : on lit donc l'état PHYSIQUE de la touche (pas KeyMapping.isDown, qui peut être
  * pris par le sprint), et le menu ne s'ouvre que pistolet en main.
  */
@@ -42,7 +42,7 @@ public final class PaintWheelKey {
         if (held && !wasHeld && mc.gui.screen() == null && mc.player != null) {
             ItemStack gun = gunInHand(mc);
             if (gun != null) {
-                mc.gui.setScreen(new PaintWheelScreen(key, PaintGunItem.color(gun)));
+                mc.gui.setScreen(new PaintWheelScreen(key, PaintGunItem.color(gun), PaintGunItem.secondaire(gun)));
             }
         }
         wasHeld = held;

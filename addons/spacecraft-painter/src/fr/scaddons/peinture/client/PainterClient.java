@@ -2,7 +2,7 @@ package fr.scaddons.peinture.client;
 
 import fr.scaddons.peinture.PaintColor;
 import fr.scaddons.peinture.PaintOps;
-import fr.scaddons.socle.Canal;
+import fr.scaddons.peinture.Peinture;
 import fr.scaddons.socle.client.SocleClient;
 import java.util.List;
 import java.util.Set;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.Property;
  * Côté client (0.4.0) :
  * - ARMURE de SpaceCraft : la couleur vient de la marque du socle à cette position (monde ou vaisseau) ;
  *   tous ses modèles sont emballés pour porter l'index de teinte 0 (blanc = inchangé quand le bloc n'est pas peint).
- * - NOS VITRES : couleur lue dans leur état (propriété sc_painter) ; la vitre pleine peinte a son modèle à verre neutre
+ * - NOS VITRES : couleur lue dans leur état ou, pour une couleur libre, dans leur marque ; la vitre pleine peinte a son modèle à verre neutre
  *   (blockstates/glass.json -> block/window_tinted).
  */
 public final class PainterClient implements ClientModInitializer {
@@ -39,8 +39,7 @@ public final class PainterClient implements ClientModInitializer {
 
             @Override
             public int colorInWorld(BlockState state, BlockAndTintGetter getter, BlockPos pos) {
-                int c = Canal.PEINTURE.lire(SocleClient.marques(getter, pos));
-                return c == 0 ? -1 : PaintColor.byOrdinal(c).argb();
+                return Peinture.argb(SocleClient.marques(getter, pos));
             }
         };
         BlockColorRegistry.register(List.of(armure), armures.toArray(new Block[0]));
@@ -52,6 +51,12 @@ public final class PainterClient implements ClientModInitializer {
             }
 
             @Override
+            public int colorInWorld(BlockState state, BlockAndTintGetter getter, BlockPos pos) {
+                int c = Peinture.argb(SocleClient.marques(getter, pos)); // couleur exacte, si ce n'est pas une des 16
+                return c != -1 ? c : color(state);
+            }
+
+            @Override
             public Set<Property<?>> relevantProperties() {
                 return Set.of(PaintColor.PROPERTY);
             }
@@ -60,20 +65,22 @@ public final class PainterClient implements ClientModInitializer {
 
         // hologramme du projecteur : blocs peints (marques) et vitres peintes (état) dans leur couleur
         fr.scaddons.socle.client.Hologramme.ajouter((state, m) -> {
-            int c = Canal.PEINTURE.lire(m);
-            if (c != 0) return PaintColor.byOrdinal(c).argb();
+            int c = Peinture.argb(m);
+            if (c != -1) return c;
             if (state.hasProperty(PaintColor.PROPERTY) && state.getValue(PaintColor.PROPERTY) != PaintColor.NONE)
                 return state.getValue(PaintColor.PROPERTY).argb();
             return -1;
         });
 
+        Palette.charger();
         PaintWheelKey.init();
 
         ModelLoadingPlugin.register(ctx -> ctx.modifyBlockModelAfterBake().register((model, c) -> {
             BlockState state = c.state();
             if (PaintOps.armure(state)
                 || (state.hasProperty(PaintColor.PROPERTY) && state.getValue(PaintColor.PROPERTY) != PaintColor.NONE)) {
-                return model instanceof TintedModel ? model : new TintedModel(model);
+                return model instanceof PeintModel ? model
+                    : new PeintModel(model, PaintOps.armure(state) && com.spacecraft.grid.construction.BuildStage.isComplete(state));
             }
             return model;
         }));

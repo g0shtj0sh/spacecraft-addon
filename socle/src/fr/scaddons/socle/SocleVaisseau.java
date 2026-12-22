@@ -68,6 +68,19 @@ public final class SocleVaisseau {
         return n;
     }
 
+    /** Serveur : transforme la valeur entière des marques de plusieurs blocs (une seule copie, un seul envoi). */
+    public static int changer(ShipEntity ship, Iterable<BlockPos> locaux, java.util.function.IntUnaryOperator f) {
+        ShipBlockStorage s = ship.getStorage();
+        Marques next = de(s).copie();
+        int n = 0;
+        for (BlockPos p : locaux) if (next.set(p.asLong(), f.applyAsInt(next.get(p.asLong())))) n++;
+        if (n > 0) {
+            poser(s, next);
+            aEnvoyer(ship);
+        }
+        return n;
+    }
+
     /** Serveur : valeur entière des marques sur plusieurs blocs (ex. un bloc posé d'après un plan). */
     public static int setBrut(ShipEntity ship, Iterable<BlockPos> locaux, int valeur) {
         ShipBlockStorage s = ship.getStorage();

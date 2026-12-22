@@ -118,6 +118,8 @@ public final class Socle implements ModInitializer {
     }
 
     public static String texte(int m) {
-        return m == 0 ? "aucune" : "peinture=" + Canal.PEINTURE.lire(m) + " créatif=" + Canal.CREATIF.lire(m);
+        return m == 0 ? "aucune" : "peinture=" + Canal.PEINTURE.lire(m) + " créatif=" + Canal.CREATIF.lire(m)
+            + (Canal.PEINTURE.lire(m) > 16 ? String.format(" couleur=#%06X matière=%d", Canal.COULEUR_LIBRE.lire(m),
+                Canal.PEINTURE.lire(m) - 17 + 15 * Canal.MATIERE_HAUT.lire(m)) : "");
     }
 }

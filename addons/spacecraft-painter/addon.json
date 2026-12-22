@@ -4,7 +4,7 @@
   "jar": "sc-painter",
   "categorie": "Construction",
   "cote": "client-serveur",
-  "resume": "Un pistolet de peinture pour colorer l'armure et teinter les vitres de SpaceCraft en 16 couleurs, au sol comme sur les vaisseaux, plus des vitres en 12 formes.",
+  "resume": "Un pistolet de peinture pour l'armure et les vitres de SpaceCraft : couleur libre et 16 matériaux, au sol comme sur les vaisseaux, plus des vitres en 12 formes.",
   "dependances": [
     "SpaceCraft 0.2.0",
     "Fabric API"
@@ -12,8 +12,24 @@
   "serveur_officiel": true,
   "captures": [
     {
-      "fichier": "1-menu-radial.webp",
-      "legende": "Le menu radial des couleurs (Ctrl maintenu, pistolet en main)"
+      "fichier": "1-roue.webp",
+      "legende": "La roue des couleurs (Ctrl maintenu, pistolet en main)"
+    },
+    {
+      "fichier": "5-selecteur.webp",
+      "legende": "Le sélecteur : couleur libre, matériaux, couleurs enregistrées"
+    },
+    {
+      "fichier": "6-materiaux-bsl.webp",
+      "legende": "Des matériaux sur l'armure, avec le shader BSL"
+    },
+    {
+      "fichier": "7-materiaux-photon.webp",
+      "legende": "Des matériaux sur l'armure, avec le shader Photon"
+    },
+    {
+      "fichier": "8-couleurs-libres.webp",
+      "legende": "Un vaisseau en couleurs libres et matériaux mélangés"
     },
     {
       "fichier": "2-vitres-en-formes.webp",
