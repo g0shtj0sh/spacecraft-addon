@@ -2,6 +2,7 @@ package fr.scaddons.peinture;
 
 import fr.scaddons.socle.verre.PaintColor;
 import com.spacecraft.content.item.HandToolItem;
+import com.spacecraft.ship.ShipOwnership;
 import com.spacecraft.ship.ShipRaycast;
 import com.spacecraft.ship.interact.ShipTool;
 import com.spacecraft.survival.SuitSettings;
@@ -98,6 +99,8 @@ public class PaintGunItem extends Item implements ShipTool {
         if (hit.isEmpty()) return InteractionResult.PASS; // dans le vide : rien, pas même un geste du bras
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         ShipRaycast.Hit h = hit.get();
+        // La pipette ne change rien : permise sur tous les vaisseaux. checkModify affiche à qui appartient celui-ci.
+        if (!player.isSecondaryUseActive() && !ShipOwnership.checkModify(player, h.ship())) return InteractionResult.FAIL;
         BlockPos local = h.localPos();
         BlockState st = h.ship().getBlockState(local);
         apply(player, stack, st, player.isSecondaryUseActive(),

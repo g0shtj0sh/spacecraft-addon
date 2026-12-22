@@ -12,7 +12,8 @@
     "ProjectionAccess",
     "PreviewMeshMixin",
     "PreviewMeshesMixin",
-    "BlueprintPreviewClientMixin"
+    "BlueprintPreviewClientMixin",
+    "PaletteVariantsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

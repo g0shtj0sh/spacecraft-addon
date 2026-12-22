@@ -27,6 +27,10 @@ Celles déjà posées avec une version d'avant la 0.9 sont gardées, même sans 
 - Maj + clic droit sur un bloc : pipette (prend sa couleur), jusqu'à 64 blocs.
 - **Ctrl**, pistolet en main : ouvre l'interface Peinture (couleur libre en carré, teinte, HEX, RVB ou TSL, couleurs
   enregistrées et récentes, 16 matériaux, gomme). Ctrl, Échap ou la croix : fermer et appliquer.
+- En vol : l'interface ne s'ouvre pas aux commandes d'un vaisseau. Au jetpack, si « Descendre » est aussi réglé sur Ctrl,
+  appui bref = interface, appui long = descendre.
+- Vaisseau d'un autre joueur : peinture et gomme refusées, sauf aux membres de son groupe SpaceCraft et aux
+  opérateurs. La pipette reste permise.
 - Double-clic sur une couleur enregistrée ou récente : la prendre et fermer. Molette : changer de matériau.
 - Bouton « Inverser » : échanger couleur principale et couleur secondaire.
 

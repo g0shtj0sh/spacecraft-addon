@@ -1,5 +1,6 @@
 package fr.scaddons.peinture;
 
+import fr.scaddons.socle.construction.Fiches;
 import fr.scaddons.socle.verre.FormesVerre;
 import fr.scaddons.socle.verre.PaintColor;
 import com.mojang.brigadier.CommandDispatcher;
@@ -44,6 +45,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 import java.util.Arrays;
 
@@ -115,10 +117,12 @@ public final class Painter implements ModInitializer {
         ResourceKey<Block> bkey = ResourceKey.create(Registries.BLOCK, id);
         GLASS = Registry.register(BuiltInRegistries.BLOCK, bkey, new TintedGlassBlock(BlockBehaviour.Properties.of()
             .setId(bkey).mapColor(MapColor.NONE).noLootTable().noOcclusion().strength(3.0F, 300.0F).sound(SoundType.GLASS)
+            .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK) // comme la vitre de SpaceCraft
             .isValidSpawn((st, l, p, e) -> false).isRedstoneConductor((st, l, p) -> false)
             .isSuffocating((st, l, p) -> false).isViewBlocking((st, l, p) -> false)));
         ResourceKey<Item> ikey = ResourceKey.create(Registries.ITEM, id);
         Registry.register(BuiltInRegistries.ITEM, ikey, new BlockItem(GLASS, new Item.Properties().setId(ikey).useBlockDescriptionPrefix()));
+        Fiches.ajouter(FormesVerre.pleinePeinte(GLASS)); // soudée et meulée au prix de la vitre de SpaceCraft
     }
 
     private static Peinture color(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

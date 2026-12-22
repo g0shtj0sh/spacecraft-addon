@@ -4,7 +4,7 @@
   "jar": "sc-glass",
   "categorie": "Construction",
   "cote": "client-serveur",
-  "resume": "La vitre de SpaceCraft en 12 formes : pentes, coins, demi-vitre et formes 2×1, pour des verrières qui suivent la coque. Se teinte avec SpaceCraft Painter.",
+  "resume": "La vitre de SpaceCraft en 12 formes : pentes, coins, demi-vitre et formes 2×1, pour des verrières qui suivent la coque. Constructibles en survie. Se teinte avec SpaceCraft Painter.",
   "dependances": [
     "SpaceCraft 0.2.0",
     "Fabric API"

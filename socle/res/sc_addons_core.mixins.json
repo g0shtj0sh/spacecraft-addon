@@ -22,7 +22,11 @@
     "BlueprintPreviewServiceMixin",
     "ArmorShapeBlockMixin",
     "WindowBlockMixin",
-    "MappedRegistryMixin"
+    "MappedRegistryMixin",
+    "ConstructionDefinitionsMixin",
+    "BlockMassMixin",
+    "ConstructionToolItemMixin",
+    "BlockRolesMixin"
   ],
   "injectors": {
     "defaultRequire": 1
