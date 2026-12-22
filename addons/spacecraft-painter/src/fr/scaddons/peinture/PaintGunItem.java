@@ -1,10 +1,15 @@
 package fr.scaddons.peinture;
 
+import com.spacecraft.content.item.HandToolItem;
 import com.spacecraft.ship.ShipRaycast;
 import com.spacecraft.ship.interact.ShipTool;
+import com.spacecraft.survival.SuitSettings;
+import fr.scaddons.socle.SocleMonde;
+import fr.scaddons.socle.SocleVaisseau;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -25,6 +30,7 @@ import java.util.Optional;
  * Interface des couleurs : touche CTRL (réglable dans Contrôles).
  * Clic droit sur un bloc d'armure ou une vitre (au sol ou sur un vaisseau) = peindre ; Maj + clic droit sur un bloc = pipette ;
  * clic droit dans le vide = rien.
+ * Peindre (gomme comprise) prend l'énergie de la combinaison, au débit de la foreuse ; la pipette et l'interface sont gratuites.
  * Le réglage est rangé dans custom_model_data : floats = [couleur d'origine la plus proche (0 = gomme), matériau],
  * colors = [teinte de l'icône, couleur principale, couleur secondaire]. Un Painter 0.6 n'en lit que floats[0] et colors[0].
  */
@@ -33,6 +39,8 @@ public class PaintGunItem extends Item implements ShipTool {
         super(properties);
     }
 
+    /** Clic droit maintenu : le jeu repose l'objet tous les 4 ticks. Un bloc peint coûte donc 4 ticks de foreuse. */
+    private static final int TICKS_PAR_BLOC = 4;
     private static final int SECONDAIRE = 0xF9FFFE; // blanc d'origine
 
     public static Peinture color(ItemStack stack) {
@@ -77,7 +85,8 @@ public class PaintGunItem extends Item implements ShipTool {
         BlockState state = level.getBlockState(pos);
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         apply(player, ctx.getItemInHand(), state, player.isSecondaryUseActive(),
-            () -> PaintOps.colorWorld(level, pos, state), c -> PaintOps.paintWorld(level, pos, c));
+            () -> PaintOps.colorWorld(level, pos, state),
+            c -> PaintOps.changerait(state, SocleMonde.get(level, pos), c), c -> PaintOps.paintWorld(level, pos, c));
         return InteractionResult.SUCCESS_SERVER;
     }
 
@@ -91,7 +100,8 @@ public class PaintGunItem extends Item implements ShipTool {
         BlockPos local = h.localPos();
         BlockState st = h.ship().getBlockState(local);
         apply(player, stack, st, player.isSecondaryUseActive(),
-            () -> PaintOps.colorShip(h.ship(), local, st), c -> PaintOps.paintShip(h.ship(), local, c));
+            () -> PaintOps.colorShip(h.ship(), local, st),
+            c -> PaintOps.changerait(st, SocleVaisseau.get(h.ship(), local), c), c -> PaintOps.paintShip(h.ship(), local, c));
         return InteractionResult.SUCCESS_SERVER;
     }
 
@@ -100,7 +110,8 @@ public class PaintGunItem extends Item implements ShipTool {
     }
 
     private static void apply(Player player, ItemStack stack, BlockState state, boolean pipette,
-                              java.util.function.Supplier<Peinture> current, Painter painter) {
+                              java.util.function.Supplier<Peinture> current,
+                              java.util.function.Predicate<Peinture> changerait, Painter painter) {
         if (!PaintOps.paintable(state)) {
             player.sendOverlayMessage(Component.translatable("message.sc_painter.impossible"));
             return;
@@ -112,6 +123,9 @@ public class PaintGunItem extends Item implements ShipTool {
             return;
         }
         Peinture c = color(stack);
+        if (!changerait.test(c)) return; // déjà peint ainsi : gratuit
+        // Payé AVANT de peindre : SpaceCraft affiche « Combinaison à court d'énergie » et refuse ; gratuit en créatif.
+        if (player instanceof ServerPlayer sp && !HandToolItem.drawEnergy(sp, TICKS_PAR_BLOC * SuitSettings.drillEnergyPerTick)) return;
         if (painter.paint(c)) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.SLIME_SQUISH_SMALL, SoundSource.PLAYERS, 0.5F, 1.4F);
         }

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "fr.scaddons.peinture.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CoucheVaisseauMixin", "CreerMaillage", "MaillageVaisseauMixin", "MailleurVaisseauMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

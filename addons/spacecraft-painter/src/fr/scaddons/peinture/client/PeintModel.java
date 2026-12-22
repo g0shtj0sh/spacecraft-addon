@@ -382,6 +382,7 @@ final class PeintModel implements BlockStateModel, FabricBlockStateModel, ChoixM
             BakedQuad.MaterialInfo i = q.materialInfo();
             TextureAtlasSprite s = sprite(i.sprite(), style.chemin + Raccord.COTE), r = dessus(i, Raccord.COTE);
             if (s == null) return;
+            if (r != null && r == dessus(i, Raccord.RIEN)) r = null; // même dessus partout : celui de la face passe déjà par-dessus la bande
             int k = f.sommets.length;
             double[][] sens = new double[k][];
             double[] longueur = new double[k];

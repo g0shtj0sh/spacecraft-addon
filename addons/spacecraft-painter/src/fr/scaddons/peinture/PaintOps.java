@@ -93,6 +93,15 @@ public final class PaintOps {
         return state;
     }
 
+    /** Vrai si peindre ce bloc le changerait (même calcul que paintWorld et paintShip, sans rien toucher). */
+    public static boolean changerait(BlockState state, int marques, Peinture p) {
+        if (armure(state)) return p.ecrire(marques) != marques;
+        if (!paintable(state)) return false;
+        Peinture v = pourVitre(p);
+        BlockState next = vitre(state, v.proche());
+        return next != state || vitreNous(next) && marqueVitre(v, marques) != marques;
+    }
+
     /** Peint un bloc du monde. Renvoie vrai si quelque chose a changé. */
     public static boolean paintWorld(Level level, BlockPos pos, Peinture p) {
         if (!(level instanceof ServerLevel sl)) return false;
