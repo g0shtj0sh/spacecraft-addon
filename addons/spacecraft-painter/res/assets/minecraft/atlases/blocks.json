@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": { "namespace": "^sc_painter$", "path": "^block/.*_[ns]$" }
+    }
+  ]
+}

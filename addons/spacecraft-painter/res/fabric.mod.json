@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc_painter",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "name": "SpaceCraft Painter",
   "description": "Peindre les blocs d'armure et les vitres de SpaceCraft (couleur libre, 16 matériaux, couleurs enregistrées), au sol, sur les vaisseaux et dans les plans. Rien n'est ajouté aux blocs de SpaceCraft : compatible avec les serveurs SpaceCraft sans l'addon. Addon non officiel pour SpaceCraft.",
   "authors": [

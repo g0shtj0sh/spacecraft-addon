@@ -503,14 +503,22 @@ final class PeintModel implements BlockStateModel, FabricBlockStateModel, ChoixM
         }
 
         private static TextureAtlasSprite sprite(TextureAtlasSprite voisin, String nom) {
-            Identifier id = Identifier.fromNamespaceAndPath(Painter.MOD_ID, "block/" + nom);
             try { // l'atlas est enregistré sous le chemin de sa texture (atlasLocation)
                 if (!(Minecraft.getInstance().getTextureManager().getTexture(voisin.atlasLocation()) instanceof TextureAtlas atlas)) return null;
-                TextureAtlasSprite t = atlas.getSprite(id);
-                return t != null && id.equals(t.contents().name()) ? t : null;
+                TextureAtlasSprite t = exact(atlas, nom);
+                if (t != null) return t;
+                String gardee = Copies.gardee(nom);
+                return gardee == null ? null : exact(atlas, gardee);
             } catch (RuntimeException e) {
                 return null; // jamais de plantage du rendu : texture d'origine
             }
+        }
+
+        /** La texture de ce nom, ou null (l'atlas rend sinon sa texture « manquante »). */
+        private static TextureAtlasSprite exact(TextureAtlas atlas, String nom) {
+            Identifier id = Identifier.fromNamespaceAndPath(Painter.MOD_ID, "block/" + nom);
+            TextureAtlasSprite t = atlas.getSprite(id);
+            return t != null && id.equals(t.contents().name()) ? t : null;
         }
 
         @Override
