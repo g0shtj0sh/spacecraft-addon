@@ -25,16 +25,12 @@ final class Palette {
     static final List<Integer> ENREGISTREES = new ArrayList<>();
     static final List<Integer> RECENTES = new ArrayList<>();
 
-    /** Textures connectées : les blocs voisins peints pareil forment une seule surface. */
-    static volatile boolean connectees = true;
-
     private Palette() {}
 
+    /** Les autres clés d'un ancien fichier (texturesConnectees, 0.8.0 à 0.8.3) sont ignorées. */
     private static final class Fichier {
         List<String> enregistrees;
         List<String> recentes;
-        /** Absent (fichier d'avant la 0.8) : activé. */
-        Boolean texturesConnectees;
     }
 
     private static Path chemin() {
@@ -62,7 +58,6 @@ final class Palette {
         } else {
             for (PaintColor c : PaintColor.values()) if (c != PaintColor.NONE) ENREGISTREES.add(c.argb() & 0xFFFFFF);
         }
-        connectees = f == null || f.texturesConnectees == null || f.texturesConnectees;
         if (f != null && f.recentes != null) lire(String.join(" ", f.recentes), RECENTES, MAX_RECENTES);
     }
 
@@ -70,7 +65,6 @@ final class Palette {
         Fichier f = new Fichier();
         f.enregistrees = ENREGISTREES.stream().map(Peinture::hex).toList();
         f.recentes = RECENTES.stream().map(Peinture::hex).toList();
-        f.texturesConnectees = connectees;
         try {
             Path tmp = chemin().resolveSibling("sc_painter.json.tmp");
             Files.createDirectories(tmp.getParent());

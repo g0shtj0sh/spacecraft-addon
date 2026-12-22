@@ -107,8 +107,8 @@ final class PeintModel implements BlockStateModel, FabricBlockStateModel, ChoixM
      * local : position qui cale le motif (la même au sol, locale sur un vaisseau).
      */
     BlockStateModel connecter(BlockAndTintGetter vue, BlockPos pos, BlockState state, int marques, BlockPos local, Predicate<Direction> cullTest) {
-        BlockStateModel base = Palette.connectees && vitres != null ? variante(vitres, 0, VITRE, local) : choisir(marques, local);
-        if (!Palette.connectees || !(base instanceof Fixe f) || f.style == null) return base;
+        BlockStateModel base = vitres != null ? variante(vitres, 0, VITRE, local) : choisir(marques, local);
+        if (!(base instanceof Fixe f) || f.style == null) return base;
         Profil profil = Profil.de(state);
         if (profil.faces.length == 0 || !f.connectable()) return vitres != null ? standard : base;
         int[] masques = new int[profil.faces.length];

@@ -39,7 +39,6 @@
   "screen.sc_painter.coller": "Coller",
   "screen.sc_painter.copie": "%s couleurs copiées",
   "screen.sc_painter.colle": "%s couleurs ajoutées",
-  "screen.sc_painter.connectees": "Textures connectées",
   "screen.sc_painter.materiau": "Matériau",
   "screen.sc_painter.aide_case": "Double-clic : prendre et fermer · Maj + clic : remplacer · Clic droit : supprimer",
   "screen.sc_painter.aide_ajout": "Enregistrer la couleur en cours",

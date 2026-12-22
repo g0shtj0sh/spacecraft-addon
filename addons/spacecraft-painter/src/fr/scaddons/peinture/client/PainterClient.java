@@ -5,14 +5,18 @@ import fr.scaddons.peinture.PaintOps;
 import fr.scaddons.peinture.Peinture;
 import fr.scaddons.socle.client.SocleClient;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -25,6 +29,8 @@ import net.minecraft.world.level.block.state.properties.Property;
  *   (blockstates/glass.json -> block/window_tinted).
  */
 public final class PainterClient implements ClientModInitializer {
+    private static final Identifier APRES_TOUS = Identifier.fromNamespaceAndPath("sc_painter", "apres_tous");
+
     @Override
     public void onInitializeClient() {
         List<Block> armures = BuiltInRegistries.BLOCK.stream().filter(b -> PaintOps.armure(b.defaultBlockState())).toList();
@@ -75,15 +81,27 @@ public final class PainterClient implements ClientModInitializer {
         Palette.charger();
         ToucheInterface.init();
 
-        ModelLoadingPlugin.register(ctx -> ctx.modifyBlockModelAfterBake().register((model, c) -> {
-            BlockState state = c.state();
-            boolean fini = com.spacecraft.grid.construction.BuildStage.isComplete(state);
-            if (PaintOps.armure(state)
-                || (state.hasProperty(PaintColor.PROPERTY) && state.getValue(PaintColor.PROPERTY) != PaintColor.NONE)) {
-                return model instanceof PeintModel ? model
-                    : new PeintModel(model, PaintOps.armure(state) && fini, !PaintOps.armure(state) && fini);
-            }
-            return model;
-        }));
+        ModelLoadingPlugin.register(ctx -> {
+            Map<BlockState, PeintModel> peints = new ConcurrentHashMap<>(); // le temps d'un chargement
+            var apres = ctx.modifyBlockModelAfterBake();
+            apres.register((model, c) -> {
+                BlockState state = c.state();
+                boolean fini = com.spacecraft.grid.construction.BuildStage.isComplete(state);
+                if (PaintOps.armure(state)
+                    || (state.hasProperty(PaintColor.PROPERTY) && state.getValue(PaintColor.PROPERTY) != PaintColor.NONE)) {
+                    PeintModel p = model instanceof PeintModel deja ? deja
+                        : new PeintModel(model, PaintOps.armure(state) && fini, !PaintOps.armure(state) && fini);
+                    peints.put(state, p);
+                    return p;
+                }
+                return model;
+            });
+            // tout à la fin : si un autre mod (Continuity) a emballé notre modèle, le laisser retrouver
+            apres.addPhaseOrdering(ModelModifier.WRAP_LAST_PHASE, APRES_TOUS);
+            apres.register(APRES_TOUS, (model, c) -> {
+                PeintModel p = peints.get(c.state());
+                return p == null || model == p ? model : new PeintEnveloppe(model, p);
+            });
+        });
     }
 }

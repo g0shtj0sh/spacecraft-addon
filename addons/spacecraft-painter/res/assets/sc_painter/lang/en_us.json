@@ -39,7 +39,6 @@
   "screen.sc_painter.coller": "Paste",
   "screen.sc_painter.copie": "%s colors copied",
   "screen.sc_painter.colle": "%s colors added",
-  "screen.sc_painter.connectees": "Connected textures",
   "screen.sc_painter.materiau": "Material",
   "screen.sc_painter.aide_case": "Double click: take and close · Shift + click: replace · Right click: delete",
   "screen.sc_painter.aide_ajout": "Save the current color",

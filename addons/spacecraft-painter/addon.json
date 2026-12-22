@@ -17,7 +17,7 @@
     },
     {
       "fichier": "2-textures-connectees.webp",
-      "legende": "Le même vaisseau sans puis avec les textures connectées"
+      "legende": "Un vaisseau peint : les blocs voisins forment une seule surface"
     },
     {
       "fichier": "3-bsl.webp",
@@ -25,7 +25,7 @@
     },
     {
       "fichier": "4-materiaux.webp",
-      "legende": "Les matériaux concernés et la vitre, sans puis avec les textures connectées"
+      "legende": "Les matériaux à textures connectées et la vitre teintée"
     },
     {
       "fichier": "5-hologramme.webp",
@@ -33,11 +33,11 @@
     },
     {
       "fichier": "6-vitres-en-formes.webp",
-      "legende": "Les 12 vitres en formes, claires et teintées (textures connectées désactivées)"
+      "legende": "Les 12 vitres en formes, claires et teintées"
     },
     {
       "fichier": "7-vitres-teintees.webp",
-      "legende": "Armure peinte et vitres teintées (textures connectées désactivées)"
+      "legende": "Vitres teintées et armure peinte : chaque pan est fait de 9 blocs"
     },
     {
       "fichier": "8-couleurs-libres.webp",

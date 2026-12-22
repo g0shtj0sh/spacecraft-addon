@@ -33,7 +33,7 @@ Ajoute aussi des vitres en 12 formes (pentes, coins, demi-bloc) qui s'assemblent
 Les blocs voisins de même couleur et de même matériau forment une seule surface, sans bord entre eux : murs, pentes,
 demi-blocs, coins et vitres teintées, au sol, sur les vaisseaux et dans l'hologramme du projecteur.
 10 matériaux sont concernés : mat, satiné, brillant, brossé, chromé, poli, anodisé, nacré, rouillé et néon.
-La case « Textures connectées » de l'interface les désactive ; elle ne change que ton affichage.
+C'est automatique, sans réglage. Le standard garde l'aspect des blocs non peints, avec leurs joints.
 
 ## Couleurs enregistrées
 33 au plus, gardées sur ton PC. Clic : prendre ; Maj + clic : remplacer ; clic droit : supprimer ; glisser : ranger ;
@@ -62,8 +62,6 @@ Les mondes peints avec une version d'avant la 0.4.0 sont repris tout seuls au ch
 Les vitres en formes réutilisent les gabarits de forme de SpaceCraft (par dépendance, sans les recopier).
 
 ## Limites
-- Avec le mod Continuity et un pack de ressources à textures connectées (Connected Paths par exemple), les matériaux peuvent
-  s'afficher comme l'armure standard teintée. Retirer ce pack les fait revenir.
 - Seulement l'armure et les vitres (pas la verrière du cockpit ni les blocs fonctionnels).
 - Les vitres prennent la couleur, pas le matériau. Un bloc peint cassé redonne l'objet sans couleur.
 - Sans shader, les reflets du chromé et du poli sont dessinés. Le néon n'éclaire pas les blocs autour.

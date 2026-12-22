@@ -232,7 +232,7 @@ public final class SelecteurScreen extends Screen {
         return i < Materiau.values().length ? i : -1;
     }
 
-    /** Bouton sous la souris : 1 inverser, 2 pipette, 3 gomme, 4 copier, 5 coller, 6 fermer, 7 « avant », 8 secondaire, 9 textures connectées ; 0 rien. */
+    /** Bouton sous la souris : 1 inverser, 2 pipette, 3 gomme, 4 copier, 5 coller, 6 fermer, 7 « avant », 8 secondaire ; 0 rien. */
     private int boutonSous(double mx, double my) {
         int y = y0 + 123;
         if (dans(mx, my, x0 + 39, y, 52, 14)) return 1;
@@ -243,7 +243,6 @@ public final class SelecteurScreen extends Screen {
         if (dans(mx, my, x0 + W - 13, y0 + 1, 12, 11)) return 6;
         if (dans(mx, my, x0 + 194, y0 + 128, 56, 10)) return 7;
         if (dans(mx, my, x0 + 25, y0 + 126, 10, 15) || dans(mx, my, x0 + 18, y0 + 135, 17, 6)) return 8;
-        if (dans(mx, my, x0 + 7, bas() + 74, 12 + font.width(label("connectees")), 11)) return 9;
         return 0;
     }
 
@@ -328,11 +327,6 @@ public final class SelecteurScreen extends Screen {
                 materiau = avant.materiau();
                 prendre(avant.rvb());
                 peinte = avant.peinte();
-            }
-            case 9 -> {
-                Palette.connectees = !Palette.connectees;
-                Palette.sauver();
-                Rafraichir.tout();
             }
             default -> { }
         }
@@ -478,12 +472,6 @@ public final class SelecteurScreen extends Screen {
         g.text(font, label("coller"), xColler(), by + 51, bouton == 5 ? Dessin.AMBER : Dessin.TEXT, false);
         int rec = recenteSous(mx, my);
         for (int i = 0; i < Palette.RECENTES.size(); i++) pastille(g, x0 + 7 + i * CASE, by + 61, 0xFF000000 | Palette.RECENTES.get(i), i == rec);
-
-        // réglage d'affichage : case à cocher
-        g.fill(x0 + 7, by + 75, x0 + 16, by + 84, Dessin.SLOT);
-        Dessin.cadre(g, x0 + 7, by + 75, 9, 9, bouton == 9 ? Dessin.AMBER : Dessin.SLOT_EDGE);
-        if (Palette.connectees) g.fill(x0 + 9, by + 77, x0 + 14, by + 82, Dessin.AMBER);
-        g.text(font, label("connectees"), x0 + 19, by + 76, bouton == 9 ? Dessin.AMBER : Dessin.TEXT, false);
 
         // matériaux, dans la couleur choisie
         int mm = materiauSous(mx, my);
