@@ -29,7 +29,7 @@ public final class SocleClient implements ClientModInitializer {
     /** id d'entité du vaisseau -> ses marques (gardées même si SpaceCraft remplace son stockage). */
     private static final Int2ObjectOpenHashMap<Marques> VAISSEAUX = new Int2ObjectOpenHashMap<>();
 
-    /** Vues de rendu du monde reconnues (vanilla, Sodium) : les autres (aperçus de plans…) n'ont pas de marques. */
+    /** Vues de rendu du monde reconnues (vanilla, Sodium) : les autres (autres mods…) n'ont pas de marques. */
     private static final Set<String> VUES_MONDE = Set.of(
         "net.minecraft.client.renderer.chunk.RenderSectionRegion",
         "net.caffeinemc.mods.sodium.client.world.LevelSlice");
@@ -106,12 +106,12 @@ public final class SocleClient implements ClientModInitializer {
 
     /**
      * Marques du bloc rendu à cette position, pour une source de teinte ou un modèle :
-     * vaisseau (vue de rendu de SpaceCraft), hologramme ou monde (vanilla / Sodium). 0 ailleurs.
+     * vaisseau (vue de rendu de SpaceCraft), hologramme, aperçu d'un plan ou monde (vanilla / Sodium). 0 ailleurs.
      */
     public static int marques(BlockAndTintGetter getter, BlockPos pos) {
         if (getter == null || pos == null) return 0;
         if (getter instanceof ShipBlockAndTintGetter && getter instanceof PorteMarques p) return p.sca$marque(pos);
-        if (getter instanceof VueHologramme v) return v.marque(pos);
+        if (getter instanceof VuePlan v) return v.marque(pos);
         if (getter instanceof ClientLevel || VUES_MONDE.contains(getter.getClass().getName())) {
             ClientLevel level = Minecraft.getInstance().level;
             if (level == null) return 0;

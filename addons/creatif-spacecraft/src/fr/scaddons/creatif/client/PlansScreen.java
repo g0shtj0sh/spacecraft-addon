@@ -72,6 +72,8 @@ public final class PlansScreen extends Screen {
     /** Plan affiché dans l'aperçu (lu hors du fil principal). */
     private @Nullable UUID previewId;
     private @Nullable BlueprintData preview;
+    /** « Actualiser » : relire aussi le fichier affiché (plan repeint, même id). */
+    private boolean aRelire;
 
     public PlansScreen() {
         super(Component.translatable(K + "title"));
@@ -106,7 +108,10 @@ public final class PlansScreen extends Screen {
         this.delete = this.addRenderableWidget(LogicButton.button(x + 2 * (third + GAP), rowA, inner - 2 * (third + GAP), BTN_H,
             Component.translatable(K + "delete"), b -> this.confirmDelete()));
         this.addRenderableWidget(LogicButton.button(x, rowB, third, BTN_H, Component.translatable(K + "folder"), b -> ClientBlueprintLibrary.openFolder()));
-        this.addRenderableWidget(LogicButton.button(x + third + GAP, rowB, third, BTN_H, Component.translatable(K + "refresh"), b -> this.reload()));
+        this.addRenderableWidget(LogicButton.button(x + third + GAP, rowB, third, BTN_H, Component.translatable(K + "refresh"), b -> {
+            this.aRelire = true;
+            this.reload();
+        }));
         this.addRenderableWidget(LogicButton.button(x + 2 * (third + GAP), rowB, inner - 2 * (third + GAP), BTN_H,
             Component.translatable(K + "close"), b -> this.onClose()));
 
@@ -159,10 +164,14 @@ public final class PlansScreen extends Screen {
     private void updatePreview() {
         BlueprintIndex.Entry e = this.plans.selected();
         UUID id = e == null ? null : e.id();
-        if (java.util.Objects.equals(id, this.previewId)) return;
-        this.previewId = id;
-        this.preview = null;
-        this.camera.reset();
+        boolean meme = java.util.Objects.equals(id, this.previewId);
+        if (meme && !this.aRelire) return;
+        this.aRelire = false;
+        if (!meme) { // même plan relu : l'ancien aperçu reste affiché jusqu'au nouveau
+            this.previewId = id;
+            this.preview = null;
+            this.camera.reset();
+        }
         if (id == null) return;
         Optional<Path> file = this.library().file(id);
         if (file.isEmpty()) return;

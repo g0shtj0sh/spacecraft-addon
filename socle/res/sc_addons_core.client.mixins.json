@@ -9,7 +9,10 @@
     "ClientProjectionsMixin",
     "HologramMeshMixin",
     "HologramCellMixin",
-    "ProjectionAccess"
+    "ProjectionAccess",
+    "PreviewMeshMixin",
+    "PreviewMeshesMixin",
+    "BlueprintPreviewClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

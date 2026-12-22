@@ -18,7 +18,8 @@
     "BlueprintPrinterAccess",
     "BlueprintPrinterLayoutMixin",
     "ProjectionServiceMixin",
-    "ProjectionSyncMixin"
+    "ProjectionSyncMixin",
+    "BlueprintPreviewServiceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

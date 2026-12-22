@@ -23,6 +23,7 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 ## La bibliothèque des plans
 Clic droit dans le vide avec le Blueprint créatif : liste des plans du PC (dossier `blueprints`),
 recherche, aperçu 3D qui tourne, charger, renommer, supprimer, ouvrir le dossier.
+Avec [SpaceCraft Painter](../spacecraft-painter), l'aperçu montre aussi la peinture du vaisseau : couleurs, matériaux et vitres teintées.
 Blueprint vierge + clic droit sur un de tes vaisseaux : l'enregistrer en plan, avec son nom.
 
 ## Commandes (op)
