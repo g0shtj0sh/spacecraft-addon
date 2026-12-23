@@ -3,7 +3,7 @@
 *Addon non officiel pour SpaceCraft.*
 
 Peins les blocs d'armure et teinte les vitres de SpaceCraft : couleur libre et 16 matériaux, comme dans Space Engineers.
-Les vitres en 12 formes (pentes, coins, demi-vitre) sont maintenant dans un addon à part, [SpaceCraft Glass](../spacecraft-glass) : le pistolet les teinte aussi.
+Les vitres en 12 formes (pentes, coins, demi-vitre) sont maintenant dans un addon à part, SpaceCraft Glass : le pistolet les teinte aussi.
 Celles déjà posées avec une version d'avant la 0.9 sont gardées, même sans Glass.
 
 - **Côté** : client **et** serveur (les deux doivent l'avoir).
