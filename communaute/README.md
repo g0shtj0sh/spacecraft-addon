@@ -21,4 +21,3 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [SpaceGuide](spaceguide/) | Addon | Maxou | [0.1.2](spaceguide/0.1.2/) | MIT |
 | [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.0](spacemenu/0.4.0/) | MIT |
 | [SpaceUI](spaceui/) | Texture pack | Maxou | [2](spaceui/2/) | CC-BY-4.0 |
-| [Vitre renforcé Connecté \!](vitre-renforce-connecte/) | Addon | Ileven\_Game | [0.1.1](vitre-renforce-connecte/0.1.1/) | MIT |
