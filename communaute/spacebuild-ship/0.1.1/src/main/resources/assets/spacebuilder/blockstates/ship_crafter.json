@@ -1,0 +1,1888 @@
+{
+ "variants": {
+  "build_stage=complete,orientation=down_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=down_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=partial,orientation=down_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=frame,orientation=down_east,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=down_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=down_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=partial,orientation=down_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=frame,orientation=down_east,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=down_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=down_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=partial,orientation=down_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=frame,orientation=down_east,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=down_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=down_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=partial,orientation=down_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 90,
+   "y": 90
+  },
+  "build_stage=frame,orientation=down_east,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=down_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 90
+  },
+  "build_stage=damaged,orientation=down_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 90
+  },
+  "build_stage=partial,orientation=down_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 90
+  },
+  "build_stage=frame,orientation=down_north,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=down_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 90
+  },
+  "build_stage=damaged,orientation=down_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 90
+  },
+  "build_stage=partial,orientation=down_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 90
+  },
+  "build_stage=frame,orientation=down_north,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=down_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 90
+  },
+  "build_stage=damaged,orientation=down_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 90
+  },
+  "build_stage=partial,orientation=down_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 90
+  },
+  "build_stage=frame,orientation=down_north,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=down_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 90
+  },
+  "build_stage=damaged,orientation=down_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 90
+  },
+  "build_stage=partial,orientation=down_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 90
+  },
+  "build_stage=frame,orientation=down_north,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=down_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=down_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=partial,orientation=down_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=frame,orientation=down_south,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=down_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=down_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=partial,orientation=down_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=frame,orientation=down_south,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=down_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=down_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=partial,orientation=down_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=frame,orientation=down_south,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=down_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=down_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=partial,orientation=down_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 90,
+   "y": 180
+  },
+  "build_stage=frame,orientation=down_south,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=down_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=down_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=partial,orientation=down_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=frame,orientation=down_west,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=down_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=down_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=partial,orientation=down_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=frame,orientation=down_west,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=down_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=down_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=partial,orientation=down_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=frame,orientation=down_west,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=down_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=down_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=partial,orientation=down_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 90,
+   "y": 270
+  },
+  "build_stage=frame,orientation=down_west,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=east_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=east_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=partial,orientation=east_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=frame,orientation=east_down,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=east_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=east_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=partial,orientation=east_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=frame,orientation=east_down,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  },
+  "build_stage=complete,orientation=east_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=east_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=partial,orientation=east_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=frame,orientation=east_down,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=east_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=east_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=partial,orientation=east_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 180,
+   "y": 270
+  },
+  "build_stage=frame,orientation=east_down,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=east_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=east_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=partial,orientation=east_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=frame,orientation=east_north,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=east_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=east_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=partial,orientation=east_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=frame,orientation=east_north,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=east_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=east_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=partial,orientation=east_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=frame,orientation=east_north,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=east_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=east_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=partial,orientation=east_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 90,
+   "z": 270
+  },
+  "build_stage=frame,orientation=east_north,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=east_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=east_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=partial,orientation=east_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=frame,orientation=east_south,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=east_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=east_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=partial,orientation=east_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=frame,orientation=east_south,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=east_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=east_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=partial,orientation=east_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=frame,orientation=east_south,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=east_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=east_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=partial,orientation=east_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 270,
+   "z": 90
+  },
+  "build_stage=frame,orientation=east_south,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=east_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "y": 90
+  },
+  "build_stage=damaged,orientation=east_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "y": 90
+  },
+  "build_stage=partial,orientation=east_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "y": 90
+  },
+  "build_stage=frame,orientation=east_up,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  },
+  "build_stage=complete,orientation=east_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "y": 90
+  },
+  "build_stage=damaged,orientation=east_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "y": 90
+  },
+  "build_stage=partial,orientation=east_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "y": 90
+  },
+  "build_stage=frame,orientation=east_up,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=east_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "y": 90
+  },
+  "build_stage=damaged,orientation=east_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "y": 90
+  },
+  "build_stage=partial,orientation=east_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "y": 90
+  },
+  "build_stage=frame,orientation=east_up,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=east_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "y": 90
+  },
+  "build_stage=damaged,orientation=east_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "y": 90
+  },
+  "build_stage=partial,orientation=east_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "y": 90
+  },
+  "build_stage=frame,orientation=east_up,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=north_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "z": 180
+  },
+  "build_stage=damaged,orientation=north_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "z": 180
+  },
+  "build_stage=partial,orientation=north_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "z": 180
+  },
+  "build_stage=frame,orientation=north_down,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  },
+  "build_stage=complete,orientation=north_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "z": 180
+  },
+  "build_stage=damaged,orientation=north_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "z": 180
+  },
+  "build_stage=partial,orientation=north_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "z": 180
+  },
+  "build_stage=frame,orientation=north_down,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=north_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "z": 180
+  },
+  "build_stage=damaged,orientation=north_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "z": 180
+  },
+  "build_stage=partial,orientation=north_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "z": 180
+  },
+  "build_stage=frame,orientation=north_down,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=north_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "z": 180
+  },
+  "build_stage=damaged,orientation=north_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "z": 180
+  },
+  "build_stage=partial,orientation=north_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "z": 180
+  },
+  "build_stage=frame,orientation=north_down,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=north_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "z": 90
+  },
+  "build_stage=damaged,orientation=north_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "z": 90
+  },
+  "build_stage=partial,orientation=north_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "z": 90
+  },
+  "build_stage=frame,orientation=north_east,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=north_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "z": 90
+  },
+  "build_stage=damaged,orientation=north_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "z": 90
+  },
+  "build_stage=partial,orientation=north_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "z": 90
+  },
+  "build_stage=frame,orientation=north_east,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=north_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "z": 90
+  },
+  "build_stage=damaged,orientation=north_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "z": 90
+  },
+  "build_stage=partial,orientation=north_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "z": 90
+  },
+  "build_stage=frame,orientation=north_east,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=north_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "z": 90
+  },
+  "build_stage=damaged,orientation=north_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "z": 90
+  },
+  "build_stage=partial,orientation=north_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "z": 90
+  },
+  "build_stage=frame,orientation=north_east,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=north_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0"
+  },
+  "build_stage=damaged,orientation=north_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged"
+  },
+  "build_stage=partial,orientation=north_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial"
+  },
+  "build_stage=frame,orientation=north_up,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=north_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1"
+  },
+  "build_stage=damaged,orientation=north_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged"
+  },
+  "build_stage=partial,orientation=north_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial"
+  },
+  "build_stage=frame,orientation=north_up,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  },
+  "build_stage=complete,orientation=north_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2"
+  },
+  "build_stage=damaged,orientation=north_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged"
+  },
+  "build_stage=partial,orientation=north_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial"
+  },
+  "build_stage=frame,orientation=north_up,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=north_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3"
+  },
+  "build_stage=damaged,orientation=north_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged"
+  },
+  "build_stage=partial,orientation=north_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial"
+  },
+  "build_stage=frame,orientation=north_up,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=north_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "z": 270
+  },
+  "build_stage=damaged,orientation=north_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "z": 270
+  },
+  "build_stage=partial,orientation=north_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "z": 270
+  },
+  "build_stage=frame,orientation=north_west,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=north_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "z": 270
+  },
+  "build_stage=damaged,orientation=north_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "z": 270
+  },
+  "build_stage=partial,orientation=north_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "z": 270
+  },
+  "build_stage=frame,orientation=north_west,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=north_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "z": 270
+  },
+  "build_stage=damaged,orientation=north_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "z": 270
+  },
+  "build_stage=partial,orientation=north_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "z": 270
+  },
+  "build_stage=frame,orientation=north_west,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=north_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "z": 270
+  },
+  "build_stage=damaged,orientation=north_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "z": 270
+  },
+  "build_stage=partial,orientation=north_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "z": 270
+  },
+  "build_stage=frame,orientation=north_west,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=south_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 180
+  },
+  "build_stage=damaged,orientation=south_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 180
+  },
+  "build_stage=partial,orientation=south_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 180
+  },
+  "build_stage=frame,orientation=south_down,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=south_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 180
+  },
+  "build_stage=damaged,orientation=south_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 180
+  },
+  "build_stage=partial,orientation=south_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 180
+  },
+  "build_stage=frame,orientation=south_down,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=south_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 180
+  },
+  "build_stage=damaged,orientation=south_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 180
+  },
+  "build_stage=partial,orientation=south_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 180
+  },
+  "build_stage=frame,orientation=south_down,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=south_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 180
+  },
+  "build_stage=damaged,orientation=south_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 180
+  },
+  "build_stage=partial,orientation=south_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 180
+  },
+  "build_stage=frame,orientation=south_down,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  },
+  "build_stage=complete,orientation=south_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=south_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=partial,orientation=south_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=frame,orientation=south_east,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=south_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=south_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=partial,orientation=south_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=frame,orientation=south_east,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=south_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=south_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=partial,orientation=south_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=frame,orientation=south_east,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=south_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=south_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=partial,orientation=south_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "y": 180,
+   "z": 90
+  },
+  "build_stage=frame,orientation=south_east,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=south_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "y": 180
+  },
+  "build_stage=damaged,orientation=south_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "y": 180
+  },
+  "build_stage=partial,orientation=south_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "y": 180
+  },
+  "build_stage=frame,orientation=south_up,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=south_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "y": 180
+  },
+  "build_stage=damaged,orientation=south_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "y": 180
+  },
+  "build_stage=partial,orientation=south_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "y": 180
+  },
+  "build_stage=frame,orientation=south_up,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=south_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "y": 180
+  },
+  "build_stage=damaged,orientation=south_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "y": 180
+  },
+  "build_stage=partial,orientation=south_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "y": 180
+  },
+  "build_stage=frame,orientation=south_up,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  },
+  "build_stage=complete,orientation=south_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "y": 180
+  },
+  "build_stage=damaged,orientation=south_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "y": 180
+  },
+  "build_stage=partial,orientation=south_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "y": 180
+  },
+  "build_stage=frame,orientation=south_up,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=south_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=south_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=partial,orientation=south_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=frame,orientation=south_west,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=south_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=south_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=partial,orientation=south_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=frame,orientation=south_west,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=south_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=south_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=partial,orientation=south_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=frame,orientation=south_west,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=south_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=south_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=partial,orientation=south_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "y": 180,
+   "z": 270
+  },
+  "build_stage=frame,orientation=south_west,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=up_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=up_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=partial,orientation=up_east,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=frame,orientation=up_east,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=up_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=up_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=partial,orientation=up_east,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=frame,orientation=up_east,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=up_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=up_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=partial,orientation=up_east,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=frame,orientation=up_east,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=up_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=damaged,orientation=up_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=partial,orientation=up_east,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 270,
+   "y": 270
+  },
+  "build_stage=frame,orientation=up_east,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=up_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=up_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=partial,orientation=up_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=frame,orientation=up_north,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=up_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=up_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=partial,orientation=up_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=frame,orientation=up_north,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=up_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=up_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=partial,orientation=up_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=frame,orientation=up_north,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=up_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=damaged,orientation=up_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=partial,orientation=up_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 270,
+   "y": 180
+  },
+  "build_stage=frame,orientation=up_north,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=up_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 270
+  },
+  "build_stage=damaged,orientation=up_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 270
+  },
+  "build_stage=partial,orientation=up_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 270
+  },
+  "build_stage=frame,orientation=up_south,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=up_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 270
+  },
+  "build_stage=damaged,orientation=up_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 270
+  },
+  "build_stage=partial,orientation=up_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 270
+  },
+  "build_stage=frame,orientation=up_south,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=up_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 270
+  },
+  "build_stage=damaged,orientation=up_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 270
+  },
+  "build_stage=partial,orientation=up_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 270
+  },
+  "build_stage=frame,orientation=up_south,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=up_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 270
+  },
+  "build_stage=damaged,orientation=up_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 270
+  },
+  "build_stage=partial,orientation=up_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 270
+  },
+  "build_stage=frame,orientation=up_south,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=up_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=up_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=partial,orientation=up_west,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=frame,orientation=up_west,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_54"
+  },
+  "build_stage=complete,orientation=up_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=up_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=partial,orientation=up_west,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=frame,orientation=up_west,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_58"
+  },
+  "build_stage=complete,orientation=up_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=up_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=partial,orientation=up_west,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=frame,orientation=up_west,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_53"
+  },
+  "build_stage=complete,orientation=up_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=up_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=partial,orientation=up_west,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 270,
+   "y": 90
+  },
+  "build_stage=frame,orientation=up_west,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_57"
+  },
+  "build_stage=complete,orientation=west_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=west_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=partial,orientation=west_down,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=frame,orientation=west_down,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=west_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=west_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=partial,orientation=west_down,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=frame,orientation=west_down,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=west_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=west_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=partial,orientation=west_down,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=frame,orientation=west_down,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  },
+  "build_stage=complete,orientation=west_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=damaged,orientation=west_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=partial,orientation=west_down,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 180,
+   "y": 90
+  },
+  "build_stage=frame,orientation=west_down,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=west_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=west_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=partial,orientation=west_north,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=frame,orientation=west_north,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=west_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=west_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=partial,orientation=west_north,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=frame,orientation=west_north,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=west_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=west_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=partial,orientation=west_north,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=frame,orientation=west_north,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=west_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=damaged,orientation=west_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=partial,orientation=west_north,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 90,
+   "z": 90
+  },
+  "build_stage=frame,orientation=west_north,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=west_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=west_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=partial,orientation=west_south,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=frame,orientation=west_south,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_29"
+  },
+  "build_stage=complete,orientation=west_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=west_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=partial,orientation=west_south,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=frame,orientation=west_south,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_30"
+  },
+  "build_stage=complete,orientation=west_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=west_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=partial,orientation=west_south,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=frame,orientation=west_south,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_45"
+  },
+  "build_stage=complete,orientation=west_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=damaged,orientation=west_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=partial,orientation=west_south,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "x": 270,
+   "z": 270
+  },
+  "build_stage=frame,orientation=west_south,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_46"
+  },
+  "build_stage=complete,orientation=west_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0",
+   "y": 270
+  },
+  "build_stage=damaged,orientation=west_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_damaged",
+   "y": 270
+  },
+  "build_stage=partial,orientation=west_up,part=0": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_0_partial",
+   "y": 270
+  },
+  "build_stage=frame,orientation=west_up,part=0": {
+   "model": "spacecraft:block/construction_frame_cage_27"
+  },
+  "build_stage=complete,orientation=west_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1",
+   "y": 270
+  },
+  "build_stage=damaged,orientation=west_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_damaged",
+   "y": 270
+  },
+  "build_stage=partial,orientation=west_up,part=1": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_1_partial",
+   "y": 270
+  },
+  "build_stage=frame,orientation=west_up,part=1": {
+   "model": "spacecraft:block/construction_frame_cage_23"
+  },
+  "build_stage=complete,orientation=west_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2",
+   "y": 270
+  },
+  "build_stage=damaged,orientation=west_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_damaged",
+   "y": 270
+  },
+  "build_stage=partial,orientation=west_up,part=2": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_2_partial",
+   "y": 270
+  },
+  "build_stage=frame,orientation=west_up,part=2": {
+   "model": "spacecraft:block/construction_frame_cage_43"
+  },
+  "build_stage=complete,orientation=west_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3",
+   "y": 270
+  },
+  "build_stage=damaged,orientation=west_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_damaged",
+   "y": 270
+  },
+  "build_stage=partial,orientation=west_up,part=3": {
+   "fabric:type": "spacecraft:multicell_part",
+   "model": "spacebuilder:block/ship_crafter_3_partial",
+   "y": 270
+  },
+  "build_stage=frame,orientation=west_up,part=3": {
+   "model": "spacecraft:block/construction_frame_cage_39"
+  }
+ }
+}

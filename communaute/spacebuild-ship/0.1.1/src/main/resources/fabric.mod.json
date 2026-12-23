@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "spacebuilder",
+	"version": "${version}",
+	"name": "SpaceBuilder",
+	"description": "Le Crafteur de vaisseaux : un bras mécanique qui construit tout seul le vaisseau du projecteur. Addon pour SpaceCraft.",
+	"license": "All Rights Reserved",
+	"icon": "assets/spacebuilder/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["fr.spacebuilder.SpaceBuilder"],
+		"client": ["fr.spacebuilder.client.SpaceBuilderClient"]
+	},
+	"mixins": ["spacebuilder.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": "~0.2.0"
+	}
+}

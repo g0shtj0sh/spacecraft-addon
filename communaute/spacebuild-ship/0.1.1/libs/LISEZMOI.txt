@@ -1,0 +1,2 @@
+Mettez ici spacecraft-0.2.0.jar (le mod SpaceCraft d'Oxilac) pour compiler SpaceBuilder.
+Il n'est pas fourni : il appartient à Oxilac. L'addon ne fait que s'en servir, il n'en contient aucune partie.

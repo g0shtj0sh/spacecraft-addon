@@ -12,6 +12,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 
 | Titre | Catégorie | Auteur | Dernière version | Licence |
 |---|---|---|---|---|
+| [SpaceBuild Ship](spacebuild-ship/) | Addon | Maxou | [0.1.1](spacebuild-ship/0.1.1/) | MIT |
 | [SpaceChat](spacechat/) | Addon | Maxou | [0.2.1](spacechat/0.2.1/) | MIT |
 | [SpaceCraft Interfaces](spacecraft-interfaces/) | Texture pack | ⟡ JOSH ⟡ | [1.0.0](spacecraft-interfaces/1.0.0/) | CC-BY-4.0 |
 | [SpaceCraft Suit](spacecraft-suit/) | Addon | Maxou | [0.6.1](spacecraft-suit/0.6.1/) | MIT |
