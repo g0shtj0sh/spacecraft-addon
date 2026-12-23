@@ -20,7 +20,8 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
 | [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
 
-Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **SpaceCraft 0.2.0** et **Fabric API**.
+Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **Fabric API** et **SpaceCraft 0.2.0**,
+sauf SpaceCraft Custom HUD 0.4.0 : **SpaceCraft 0.3.0**.
 Chaque addon marche seul : rien d'autre à installer.
 
 ## Texture pack
@@ -55,7 +56,7 @@ Il faut Java 25 (JDK), `curl`, `zip`, Python 3 et [uv](https://docs.astral.sh/uv
 
 ```bash
 bash outils/recuperer-libs.sh                 # Minecraft 26.2, Fabric Loader et Fabric API dans libs/
-cp <ton instance>/mods/spacecraft-0.2.0.jar libs/
+cp <ton instance>/mods/spacecraft-0.2.0.jar libs/   # 0.3.0 pour Custom HUD (un seul des deux à la fois)
 uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0.jar
 bash outils/compiler.sh                       # tous les addons -> dist/
 bash outils/compiler.sh spacecraft-custom-hud            # ou un seul

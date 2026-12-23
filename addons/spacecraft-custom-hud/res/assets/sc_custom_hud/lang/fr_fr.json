@@ -13,6 +13,8 @@
  "sc_custom_hud.panel.reticle": "Réticule d'orbite",
  "sc_custom_hud.panel.chantier": "Soudeuse / meuleuse (bloc visé)",
  "sc_custom_hud.panel.toolbar": "Barre d'outils du siège",
+ "sc_custom_hud.panel.remote": "Pilotage à distance",
+ "sc_custom_hud.panel.camera": "Vue de la caméra",
  "sc_custom_hud.panel.messages": "Messages d'action",
  "sc_custom_hud.row.room": "Pièce (pression)",
  "sc_custom_hud.info.xyz": "Position",

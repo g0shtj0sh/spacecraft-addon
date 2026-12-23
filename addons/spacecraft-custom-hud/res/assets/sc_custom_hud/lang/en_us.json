@@ -13,6 +13,8 @@
  "sc_custom_hud.panel.reticle": "Orbit reticle",
  "sc_custom_hud.panel.chantier": "Welder / grinder (target block)",
  "sc_custom_hud.panel.toolbar": "Seat toolbar",
+ "sc_custom_hud.panel.remote": "Remote control",
+ "sc_custom_hud.panel.camera": "Camera view",
  "sc_custom_hud.panel.messages": "Action messages",
  "sc_custom_hud.row.room": "Room (pressure)",
  "sc_custom_hud.info.xyz": "Position",

@@ -5,15 +5,17 @@
 Règle l'interface de SpaceCraft comme tu veux : chaque panneau du HUD se déplace, s'agrandit ou se masque,
 ligne par ligne, et un thème change les couleurs de toutes les interfaces du mod.
 
-- **Côté** : client seulement (rien à installer sur le serveur, marche aussi sur le serveur officiel).
-- **Dépend de** : SpaceCraft 0.2.0, Fabric API, Minecraft 26.2.
+- **Côté** : client seulement (rien à installer sur le serveur).
+- **Dépend de** : SpaceCraft 0.3.0 exactement, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.2.0, garde la version 0.3.1.
 
 ## Ce que ça fait
 - **Mode édition** (touche **F6**, ou `/hud`) : glisser un panneau = le déplacer, molette = changer sa taille,
   clic droit = le masquer ou le réafficher.
   Un panneau peut être posé sur un autre ; recliquer au même endroit prend celui du dessous.
 - Panneaux pris en charge : combinaison (SUIT), vaisseau, siège, alertes, navigation spatiale, outil de build,
-  soudeuse et meuleuse, projection, panneau de boutons, barre du siège, messages d'action, GPS, réticule d'orbite.
+  soudeuse et meuleuse, projection, panneau de boutons, barre du siège, messages d'action, GPS, réticule d'orbite,
+  pilotage à distance et vue de la caméra (son viseur reste au centre).
+- La taille du HUD de SpaceCraft (Options > SpaceCraft) est prise en compte.
 - Lignes à cocher dans les panneaux SUIT, vaisseau et siège (les suivantes remontent).
 - Infos à ajouter : position XYZ, chunk, direction, vitesse, altitude, dimension, biome, heure, FPS ;
   et des panneaux « INFOS » en plus, du même style.
@@ -27,3 +29,6 @@ La touche se change dans Options > Contrôles, catégorie SpaceCraft.
 Rien n'est recopié de SpaceCraft : l'addon enveloppe ses éléments de HUD (API Fabric `HudElementRegistry`)
 et rejoue leurs ordres de dessin à la position, à l'échelle et avec les couleurs choisies.
 Toute la logique (valeurs, alertes, clignotements) reste celle de SpaceCraft.
+
+## Compiler
+Cette version se compile avec `spacecraft-0.3.0.jar` à la place de `spacecraft-0.2.0.jar` dans `libs/` (un seul des deux à la fois).

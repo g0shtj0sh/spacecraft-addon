@@ -20,7 +20,8 @@ public final class Recorder {
     public record Op(int type, int x0, int y0, int x1, int y1, int color, Font font, Object content, boolean shadow, Matrix3x2f pose) {
     }
 
-    public record PanelCap(int x0, int y0, int height, Component title, Matrix3x2f pose) {
+    /** before = nombre d'ordres dessinés avant le cadre (viseur de la caméra). */
+    public record PanelCap(int x0, int y0, int height, Component title, Matrix3x2f pose, int before) {
     }
 
     private static boolean active;
@@ -62,7 +63,7 @@ public final class Recorder {
 
     public static boolean panel(GuiGraphicsExtractor g, int x0, int y0, int height, Component title) {
         if (!active) return false;
-        if (panel == null) panel = new PanelCap(x0, y0, height, title, new Matrix3x2f(g.pose()));
+        if (panel == null) panel = new PanelCap(x0, y0, height, title, new Matrix3x2f(g.pose()), OPS.size());
         return true;
     }
 

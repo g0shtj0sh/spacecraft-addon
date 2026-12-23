@@ -269,7 +269,8 @@ public final class EditorScreen extends Screen {
     private float @Nullable [] ghostSize(Panels.Def d) {
         if (d.kind() == Panels.Kind.PANEL) {
             Layout.Rect r = Layout.last(d.id());
-            return new float[] {HudWrap.WIDTH, r == null ? GHOST_H : r.h() * HudWrap.WIDTH / r.w()};
+            float w = HudWrap.WIDTH * HudWrap.hudRatio();
+            return new float[] {w, r == null ? GHOST_H * HudWrap.hudRatio() : r.h() * w / r.w()};
         }
         if (d.kind() != Panels.Kind.MOVABLE) return null;
         Layout.Rect base = Layout.base(d.id());
@@ -326,7 +327,7 @@ public final class EditorScreen extends Screen {
             Layout.Rect slot = null;
             for (int guard = 0; guard < 200 && slot == null; guard++) {
                 if (y + size[1] > this.height - 20 && y > top) {
-                    x += HudWrap.WIDTH + 6;
+                    x += HudWrap.WIDTH * HudWrap.hudRatio() + 6;
                     y = top;
                 }
                 Layout.Rect cand = new Layout.Rect(x, y, size[0], size[1], -1);
@@ -336,20 +337,50 @@ public final class EditorScreen extends Screen {
                 else y = hit.bottom() + 4;
             }
             if (slot == null) slot = new Layout.Rect(x, y, size[0], size[1], -1);
+            boolean fits = slot.x() + size[0] <= this.width && slot.bottom() <= this.height;
+            if (!fits) {
+                // colonnes pleines (HUD agrandi, petite fenêtre) : ailleurs à l'écran
+                slot = this.leastCovered(taken, size);
+            }
             taken.add(slot);
-            y = slot.bottom() + 4;
+            if (fits) y = slot.bottom() + 4;
             this.slots.put(o.id(), new float[] {slot.x(), slot.y()});
         }
+    }
+
+    /** Place dans l'écran qui recouvre le moins les autres panneaux : libre s'il en reste une. */
+    private Layout.Rect leastCovered(List<Layout.Rect> taken, float[] size) {
+        Layout.Rect best = null;
+        float min = Float.MAX_VALUE;
+        float maxX = Math.max(0, this.width - size[0]), maxY = Math.max(0, this.height - 20 - size[1]);
+        for (float x = Math.min(6, maxX); x <= maxX; x += 4) {
+            for (float y = Math.min(6, maxY); y <= maxY; y += 4) {
+                Layout.Rect cand = new Layout.Rect(x, y, size[0], size[1], -1);
+                float covered = 0;
+                for (Layout.Rect t : taken) {
+                    if (overlap(cand, t)) {
+                        covered += (Math.min(cand.right(), t.right()) - Math.max(cand.x(), t.x())) * (Math.min(cand.bottom(), t.bottom()) - Math.max(cand.y(), t.y()));
+                    }
+                }
+                if (covered == 0) return cand;
+                if (covered < min) {
+                    min = covered;
+                    best = cand;
+                }
+            }
+        }
+        return best;
     }
 
     /** Place d'origine d'un panneau affiché, où que le joueur l'ait mis : les places par défaut n'en dépendent jamais. */
     private Layout.@Nullable Rect home(Panels.Def d, Layout.Rect shown) {
         if (d.kind() == Panels.Kind.MOVABLE) return Layout.base(d.id());
         if (d.kind() == Panels.Kind.CUSTOM) return this.cfg().peek(d.id()).deplace ? null : shown;
-        float h = shown.h() * HudWrap.WIDTH / shown.w();
+        float k = HudWrap.hudRatio(), w = HudWrap.WIDTH * k;
+        float h = shown.h() * w / shown.w();
         Layout.Rect suit = d == Panels.SUIT ? null : Layout.last("suit");
-        float y = suit == null ? 6 : 6 + suit.h() * HudWrap.WIDTH / suit.w() + 4;
-        return new Layout.Rect(6, y, HudWrap.WIDTH, h, -1);
+        float y = suit == null ? 6 * k : 6 * k + suit.h() * w / suit.w() + 4 * k;
+        return new Layout.Rect(6 * k, y, w, h, -1);
     }
 
     /** Panneau dessiné au-dessus des autres : celui qui est saisi, sinon le sélectionné. */

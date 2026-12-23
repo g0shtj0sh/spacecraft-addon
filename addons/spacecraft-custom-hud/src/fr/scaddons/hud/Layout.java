@@ -13,6 +13,10 @@ public final class Layout {
         public float bottom() {
             return y + h;
         }
+
+        public float right() {
+            return x + w;
+        }
     }
 
     private static final Map<String, Rect> DRAWN = new HashMap<>();

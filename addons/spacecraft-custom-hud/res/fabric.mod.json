@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc_custom_hud",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "name": "SpaceCraft Custom HUD",
   "description": "Mode édition du HUD de SpaceCraft (déplacer, agrandir, masquer les panneaux et leurs lignes, ajouter des infos) et thème de couleurs pour toutes ses interfaces. Client seulement. Addon non officiel pour SpaceCraft.",
   "authors": [
@@ -29,6 +29,6 @@
     "minecraft": "~26.2",
     "java": ">=25",
     "fabric-api": "*",
-    "spacecraft": "0.2.0"
+    "spacecraft": "0.3.0"
   }
 }

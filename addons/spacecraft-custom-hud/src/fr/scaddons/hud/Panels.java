@@ -40,7 +40,7 @@ public final class Panels {
         List.of("energy", "oxygen", "hydrogen", "health", "helmet", "jetpack", "dampeners", "environment", "room", "gravity"), 9);
     public static final Def SHIP = new Def("ship", Kind.PANEL, sc("ship_pilot"), "hud.spacecraft.ship.",
         List.of("speed", "altitude", "dampeners", "thrust", "energy", "power", "hydrogen", "mass", "gravity", "orbit", "slice", "dock",
-            "handbrake", "wheels", "wheel_power", "tools.drill", "tools.grinder", "tools.welder", "cargo", "weapons", "status"), 10);
+            "handbrake", "wheels", "wheel_power", "wheels_out", "tools.drill", "tools.grinder", "tools.welder", "cargo", "weapons", "status"), 10);
     public static final Def SEAT = new Def("seat", Kind.PANEL, sc("world_seat"), "hud.spacecraft.seat.",
         List.of("piloting", "toolbar", "terminal", "stand_up"), 4);
 
@@ -53,6 +53,9 @@ public final class Panels {
     /** Messages d'action au-dessus de la barre (outil de build, soudeuse, plans, portes…). Pas de thème : couleurs du message. */
     public static final Def MESSAGES = new Def("messages", Kind.MOVABLE, VanillaHudElements.OVERLAY_MESSAGE, null, List.of(), 0);
 
+    /** Vue d'une caméra (0.3.0) : le panneau se règle, le viseur dessiné par le même élément reste au centre. */
+    public static final Def CAMERA = new Def("camera", Kind.MOVABLE, sc("camera_view"), null, List.of(), 0);
+
     public static final List<Def> BUILTIN = List.of(
         SUIT, SHIP, SEAT,
         new Def("alerts", Kind.MOVABLE, sc("suit_alerts"), null, List.of(), 0),
@@ -61,6 +64,8 @@ public final class Panels {
         new Def("projection", Kind.MOVABLE, sc("projection"), null, List.of(), 0),
         new Def("button_panel", Kind.MOVABLE, sc("button_panel"), null, List.of(), 0),
         TOOLBAR, MESSAGES,
+        new Def("remote", Kind.MOVABLE, sc("remote_control"), null, List.of(), 0),
+        CAMERA,
         new Def("gps", Kind.HIDE_ONLY, sc("gps"), null, List.of(), 0),
         new Def("reticle", Kind.HIDE_ONLY, sc("orbit_reticle"), null, List.of(), 0));
 
@@ -74,7 +79,9 @@ public final class Panels {
         "alerts", new float[] {0.5F, -164, 0.5F, 22, 150, 32},
         "navigation", new float[] {1F, -156, 1F, -38, 150, 32},
         "messages", new float[] {0.5F, -75, 1F, -72, 150, 32},
-        "toolbar", new float[] {0.5F, -92, 1F, -23, 184, 23});
+        "toolbar", new float[] {0.5F, -92, 1F, -23, 184, 23},
+        "remote", new float[] {0.5F, -75, 0, 6, 150, 52},
+        "camera", new float[] {1F, -156, 0, 6, 150, 82});
 
     /** Point de la boîte qui reste fixe quand le contenu change de taille {part de la largeur, part de la hauteur} : textes
      *  centrés au milieu, navigation en bas à droite, panneaux d'outils en haut à gauche (défaut). */
@@ -83,7 +90,9 @@ public final class Panels {
         "alerts", new float[] {0.5F, 0},
         "messages", new float[] {0.5F, 0},
         "toolbar", new float[] {0.5F, 0},
-        "navigation", new float[] {1F, 1F});
+        "navigation", new float[] {1F, 1F},
+        "remote", new float[] {0.5F, 0},
+        "camera", new float[] {1F, 0});
 
     public static float[] anchor(String id) {
         return ANCHORS.getOrDefault(id, new float[] {0, 0});

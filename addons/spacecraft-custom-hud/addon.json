@@ -6,7 +6,7 @@
   "cote": "client",
   "resume": "Déplace, agrandis et masque chaque panneau du HUD de SpaceCraft, ajoute tes infos et change les couleurs de toutes ses interfaces.",
   "dependances": [
-    "SpaceCraft 0.2.0",
+    "SpaceCraft 0.3.0",
     "Fabric API"
   ],
   "serveur_officiel": true,

@@ -1,5 +1,7 @@
 package fr.scaddons.hud;
 
+import com.spacecraft.client.ModUiScale;
+import com.spacecraft.client.hud.HudPalette;
 import com.spacecraft.client.hud.ModHud;
 import fr.scaddons.hud.client.EditorScreen;
 import java.util.ArrayList;
@@ -85,7 +87,8 @@ public final class HudWrap {
 
     private static boolean seatToolbar() {
         try {
-            return com.spacecraft.client.logic.ClientToolbar.active() && com.spacecraft.client.logic.ClientToolbar.toolbar() != null && !ModHud.hidden();
+            // même condition que ToolbarHud : pendant une session à distance, la barre s'affiche même vide
+            return com.spacecraft.client.logic.ClientToolbar.shown() != null && !ModHud.hidden();
         } catch (Throwable t) {
             return false;
         }
@@ -101,7 +104,7 @@ public final class HudWrap {
 
     private static void render(GuiGraphicsExtractor g, DeltaTracker dt, Panels.Def def, HudElement orig) {
         HudConfig.PanelCfg cfg = HudConfig.get().peek(def.id());
-        if (cfg.masque && !editing()) return;
+        if (cfg.masque && !editing() && def != Panels.CAMERA) return; // caméra masquée : son viseur reste
         Layout.touch(def.id());
         if (def.movable() && raised(def.id())) {
             onTop = top -> renderNow(top, dt, def, orig, HudConfig.get().peek(def.id())); // réglage relu : il vient peut-être de changer
@@ -136,7 +139,10 @@ public final class HudWrap {
         try {
             switch (def.kind()) {
                 case PANEL -> renderPanel(g, dt, def, orig, cfg);
-                case MOVABLE -> renderMovable(g, dt, def, orig, cfg);
+                case MOVABLE -> {
+                    if (def == Panels.CAMERA) renderCamera(g, dt, def, orig, cfg);
+                    else renderMovable(g, dt, def, orig, cfg);
+                }
                 default -> orig.extractRenderState(g, dt);
             }
         } finally {
@@ -162,8 +168,13 @@ public final class HudWrap {
         }
         Matrix3x2f p0 = new Matrix3x2f(g.pose());
         Matrix3x2f p0inv = new Matrix3x2f(p0).invert();
-        Vector2f origin = new Matrix3x2f(p0inv).mul(cap.pose()).transformPosition(cap.x0(), cap.y0(), new Vector2f());
-        float px0 = origin.x, py0 = origin.y;
+        // SpaceCraft dessine son HUD à la taille choisie dans ses options (ModUiScale) : k = ce rapport. Les lignes se rangent
+        // dans les unités du panneau (10 px par ligne), la place se calcule dans celles de l'écran.
+        Matrix3x2f panelPose = new Matrix3x2f(p0inv).mul(cap.pose());
+        Matrix3x2f capInv = new Matrix3x2f(cap.pose()).invert();
+        float k0 = panelPose.m00;
+        Vector2f origin = panelPose.transformPosition(cap.x0(), cap.y0(), new Vector2f());
+        float px0 = cap.x0(), py0 = cap.y0();
 
         // ranger chaque ordre dans sa ligne (lignes de 10 px sous le titre)
         int n = ops.size();
@@ -173,7 +184,7 @@ public final class HudWrap {
         int maxRow = -1;
         for (int i = 0; i < n; i++) {
             Recorder.Op op = ops.get(i);
-            local[i] = new Matrix3x2f(p0inv).mul(op.pose());
+            local[i] = new Matrix3x2f(capInv).mul(op.pose());
             Vector2f v = local[i].transformPosition(op.x0(), op.y0(), new Vector2f());
             int k = (int) Math.floor((v.y - (py0 + 17) + 2) / 10F);
             rowOf[i] = k;
@@ -198,15 +209,15 @@ public final class HudWrap {
         int rows = visible + infos.size();
         int height = 22 + rows * 10;
 
-        float s = scale(cfg);
+        float s = scale(cfg) * k0;
         float x, y;
         if (cfg.deplace) {
             x = cfg.x;
             y = cfg.y;
         } else {
-            x = px0;
-            y = py0;
-            if (def != Panels.SUIT) y = stackedY(py0);
+            x = origin.x;
+            y = origin.y;
+            if (def != Panels.SUIT) y = stackedY(k0);
         }
         x = clamp(x, 0, g.guiWidth() - WIDTH * s);
         y = clamp(y, 0, g.guiHeight() - height * s);
@@ -239,13 +250,13 @@ public final class HudWrap {
     }
 
     /** SpaceCraft empile VAISSEAU/SIÈGE sous SUIT : on suit la vraie hauteur de SUIT (lignes masquées, échelle). */
-    private static float stackedY(float original) {
+    private static float stackedY(float k) {
         HudConfig.PanelCfg suit = HudConfig.get().peek("suit");
-        if (suit.masque && !editing()) return 6;
+        if (suit.masque && !editing()) return 6 * k;
         Layout.Rect r = Layout.current("suit");
-        if (r == null) return 6;
+        if (r == null) return 6 * k;
         // SUIT posé ailleurs par le joueur : les autres ne bougent pas, sa place d'origine reste comptée
-        return suit.deplace ? 6 + r.h() / scale(suit) + 4 : r.bottom() + 4;
+        return suit.deplace ? 6 * k + r.h() / scale(suit) + 4 * k : r.bottom() + 4 * k;
     }
 
     private static String rowId(Panels.Def def, Component c) {
@@ -293,7 +304,7 @@ public final class HudWrap {
     private static void renderMovable(GuiGraphicsExtractor g, DeltaTracker dt, Panels.Def def, HudElement orig, HudConfig.PanelCfg cfg) {
         float s = scale(cfg);
         if (!cfg.deplace && s == 1F) {
-            Bounds.start();
+            Bounds.start(g);
             boolean any = false;
             try {
                 orig.extractRenderState(g, dt);
@@ -308,10 +319,11 @@ public final class HudWrap {
             return;
         }
         // boîte d'origine mesurée à cette image même (dessin à blanc) : aucun retard quand le contenu change de taille
-        Bounds.start();
+        GuiGraphicsExtractor blank = new GuiGraphicsExtractor(Minecraft.getInstance(), new GuiRenderState(), 0, 0);
+        Bounds.start(blank);
         boolean any = false;
         try {
-            orig.extractRenderState(new GuiGraphicsExtractor(Minecraft.getInstance(), new GuiRenderState(), 0, 0), dt);
+            orig.extractRenderState(blank, dt);
         } finally {
             any = Bounds.stop();
         }
@@ -328,6 +340,38 @@ public final class HudWrap {
         } finally {
             g.pose().popMatrix();
         }
+        Layout.drawn(def.id(), r.x(), r.y(), r.w(), r.h());
+    }
+
+    /** Vue d'une caméra : un seul élément SpaceCraft dessine le viseur (au centre, jamais déplacé) puis le panneau (réglable). */
+    private static void renderCamera(GuiGraphicsExtractor g, DeltaTracker dt, Panels.Def def, HudElement orig, HudConfig.PanelCfg cfg) {
+        Recorder.start();
+        try {
+            orig.extractRenderState(g, dt);
+        } finally {
+            Recorder.stop();
+        }
+        Recorder.PanelCap cap = Recorder.panel();
+        List<Recorder.Op> ops = new ArrayList<>(Recorder.ops());
+        int before = cap == null ? ops.size() : cap.before();
+        for (Recorder.Op op : ops.subList(0, before)) replayAt(g, op, op.pose());
+        if (cap == null || cfg.masque && !editing()) return;
+        Matrix3x2f p0 = new Matrix3x2f(g.pose());
+        Matrix3x2f p0inv = new Matrix3x2f(p0).invert();
+        Matrix3x2f panelPose = new Matrix3x2f(p0inv).mul(cap.pose());
+        Vector2f o = panelPose.transformPosition(cap.x0(), cap.y0(), new Vector2f());
+        float w = WIDTH * panelPose.m00, h = cap.height() * panelPose.m00, s = scale(cfg);
+        Layout.base(def.id(), o.x, o.y, w, h);
+        Layout.Rect r = place(def, cfg, o.x, o.y, w * s, h * s, g.guiWidth(), g.guiHeight());
+        Matrix3x2f move = new Matrix3x2f(p0).translate(r.x(), r.y()).scale(s).translate(-o.x, -o.y).mul(p0inv);
+        g.pose().pushMatrix();
+        try {
+            g.pose().set(new Matrix3x2f(move).mul(cap.pose()));
+            HudPalette.panel(g, Minecraft.getInstance().font, cap.x0(), cap.y0(), cap.height(), cap.title());
+        } finally {
+            g.pose().popMatrix();
+        }
+        for (Recorder.Op op : ops.subList(before, ops.size())) replayAt(g, op, new Matrix3x2f(move).mul(op.pose()));
         Layout.drawn(def.id(), r.x(), r.y(), r.w(), r.h());
     }
 
@@ -402,7 +446,7 @@ public final class HudWrap {
     }
 
     private static void drawCustom(GuiGraphicsExtractor g, Font font, String id, String name, HudConfig.PanelCfg cfg, int i, int height) {
-        float s = scale(cfg);
+        float s = scale(cfg) * hudRatio();
         float x = cfg.deplace ? cfg.x : g.guiWidth() - 6 - WIDTH * s;
         float y = cfg.deplace ? cfg.y : 6 + i * 12 * s;
         x = clamp(x, 0, g.guiWidth() - WIDTH * s);
@@ -425,6 +469,14 @@ public final class HudWrap {
     }
 
     // ---------- outils ----------
+
+    /** Taille du HUD choisie dans les options de SpaceCraft, par rapport à celle de Minecraft (1 = la même). */
+    public static float hudRatio() {
+        int hud = ModUiScale.hud();
+        if (hud == 0) return 1F;
+        Minecraft mc = Minecraft.getInstance();
+        return mc.getWindow().calculateScale(hud, mc.isEnforceUnicode()) / (float) ModUiScale.minecraftScale(mc);
+    }
 
     public static float scale(HudConfig.PanelCfg cfg) {
         return clamp(cfg.echelle <= 0 ? 1F : cfg.echelle, 0.5F, 3F);
