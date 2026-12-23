@@ -1,0 +1,11 @@
+{
+  "key.sc_camera.reglages": "Free view: settings",
+  "key.sc_camera.zoom": "Free view: zoom (hold + wheel)",
+  "message.sc_camera.entree": "Free view · %s + wheel: zoom",
+  "sc_camera.reglages.titre": "SpaceCraft Camera",
+  "sc_camera.reglages.active": "Free view in F5: %s",
+  "sc_camera.reglages.sensibilite": "Free view sensitivity: %s%%",
+  "sc_camera.reglages.distance": "Distance on foot: %s blocks",
+  "key.sc_camera.longue_vue": "Zoom (hold, scroll to adjust)",
+  "sc_camera.reglages.longue_vue": "Starting zoom (zoom key): ×%s"
+}

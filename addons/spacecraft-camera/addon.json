@@ -1,0 +1,37 @@
+{
+  "slug": "spacecraft-camera",
+  "nom": "SpaceCraft Camera",
+  "jar": "sc-camera",
+  "categorie": "Interface",
+  "cote": "client",
+  "resume": "Une 4e vue à F5 qui tourne librement autour de ton personnage ou de ton vaisseau, vue de dessus comprise, et une touche de zoom.",
+  "dependances": [
+    "Fabric API"
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "ordre": 6,
+  "sous_titre": "addon non officiel pour SpaceCraft",
+  "captures": [
+    {
+      "fichier": "1-libre.webp",
+      "legende": "Vue libre : la caméra tourne autour du vaisseau que tu pilotes"
+    },
+    {
+      "fichier": "2-zoom.webp",
+      "legende": "Touche de zoom maintenue : l'image grossit, la caméra ne bouge pas"
+    },
+    {
+      "fichier": "3-dessus.webp",
+      "legende": "Vue de dessus exacte"
+    },
+    {
+      "fichier": "4-arriere.webp",
+      "legende": "Vue de derrière du jeu, inchangée"
+    },
+    {
+      "fichier": "5-avant.webp",
+      "legende": "Vue de devant du jeu, inchangée"
+    }
+  ]
+}

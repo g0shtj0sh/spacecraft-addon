@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "fr.scaddons.camera.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CameraMixin", "MinecraftMixin", "MouseHandlerMixin", "KeyboardInputMixin", "KeyMappingAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_camera",
+  "version": "1.1.0",
+  "name": "SpaceCraft Camera",
+  "description": "Une 4e vue à F5 : la caméra tourne librement autour du personnage ou du vaisseau piloté, jusqu'à la vue de dessus. Chez le joueur seulement. Addon non officiel pour SpaceCraft.",
+  "authors": ["g0shtj0sh"],
+  "contact": { "sources": "https://github.com/g0shtj0sh/spacecraft-addon" },
+  "icon": "assets/sc_camera/icon.png",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["fr.scaddons.camera.SpaceCraftCamera"] },
+  "mixins": [ { "config": "sc_camera.mixins.json", "environment": "client" } ],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" },
+  "suggests": { "spacecraft": ">=0.2.0" }
+}

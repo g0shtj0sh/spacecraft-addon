@@ -1,0 +1,11 @@
+{
+  "key.sc_camera.reglages": "Vue libre : réglages",
+  "key.sc_camera.zoom": "Vue libre : zoom (maintenir + molette)",
+  "message.sc_camera.entree": "Vue libre · %s + molette : zoom",
+  "sc_camera.reglages.titre": "SpaceCraft Camera",
+  "sc_camera.reglages.active": "Vue libre dans F5 : %s",
+  "sc_camera.reglages.sensibilite": "Sensibilité de la vue libre : %s %%",
+  "sc_camera.reglages.distance": "Distance à pied : %s blocs",
+  "key.sc_camera.longue_vue": "Zoom (maintenir, molette pour régler)",
+  "sc_camera.reglages.longue_vue": "Zoom au départ (touche de zoom) : ×%s"
+}
