@@ -20,4 +20,4 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid√
 | [SpaceCrash](spacecrash/) | Addon | Maxou | [0.3.0](spacecrash/0.3.0/) | MIT |
 | [SpaceGuide](spaceguide/) | Addon | Maxou | [0.1.2](spaceguide/0.1.2/) | MIT |
 | [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.0](spacemenu/0.4.0/) | MIT |
-| [SpaceUI](spaceui/) | Texture pack | Maxou | [2](spaceui/2/) | CC-BY-4.0 |
+| [SpaceUI](spaceui/) | Texture pack | Maxou | [1.1](spaceui/1.1/) | CC-BY-4.0 |

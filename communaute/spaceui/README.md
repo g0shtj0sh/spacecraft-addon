@@ -8,5 +8,6 @@ Pack de ressources , pensé pour aller avec l'interface de \*\*SpaceCraft"
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [1.1](1.1/) | CC-BY-4.0 | 2026-12-23 |
 | [2](2/) | CC-BY-4.0 | 2026-12-23 |
 | [1.0](1.0/) | CC-BY-4.0 | 2026-12-23 |
