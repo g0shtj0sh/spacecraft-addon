@@ -1,0 +1,1 @@
+{"textures":{"visage":"sc_robot_printer:block/robot/visage_triste","particle":"sc_robot_printer:block/robot/costaud"},"elements":[{"from":[5.404,8.909,3.752],"to":[10.596,12.095,3.8995],"shade":false,"light_emission":15,"faces":{"north":{"uv":[0,0,12,8],"texture":"#visage"}}}],"ambientocclusion":false}

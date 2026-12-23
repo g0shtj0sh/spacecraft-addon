@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "fr.scaddons.robotprinter.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PaletteMixin",
+    "GuiAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

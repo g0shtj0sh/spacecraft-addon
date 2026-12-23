@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_robot_printer",
+  "version": "0.2.1",
+  "name": "Robot Printer",
+  "description": "Une station pour SpaceCraft dont les robots construisent un plan bloc par bloc, avec les matériaux du plan, puis assemblent le vaisseau. Addon non officiel pour SpaceCraft.",
+  "authors": [
+    "g0shtj0sh"
+  ],
+  "contact": {
+    "sources": "https://github.com/g0shtj0sh/spacecraft-addon"
+  },
+  "icon": "assets/sc_robot_printer/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "fr.scaddons.robotprinter.RobotPrinterMod"
+    ],
+    "client": [
+      "fr.scaddons.robotprinter.client.RobotPrinterClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": "~0.3.0"
+  },
+  "mixins": [
+    "sc_robot_printer.mixins.json",
+    {
+      "config": "sc_robot_printer.client.mixins.json",
+      "environment": "client"
+    }
+  ]
+}

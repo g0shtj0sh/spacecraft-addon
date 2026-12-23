@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compile un addon (ou tous) : bash outils/compiler.sh [spacecraft-custom-hud|spacecraft-painter|spacecraft-glass|creatif-spacecraft|spacecraft-horizon|spacecraft-medical-room]
+# Compile un addon (ou tous) : bash outils/compiler.sh [spacecraft-custom-hud|spacecraft-painter|spacecraft-glass|creatif-spacecraft|spacecraft-horizon|robot-printer]
 # Jars produits dans dist/. Il faut Java 25 (javac), libs/ rempli (outils/recuperer-libs.sh)
 # et, pour Painter, Glass et Creatif, les textures dérivées (outils/textures_derivees.py).
 #

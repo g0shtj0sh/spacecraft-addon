@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "fr.scaddons.robotprinter.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ConstructionDefinitionsMixin",
+    "BlockMassMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

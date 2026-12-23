@@ -1,0 +1,247 @@
+{
+ "robot.neutre": {
+  "subtitle": "subtitles.sc_robot_printer.robot.neutre",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/neutre_1",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/neutre_2",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/neutre_3",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.content": {
+  "subtitle": "subtitles.sc_robot_printer.robot.content",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/content_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/content_2",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/content_3",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.concentre": {
+  "subtitle": "subtitles.sc_robot_printer.robot.concentre",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/concentre_1",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/concentre_2",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/concentre_3",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.vole": {
+  "subtitle": "subtitles.sc_robot_printer.robot.vole",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/vole_1",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/vole_2",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/vole_3",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.surpris": {
+  "subtitle": "subtitles.sc_robot_printer.robot.surpris",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/surpris_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/surpris_2",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.triste": {
+  "subtitle": "subtitles.sc_robot_printer.robot.triste",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/triste_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/triste_2",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.colere": {
+  "subtitle": "subtitles.sc_robot_printer.robot.colere",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/colere_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/colere_2",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.dort": {
+  "subtitle": "subtitles.sc_robot_printer.robot.dort",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/dort_1",
+    "volume": 0.6,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/dort_2",
+    "volume": 0.6,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.fier": {
+  "subtitle": "subtitles.sc_robot_printer.robot.fier",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/fier_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/fier_2",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.panique": {
+  "subtitle": "subtitles.sc_robot_printer.robot.panique",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/panique_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/panique_2",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.panne": {
+  "subtitle": "subtitles.sc_robot_printer.robot.panne",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/panne_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.fabrique": {
+  "subtitle": "subtitles.sc_robot_printer.robot.fabrique",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/fabrique_1",
+    "volume": 1.0,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.pose": {
+  "subtitle": "subtitles.sc_robot_printer.robot.pose",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/pose_1",
+    "volume": 0.45,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/pose_2",
+    "volume": 0.45,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/pose_3",
+    "volume": 0.45,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.soudure": {
+  "subtitle": "subtitles.sc_robot_printer.robot.soudure",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/soudure_1",
+    "volume": 0.4,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/soudure_2",
+    "volume": 0.4,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/soudure_3",
+    "volume": 0.4,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "robot.vol": {
+  "subtitle": "subtitles.sc_robot_printer.robot.vol",
+  "sounds": [
+   {
+    "name": "sc_robot_printer:robot/vol_1",
+    "volume": 0.3,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "sc_robot_printer:robot/vol_2",
+    "volume": 0.3,
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}

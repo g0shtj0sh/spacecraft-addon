@@ -1,8 +1,8 @@
 #!/bin/bash
 # Télécharge dans libs/ tout ce qu'il faut pour compiler les addons, SAUF le jar de SpaceCraft
-# (tous droits réservés : copie-le toi-même depuis ton dossier mods/ dans libs/spacecraft-0.2.0.jar).
+# (tous droits réservés : copie-le toi-même depuis ton dossier mods/ dans libs/, 0.2.0 ou 0.3.0 selon l'addon).
 #   bash outils/recuperer-libs.sh
-# Sources officielles uniquement : Mojang (Minecraft 26.2 et ses bibliothèques), le dépôt Maven de Fabric, Modrinth (Distant Horizons) et notre site (SpaceCraft Suit).
+# Sources officielles uniquement : Mojang (Minecraft 26.2 et ses bibliothèques), le dépôt Maven de Fabric et Modrinth (Distant Horizons).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p libs
@@ -64,10 +64,7 @@ done
 echo "Distant Horizons (SpaceCraft Horizon s'en sert s'il est installé) :"
 telecharger "https://cdn.modrinth.com/data/uCdwusMi/versions/P7LAZZ88/DistantHorizons-3.4.1-26.2-fabric-neoforge.jar" "DistantHorizons-3.4.1-26.2-fabric-neoforge.jar"
 
-echo "SpaceCraft Suit, de Maxou (MIT), embarqué dans SpaceCraft Medical Room :"
-telecharger "https://addons-spacecraftmc.fr/telecharger/9" "spacecraft-suit-0.6.1.jar"
-
-if [ ! -f libs/spacecraft-0.2.0.jar ]; then
+if ! ls libs/spacecraft-0.*.jar >/dev/null 2>&1; then
     echo
-    echo "Il manque libs/spacecraft-0.2.0.jar : copie-le depuis le dossier mods/ de ton instance SpaceCraft."
+    echo "Il manque le jar de SpaceCraft (0.2.0 ou 0.3.0 selon l'addon, un seul à la fois) : copie-le dans libs/ depuis le dossier mods/ de ton instance SpaceCraft."
 fi
