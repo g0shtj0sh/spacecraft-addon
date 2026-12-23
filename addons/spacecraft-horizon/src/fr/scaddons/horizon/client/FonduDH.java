@@ -25,11 +25,11 @@ public final class FonduDH {
 
     private FonduDH() { }
 
-    public static float planProche(float dh) {
+    public static float planProche(float dh, boolean openGl) {
         voulu = applique = (dh + MARGE) * DEBUT;
         if (!actif || panne) return dh;
         try {
-            float r = Math.max(dh, besoin(auRepos(dh)) / DEBUT - MARGE);
+            float r = Math.max(dh, besoin(auRepos(dh), openGl && MasqueDH.pret()) / DEBUT - MARGE);
             applique = (r + MARGE) * DEBUT;
             return r;
         } catch (Throwable t) {
@@ -48,9 +48,10 @@ public final class FonduDH {
     }
 
     /** Distance jusqu'où rien ne doit s'effacer : tout le vaisseau piloté ; les autres, comme à l'arrêt au plus. */
-    private static float besoin(float repos) {
+    private static float besoin(float repos, boolean masque) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return 0;
+        if (masque) return Lointains.joueursDessines() ? repos : 0;   // les vaisseaux sont épargnés au pixel près
         if (Lointains.enDessine()) return Math.max(repos, vers(mc, repos));
         return vers(mc, repos);
     }

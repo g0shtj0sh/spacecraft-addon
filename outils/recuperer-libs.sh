@@ -31,7 +31,7 @@ FABRIC_API_MODULES=(
     "fabric-screen-api-v1:5.2.2+5087f8249e"
 )
 # Bibliothèques de Minecraft utilisées à la compilation (début du nom Maven)
-MC_LIBS="authlib|brigadier|datafixerupper|fastutil|joml|jspecify|netty-buffer|netty-common|gson|slf4j-api"
+MC_LIBS="authlib|brigadier|datafixerupper|fastutil|joml|jspecify|netty-buffer|netty-common|gson|slf4j-api|lwjgl-opengl"
 
 telecharger() {  # url fichier
     [ -s "libs/$2" ] || curl -fsSL "$1" -o "libs/$2"
@@ -47,7 +47,7 @@ python3 -c '
 import json, re, sys
 for lib in json.load(sys.stdin)["libraries"]:
     artefact = lib["name"].split(":")[1]
-    if re.fullmatch(sys.argv[1], artefact) and "artifact" in lib.get("downloads", {}):
+    if re.fullmatch(sys.argv[1], artefact) and "natives" not in lib["name"] and "artifact" in lib.get("downloads", {}):
         url = lib["downloads"]["artifact"]["url"]
         print(url, url.rsplit("/", 1)[1])
 ' "$MC_LIBS" <<<"$version" | while read -r url fichier; do telecharger "$url" "$fichier"; done

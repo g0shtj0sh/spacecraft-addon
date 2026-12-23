@@ -6,9 +6,11 @@ Les vaisseaux et les joueurs restent visibles de très loin (vaisseaux jusqu'à 
 et leur peinture. Et ton vaisseau ne disparaît plus quand tu voles plus vite que l'arrivée du terrain.
 
 - **Côté** : client **et** serveur (les deux doivent l'avoir pour voir au loin).
-- **Dépend de** : SpaceCraft 0.2.0, Fabric API, Minecraft 26.2. Distant Horizons et SpaceCraft Painter sont facultatifs.
-- **Serveur officiel** : pas encore essayé. L'addon ne change rien à SpaceCraft (même empreinte que le mod seul). Sur un serveur
-  qui n'a pas Horizon, les vaisseaux lointains ne s'affichent pas.
+- **Dépend de** : SpaceCraft 0.3.0, Fabric API, Minecraft 26.2. Distant Horizons est facultatif. Pour SpaceCraft 0.2.0, garde la 1.0.2.
+- **Launcher officiel de SpaceCraft** : il fournit déjà sa propre version de Horizon, la 1.0.2 adaptée à la 0.3.0. Pour essayer
+  celle-ci, **remplace** son fichier `sc-horizon…jar`, n'ajoute pas le nôtre à côté : c'est le même mod.
+- **Serveur officiel** : pas essayé. Son contrôle des mods (« SpaceCraft Garde ») peut refuser cette version, parce que le fichier
+  n'est pas celui du launcher officiel. Pour y jouer, garde la version du launcher.
 
 ## Voir de loin
 - La vraie forme du vaisseau, avec ses couleurs, son orientation et son mouvement. Quand tu approches, le vrai vaisseau prend sa place.
@@ -23,8 +25,13 @@ vaisseau le temps d'envoyer le terrain.
 Avec Distant Horizons et sans shader, ses paysages recouvraient aussi un grand vaisseau en vol rapide, vu de l'extérieur.
 Depuis la 1.0.2, Horizon repousse cet effacement derrière le vaisseau que tu pilotes. Les paysages ne changent pas.
 
+## Grands vaisseaux
+Depuis la 1.0.3, un grand vaisseau reste entier à l'écran au lieu de perdre son avant ou son arrière : avec Distant Horizons, sans
+lui, et avec un shader comme BSL. Le serveur compte aussi la distance depuis la coque et non depuis le centre : il lui faut la
+1.0.3 pour cette partie. Au-delà d'environ 250 blocs de long, SpaceCraft peut figer le vaisseau en vol ; Horizon n'y change rien.
+
 ## Vie privée
-Le serveur décide. Jamais montrés au loin : un joueur accroupi, invisible, en spectateur, mort ou à bord d'un vaisseau.
+Le serveur décide. Jamais montrés au loin : un joueur accroupi, invisible, en spectateur, mort, ou assis dans un vaisseau ou un autre véhicule.
 Les pseudos au loin sont cachés, sauf si le serveur les active.
 
 ## Réglages

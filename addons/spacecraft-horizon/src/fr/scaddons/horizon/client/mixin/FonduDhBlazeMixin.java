@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class FonduDhBlazeMixin {
     @ModifyExpressionValue(method = "render", at = @At(value = "INVOKE", target = "Lcom/seibel/distanthorizons/core/util/RenderUtil;getNearClipPlaneInBlocks()F"))
     private float sc_horizon$garderVaisseau(float original) {
-        return FonduDH.planProche(original);
+        return FonduDH.planProche(original, false);
     }
 }

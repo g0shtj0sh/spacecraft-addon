@@ -102,7 +102,8 @@ public final class Lointains {
         float cap;
     }
 
-    private record Dessin(Maillage.Niveau niveau, Matrix3f rotation, float x, float y, float z, float echelle, float[] cam, float[] ombres) {}
+    private record Dessin(Maillage.Niveau niveau, Matrix3f rotation, float x, float y, float z, float echelle, float[] cam, float[] ombres,
+                          float bx, float by, float bz, float demiX, float demiY, float demiZ, Quaternionf q) {}
 
     private record Homme(float x, float y, float z, float echelle, float cap, float pixels, String pseudo, float loin) {}
 
@@ -200,6 +201,7 @@ public final class Lointains {
     static void extraire(LevelExtractionContext ctx) {
         long debut = System.nanoTime();
         image++;
+        Rapproche.image();
         ClientLevel level = ctx.level();
         ReglagesClient r = ReglagesClient.get();
         Minecraft mc = Minecraft.getInstance();
@@ -255,7 +257,7 @@ public final class Lointains {
             double k = Math.min(1, limite / Math.max(1, plat));
             double rayon = n.maillage.rayon * k;
             if (!champ.isVisible(new AABB(cam.x + mx * k - rayon, cam.y + my * k - rayon, cam.z + mz * k - rayon, cam.x + mx * k + rayon, cam.y + my * k + rayon, cam.z + mz * k + rayon))) continue;
-            if (Relief.PRESENT && d > vue) {
+            if (Relief.PRESENT && d - n.maillage.rayon > vue) {   // coque en partie dans la vue : rien de DH ne peut la cacher
                 if (Util.getMillis() - n.verifie > 400) {
                     n.verifie = Util.getMillis();
                     Relief.verifier(level, cam, mx, my, mz, d, n.maillage.rayon, b -> n.cache = b);
@@ -279,7 +281,8 @@ public final class Lointains {
             q.transform(com);
             Matrix3f rot = new Matrix3f().rotation(q);
             liste.add(new Dessin(nv, rot, (float) ((p.x - cam.x + com.x) * k), (float) ((y - cam.y + com.y) * k), (float) ((p.z - cam.z + com.z) * k), (float) k,
-                new float[] {(float) local.x + n.cx, (float) local.y + n.cy, (float) local.z + n.cz}, lumieres(level.cardinalLighting())));
+                new float[] {(float) local.x + n.cx, (float) local.y + n.cy, (float) local.z + n.cz}, lumieres(level.cardinalLighting()),
+                (float) (mx * k), (float) (my * k), (float) (mz * k), (float) (n.forme.tailleX() / 2.0 * k), (float) (n.forme.tailleY() / 2.0 * k), (float) (n.forme.tailleZ() / 2.0 * k), q));
         }
         dessins = List.copyOf(liste);
         List<Homme> gens = new ArrayList<>();
@@ -407,6 +410,14 @@ public final class Lointains {
                 }
             }
         }
+    }
+
+    static void boites(Boites.Sortie s) {
+        for (Dessin d : dessins) s.ajouter(d.bx, d.by, d.bz, d.demiX, d.demiY, d.demiZ, d.q);
+    }
+
+    static boolean joueursDessines() {
+        return !hommes.isEmpty();
     }
 
     /** Des images lointaines sont à l'écran. */

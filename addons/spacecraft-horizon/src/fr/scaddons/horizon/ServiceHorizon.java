@@ -55,6 +55,7 @@ import org.joml.Vector3dc;
 public final class ServiceHorizon {
     private static final int PERIODE = 2;
     private static final int GRACE_DISPARITION = 40;
+    private static final double RAYON_PETIT = 16;
     private static final Map<UUID, Fiche> FICHES = new LinkedHashMap<>();
     private static final Map<UUID, Observateur> OBSERVATEURS = new HashMap<>();
     private static int prochainNumero = 1;
@@ -82,7 +83,7 @@ public final class ServiceHorizon {
         byte[] octets;
         int version;
         long blocsCodes = Long.MIN_VALUE;
-        Object peintureCodee;
+        long peintureCodee = Long.MIN_VALUE;
         ShipBlockStorage stockageCode;
         long prochainCodage;
         boolean codage;
@@ -254,6 +255,12 @@ public final class ServiceHorizon {
         }, server);
     }
 
+    /** Blocs ajoutés à la portée de suivi : la taille du vaisseau, au-delà d'un petit vaisseau (rien ne change pour eux). */
+    public static int margeSuivi(ShipEntity v, ServerPlayer p) {
+        double r = v.getBoundingRadius();
+        return r <= RAYON_PETIT || !ServerPlayNetworking.canSend(p, Paquets.Mouvements.TYPE) ? 0 : (int) Math.ceil(r - RAYON_PETIT);
+    }
+
     private static int periode(double d) {
         return d < 500 ? 2 : d < 1000 ? 4 : d < 2000 ? 8 : 12;
     }
@@ -281,8 +288,9 @@ public final class ServiceHorizon {
         if (portee > 0) for (Fiche f : FICHES.values()) {
             if (f.octets == null || !monde.equals(f.monde) || f.endormi && !r.vaisseauxEndormis) continue;
             double d = Math.sqrt((f.x - px) * (f.x - px) + (f.y - py) * (f.y - py) + (f.z - pz) * (f.z - pz));
-            // tout près, le vrai vaisseau est là : inutile d'envoyer sa forme (marge pour ne pas osciller)
-            if (d <= portee + (o.visibles.contains(f.numero) ? 32 : 0) && (d - f.rayon > pres || o.visibles.contains(f.numero))) proches.add(new Proche(f, d));
+            // tout près, le vrai vaisseau est là : inutile d'envoyer sa forme (marge pour ne pas osciller) ; un géant dont le
+            // centre n'est plus chargé peut avoir sa coque tout près : son image prend le relais
+            if (d <= portee + (o.visibles.contains(f.numero) ? 32 : 0) && (f.endormi || d - f.rayon > pres || o.visibles.contains(f.numero))) proches.add(new Proche(f, d));
         }
         proches.sort(Comparator.comparingDouble(a -> a.d / a.f.rayon));
         if (proches.size() > r.vaisseauxParJoueur) proches = proches.subList(0, r.vaisseauxParJoueur);

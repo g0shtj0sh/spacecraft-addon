@@ -2,6 +2,6 @@
   "required": true,
   "package": "fr.scaddons.horizon.client.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["BoiteAccessor", "EntityRendererMixin", "FonduDhBlazeMixin", "FonduDhGlMixin", "LevelExtractorMixin", "ShipEntityRendererMixin", "SpriteContentsAccessor"],
+  "client": ["BoiteAccessor", "BrumeEntitesMixin", "BrumePreparerMixin", "EntityRendererMixin", "FonduDhBlazeMixin", "FonduDhGlMixin", "LevelExtractorMixin", "MasqueDhSourceMixin", "RapprocheCoqueMixin", "RapprochePiecesMixin", "ShipEntityRendererMixin", "SpriteContentsAccessor"],
   "injectors": { "defaultRequire": 0 }
 }

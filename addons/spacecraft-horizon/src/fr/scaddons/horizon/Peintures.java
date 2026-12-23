@@ -1,12 +1,12 @@
 package fr.scaddons.horizon;
 
+import com.spacecraft.paint.Paint;
 import com.spacecraft.ship.storage.ShipBlockStorage;
-import fr.scaddons.socle.SocleVaisseau;
-import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
 
-/** Peinture de SpaceCraft Painter, si son Core est là (facultatif : aucune classe du Core n'est chargée sans lui). */
+/** Peinture de SpaceCraft (intégrée depuis la 0.3.0), envoyée au même format qu'avant : 17 = couleur libre, puis #RRVVBB. */
 final class Peintures {
-    private static final boolean PRESENT = FabricLoader.getInstance().isModLoaded("sc_addons_core");
+    private static final int COULEUR_LIBRE = 17;
 
     private Peintures() {}
 
@@ -14,22 +14,16 @@ final class Peintures {
         int marque(long pos);
     }
 
-    /** Objet qui change dès que la peinture change. */
-    static Object version(ShipBlockStorage s) {
-        return PRESENT ? Pont.version(s) : null;
+    /** Nombre qui change dès que la peinture change. */
+    static long version(ShipBlockStorage s) {
+        return s.paintModificationCount();
     }
 
     static Lecteur lecteur(ShipBlockStorage s) {
-        return PRESENT ? Pont.lecteur(s) : pos -> 0;
-    }
-
-    private static final class Pont {
-        static Object version(ShipBlockStorage s) {
-            return SocleVaisseau.de(s);
-        }
-
-        static Lecteur lecteur(ShipBlockStorage s) {
-            return SocleVaisseau.de(s)::get;
-        }
+        if (!s.hasPaint()) return pos -> 0;
+        return pos -> {
+            int p = s.getPaint(BlockPos.getX(pos), BlockPos.getY(pos), BlockPos.getZ(pos));
+            return Paint.isPainted(p) ? COULEUR_LIBRE | Paint.rgb(p) << 6 : 0;
+        };
     }
 }
