@@ -1,0 +1,18 @@
+{
+ "key.spaceguide.open": "Guide du bloc survolé / tous les guides",
+ "key.category.spaceguide.main": "SpaceGuide",
+ "gui.spaceguide.tooltip": "%s : voir comment ça marche",
+ "gui.spaceguide.previous": "Précédent",
+ "gui.spaceguide.next": "Suivant",
+ "gui.spaceguide.pause": "Pause",
+ "gui.spaceguide.play": "Lecture",
+ "gui.spaceguide.again": "Revoir",
+ "gui.spaceguide.all": "Sommaire",
+ "gui.spaceguide.step": "Étape %s sur %s",
+ "gui.spaceguide.steps": "Étapes",
+ "gui.spaceguide.count": "%s blocs",
+ "gui.spaceguide.facts": "À retenir",
+ "gui.spaceguide.parts": "Pour le construire (%s s)",
+ "gui.spaceguide.see": "Voir aussi",
+ "gui.spaceguide.list": "Tous les guides"
+}
