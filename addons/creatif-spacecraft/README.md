@@ -69,4 +69,4 @@ Une fois posé, dans n'importe quel sens, le vaisseau retrouve ses commandes, et
 Aucun nouveau bloc et aucun bloc de SpaceCraft modifié : un objet créatif est l'objet normal de SpaceCraft
 avec une marque, et le bloc posé reçoit une marque « créatif » rangée à part par l'addon (au sol ou dans
 le vaisseau). Des mixins changent seulement le comportement et la couleur des blocs marqués.
-La 0.8.0 reprend les marques écrites par la 0.7. Les mondes d'avant la 0.4.0 ne sont plus repris directement : ouvre-les d'abord avec la 0.7.2.
+La 0.8.0 reprend les marques écrites par la 0.7.
