@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc_horizon",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "SpaceCraft Horizon",
   "description": "Voir les vaisseaux et les joueurs de très loin (2 000 blocs et plus). À installer sur le serveur et chez le joueur. Chez le joueur seul : garde ton vaisseau affiché en vol rapide. Distant Horizons facultatif. Addon non officiel pour SpaceCraft.",
   "authors": ["g0shtj0sh"],

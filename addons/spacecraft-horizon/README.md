@@ -20,6 +20,9 @@ Minecraft cache un vaisseau et son pilote tant que le terrain autour d'eux n'est
 extérieure comme en cockpit. Sur un serveur qui n'a pas Horizon, la correction est partielle : le serveur peut encore retirer le
 vaisseau le temps d'envoyer le terrain.
 
+Avec Distant Horizons et sans shader, ses paysages recouvraient aussi un grand vaisseau en vol rapide, vu de l'extérieur.
+Depuis la 1.0.2, Horizon repousse cet effacement derrière le vaisseau que tu pilotes. Les paysages ne changent pas.
+
 ## Vie privée
 Le serveur décide. Jamais montrés au loin : un joueur accroupi, invisible, en spectateur, mort ou à bord d'un vaisseau.
 Les pseudos au loin sont cachés, sauf si le serveur les active.

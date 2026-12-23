@@ -409,6 +409,11 @@ public final class Lointains {
         }
     }
 
+    /** Des images lointaines sont à l'écran. */
+    static boolean enDessine() {
+        return !dessins.isEmpty() || !hommes.isEmpty();
+    }
+
     public static String etat() {
         String s = String.format(java.util.Locale.ROOT, "Horizon client : %d vaisseaux connus, %d dessinés, %d cachés par le relief, %d joueurs, %d faces, %.3f + %.3f ms par image, %d images hors chunks",
             NAVIRES.size(), naviresDerniers, cachesDerniers, hommes.size(), facesDernieres,
