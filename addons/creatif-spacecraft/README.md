@@ -13,7 +13,7 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 ## Les objets
 | Objet | Effet |
 |---|---|
-| Blueprint créatif | écris un plan dessus comme sur un plan normal ; clic droit = les blocs du vaisseau sont posés d'un coup (non assemblés), avec un aperçu en hologramme ; Maj + clic droit = tourner de 90° ; Maj + clic droit dans le vide = décharger le plan |
+| Blueprint créatif | écris un plan dessus comme sur un plan normal ; clic droit = les blocs du vaisseau sont posés d'un coup (non assemblés), avec un aperçu en hologramme ; Maj + clic droit = tourner de 90° ; Maj + clic droit dans le vide = décharger le plan ; CTRL + clic droit sur un vaisseau assemblé = le supprimer |
 | Batterie / batterie avancée | toujours pleines, sortie illimitée |
 | Petit / grand réacteur | 10 fois leur puissance, sans uranium |
 | Réservoirs H2 / O2 | toujours pleins |
@@ -28,6 +28,10 @@ Blueprint vierge + clic droit sur un de tes vaisseaux : l'enregistrer en plan, a
 
 **Décharger le plan (0.7.1)** : Maj + clic droit dans le vide, ou le bouton « Décharger » de la bibliothèque. Le Blueprint redevient vierge ;
 le fichier du plan et les vaisseaux déjà posés ne changent pas. Le serveur doit avoir la 0.7.1 (sinon le bouton est grisé).
+
+**Supprimer un vaisseau (0.7.2)** : CTRL + clic droit sur un vaisseau assemblé. Il disparaît sans débris ni objets, **sans retour en arrière**.
+Ce qui y tient par un rotor, un piston ou une charnière part avec lui ; un vaisseau seulement amarré reste. Il faut le mode créatif et le droit
+de démonter ce vaisseau. Refusé si un autre joueur est à bord, si tu es assis ou si tu cours. Le serveur doit avoir la 0.7.2.
 
 ## Un vaisseau enregistré garde ses réglages (0.7.0)
 Un plan retient maintenant les noms, les groupes, les barres d'actions (siège, cockpit, boutons), les minuteries, capteurs,

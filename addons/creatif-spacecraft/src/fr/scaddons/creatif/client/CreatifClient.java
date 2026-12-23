@@ -24,20 +24,26 @@ public final class CreatifClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Ouvrir.TYPE, (payload, ctx) -> {
             if (ctx.client().gui.screen() == null) ctx.client().gui.setScreen(new PlansScreen());
         });
+        SuppressionClient.init();
         ItemTooltipCallback.EVENT.register((stack, ctx, flag, lines) -> infobulle(stack, lines));
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Nommer.TYPE, (payload, ctx) -> nommer(ctx.client(), payload));
     }
 
     /**
-     * Blueprint créatif chargé : une ligne de plus, juste après celle de la rotation. Ajoutée à l'affichage (et pas dans la
-     * description de l'objet) : les Blueprints déjà dans les sacs l'ont aussi, et seulement si le serveur sait décharger.
+     * Blueprint créatif : une ligne par geste (décharger, supprimer un vaisseau), juste après celle de la rotation. Ajoutée à l'affichage (et pas dans la
+     * description de l'objet) : les Blueprints déjà dans les sacs l'ont aussi, et seulement si le serveur connaît le geste.
      */
     private static void infobulle(ItemStack stack, List<Component> lines) {
-        if (!PlansServeur.estPlanCreatif(stack) || BlueprintItem.ref(stack) == null
-            || !ClientPlayNetworking.canSend(PlansPayloads.Decharger.TYPE)) return;
+        if (!PlansServeur.estPlanCreatif(stack)) return;
         int at = lines.size();
         for (int i = 0; i < lines.size(); i++) if (lines.get(i).getString().startsWith("Maj + clic droit")) at = i + 1;
-        lines.add(at, Component.translatable("tooltip.sc_creatif.plan.unload").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        if (BlueprintItem.ref(stack) != null && ClientPlayNetworking.canSend(PlansPayloads.Decharger.TYPE))
+            lines.add(at++, Component.translatable("tooltip.sc_creatif.plan.unload").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        if (ClientPlayNetworking.canSend(PlansPayloads.Supprimer.TYPE)) {
+            // Deux lignes : Minecraft ne coupe pas une infobulle trop large, sa fin sortirait de l'écran.
+            lines.add(at++, Component.translatable("tooltip.sc_creatif.plan.delete_ship").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+            lines.add(at, Component.translatable("tooltip.sc_creatif.plan.delete_ship_warning").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+        }
     }
 
     /** Un vaisseau est visé avec un Blueprint créatif vierge : demander le nom, puis capturer. */

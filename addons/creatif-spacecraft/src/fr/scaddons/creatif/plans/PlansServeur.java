@@ -32,6 +32,8 @@ public final class PlansServeur {
     private static final double PORTEE = 24.0;
 
     public static void register() {
+        ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Supprimer.TYPE,
+            (payload, ctx) -> fr.scaddons.creatif.SupprimerVaisseau.demande(ctx.player(), payload));
         ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Capturer.TYPE, (payload, ctx) -> capturer(ctx.player(), payload));
         ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Decharger.TYPE, (payload, ctx) -> decharger(ctx.player(), payload));
     }

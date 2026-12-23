@@ -35,5 +35,16 @@
   "message.sc_creatif.plans.saved_pc_only": "Blueprint \"%s\" saved on your PC (not loaded: refused by the server)",
   "tooltip.sc_creatif.plan.unload": "Shift + right-click in the air: unload the plan.",
   "message.sc_creatif.plans.unloaded": "Plan unloaded: %s",
-  "message.sc_creatif.plans.unload_again": "Nothing targeted: Shift + right-click again to unload the plan"
+  "message.sc_creatif.plans.unload_again": "Nothing targeted: Shift + right-click again to unload the plan",
+  "tooltip.sc_creatif.plan.delete_ship": "CTRL + right-click: delete the assembled ship you aim at.",
+  "tooltip.sc_creatif.plan.delete_ship_warning": "Warning: this cannot be undone.",
+  "message.sc_creatif.ship.deleted": "Ship deleted (%s blocks)",
+  "message.sc_creatif.ship.deleted_named": "\"%s\" deleted (%s blocks)",
+  "message.sc_creatif.ship.occupied": "%s is on board: ship kept",
+  "message.sc_creatif.ship.creative": "Deleting a ship requires creative mode",
+  "message.sc_creatif.ship.seated": "Leave your seat to delete a ship",
+  "message.sc_creatif.ship.missed": "Lost sight of the ship: aim at it again",
+  "message.sc_creatif.ship.unloaded": "Part of this ship is not loaded: move closer",
+  "message.sc_creatif.ship.protected": "Protected area: ship kept",
+  "message.sc_creatif.ship.sprinting": "Stop sprinting to delete a ship"
 }

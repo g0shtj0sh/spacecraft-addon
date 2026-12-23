@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "GuiGraphicsAccessor",
-    "BlockStateModelSetMixin"
+    "BlockStateModelSetMixin",
+    "ClicDroitMixin"
   ],
   "injectors": {
     "defaultRequire": 1

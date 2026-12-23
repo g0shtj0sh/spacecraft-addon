@@ -35,5 +35,16 @@
   "message.sc_creatif.plans.saved_pc_only": "Plan « %s » enregistré sur ton PC (pas chargé dans le plan : refus du serveur)",
   "tooltip.sc_creatif.plan.unload": "Maj + clic droit dans le vide : décharger le plan.",
   "message.sc_creatif.plans.unloaded": "Plan déchargé : %s",
-  "message.sc_creatif.plans.unload_again": "Rien de visé : refais Maj + clic droit pour décharger le plan"
+  "message.sc_creatif.plans.unload_again": "Rien de visé : refais Maj + clic droit pour décharger le plan",
+  "tooltip.sc_creatif.plan.delete_ship": "CTRL + clic droit : supprimer le vaisseau assemblé visé.",
+  "tooltip.sc_creatif.plan.delete_ship_warning": "Attention : pas de retour en arrière.",
+  "message.sc_creatif.ship.deleted": "Vaisseau supprimé (%s blocs)",
+  "message.sc_creatif.ship.deleted_named": "« %s » supprimé (%s blocs)",
+  "message.sc_creatif.ship.occupied": "%s est à bord : vaisseau gardé",
+  "message.sc_creatif.ship.creative": "Supprimer un vaisseau : réservé au mode créatif",
+  "message.sc_creatif.ship.seated": "Quitte ton siège pour supprimer un vaisseau",
+  "message.sc_creatif.ship.missed": "Vaisseau perdu de vue : vise-le encore",
+  "message.sc_creatif.ship.unloaded": "Une partie de ce vaisseau n'est pas chargée : rapproche-toi",
+  "message.sc_creatif.ship.protected": "Zone protégée : vaisseau gardé",
+  "message.sc_creatif.ship.sprinting": "Arrête de courir pour supprimer un vaisseau"
 }

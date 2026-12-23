@@ -56,7 +56,16 @@ public final class PlansPayloads {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** CTRL + clic droit : {@code shipId} = le vaisseau que le joueur vise à l'écran (le serveur revérifie). */
+    public record Supprimer(int shipId) implements CustomPacketPayload {
+        public static final Type<Supprimer> TYPE = new Type<>(id("vaisseau_supprimer"));
+        public static final StreamCodec<ByteBuf, Supprimer> CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, Supprimer::shipId, Supprimer::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void register() {
+        PayloadTypeRegistry.serverboundPlay().register(Supprimer.TYPE, Supprimer.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Decharger.TYPE, Decharger.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Ouvrir.TYPE, Ouvrir.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Nommer.TYPE, Nommer.CODEC);
