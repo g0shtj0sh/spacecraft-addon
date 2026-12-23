@@ -224,12 +224,49 @@ public final class EditorScreen extends Screen {
         this.extractFrames(g, mouseX, mouseY);
         this.extractSide(g, mouseX, mouseY);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
-        String hint = Component.translatable(K + "hint").getString();
-        int hx = this.sideLeft ? SIDE_W + 2 * PAD : PAD;
+        List<String> lines = this.hintLines();
+        int hx = this.sideLeft ? SIDE_W + 2 * PAD : PAD, hw = 0;
+        for (String line : lines) hw = Math.max(hw, this.font.width(line));
+        int hy = this.height - 2 - HINT_ROW * lines.size();
+        g.fill(hx - 3, hy - 3, hx + hw + 3, this.height - 2, 0xC0000000);
+        for (String line : lines) {
+            g.text(this.font, line, hx, hy, LogicUi.TEXT, true);
+            hy += HINT_ROW;
+        }
+    }
+
+    private static final int HINT_ROW = 10;
+    private static final String HINT_SEP = " · ";
+
+    /** Aide du bas en entier, sur autant de lignes qu'il faut à côté du volet : coupée entre deux gestes,
+     *  ou entre deux mots si un geste seul est plus large que la place. */
+    private List<String> hintLines() {
         int maxW = this.width - SIDE_W - 3 * PAD;
-        String th = LogicUi.trim(this.font, hint, maxW);
-        g.fill(hx - 3, this.height - 15, hx + this.font.width(th) + 3, this.height - 2, 0xC0000000);
-        g.text(this.font, th, hx, this.height - 12, LogicUi.TEXT, true);
+        List<String> lines = new ArrayList<>();
+        String line = "";
+        for (String item : Component.translatable(K + "hint").getString().split(HINT_SEP)) {
+            String sep = line.isEmpty() ? "" : HINT_SEP;
+            if (this.font.width(line + sep + item) <= maxW) {
+                line += sep + item;
+                continue;
+            }
+            if (!line.isEmpty()) lines.add(line);
+            line = "";
+            for (String word : item.split(" ")) {
+                String longer = line.isEmpty() ? word : line + " " + word;
+                if (!line.isEmpty() && this.font.width(longer) > maxW) {
+                    lines.add(line);
+                    line = word;
+                } else line = longer;
+            }
+        }
+        lines.add(line);
+        return lines;
+    }
+
+    /** Hauteur laissée libre en bas par le rangement des fantômes : 20 pour une ligne d'aide. */
+    private int hintHeight() {
+        return 10 + HINT_ROW * this.hintLines().size();
     }
 
     /** Rectangle d'un panneau à l'écran : celui dessiné à l'instant, sinon celui du fantôme. */
@@ -322,11 +359,12 @@ public final class EditorScreen extends Screen {
         Layout.Rect suit = Layout.last("suit");
         float top = suit != null ? this.home(Panels.SUIT, suit).bottom() + 6 : 6;
         float x = 6, y = top;
+        int limit = this.height - this.hintHeight();
         for (Panels.Def o : stack) {
             float[] size = this.ghostSize(o);
             Layout.Rect slot = null;
             for (int guard = 0; guard < 200 && slot == null; guard++) {
-                if (y + size[1] > this.height - 20 && y > top) {
+                if (y + size[1] > limit && y > top) {
                     x += HudWrap.WIDTH * HudWrap.hudRatio() + 6;
                     y = top;
                 }
@@ -352,7 +390,7 @@ public final class EditorScreen extends Screen {
     private Layout.Rect leastCovered(List<Layout.Rect> taken, float[] size) {
         Layout.Rect best = null;
         float min = Float.MAX_VALUE;
-        float maxX = Math.max(0, this.width - size[0]), maxY = Math.max(0, this.height - 20 - size[1]);
+        float maxX = Math.max(0, this.width - size[0]), maxY = Math.max(0, this.height - this.hintHeight() - size[1]);
         for (float x = Math.min(6, maxX); x <= maxX; x += 4) {
             for (float y = Math.min(6, maxY); y <= maxY; y += 4) {
                 Layout.Rect cand = new Layout.Rect(x, y, size[0], size[1], -1);

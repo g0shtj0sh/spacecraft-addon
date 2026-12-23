@@ -22,7 +22,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **Fabric API** et **SpaceCraft 0.2.0**,
-sauf SpaceCraft Custom HUD 0.4.0, Creatif SpaceCraft 0.8.0, SpaceCraft Horizon 1.0.3 et Robot Printer : **SpaceCraft 0.3.0**.
+sauf SpaceCraft Custom HUD 0.4.0 et plus, Creatif SpaceCraft 0.8.0, SpaceCraft Horizon 1.0.3 et Robot Printer : **SpaceCraft 0.3.0**.
 Chaque addon marche seul : rien d'autre à installer.
 
 ## Texture pack
