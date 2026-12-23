@@ -24,6 +24,15 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **SpaceCraft 0.2.0** et **Fabric API**.
 Chaque addon marche seul : rien d'autre à installer.
 
+## Texture pack
+
+| Texture pack | Ce qu'il fait |
+|---|---|
+| [SpaceCraft Interfaces](texture-packs/spacecraft-interfaces) | toutes les interfaces de Minecraft 26.2 façon poste de pilotage ; aucun mod nécessaire, licence [CC BY 4.0](texture-packs/spacecraft-interfaces/LICENSE) |
+
+Le dossier contient les scripts qui dessinent les images. Le pack prêt à installer se télécharge sur
+[le site](https://addons-spacecraftmc.fr/bibliotheque?type=textures).
+
 ## Communauté
 Le dossier [`communaute/`](communaute) contient le code source des addons déposés par les membres sur
 [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr), publié après validation (un dossier par addon, un
@@ -67,6 +76,7 @@ addons/<addon>/
   captures/      captures d'écran
 socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter, Glass et Creatif
                  (jar-in-jar, compilé et ajouté par compiler.sh). Ce n'est pas un mod à installer.
+texture-packs/   scripts de nos texture packs (chacun avec SA licence)
 communaute/      codes sources des addons des membres (rempli par le site, chacun avec SA licence)
 outils/          récupérer les bibliothèques, textures dérivées, compiler
 ```
@@ -78,5 +88,6 @@ Une Release par version d'addon, nommée `<addon>-v<version>` (exemple : `spacec
 Idées, bugs : ouvre une issue, ou passe par la page Support du site. Les pull requests sont les bienvenues.
 
 ## Licence
-Code et ressources de ce dépôt, **sauf `communaute/`** : [MIT](LICENSE). Dans `communaute/`, chaque addon garde la
+Code et ressources de ce dépôt, **sauf `communaute/` et `texture-packs/`** : [MIT](LICENSE). SpaceCraft Interfaces est
+sous [CC BY 4.0](texture-packs/spacecraft-interfaces/LICENSE). Dans `communaute/`, chaque addon garde la
 licence choisie par son auteur (fichier `LICENSE` de chaque version). SpaceCraft reste la propriété de son auteur.
