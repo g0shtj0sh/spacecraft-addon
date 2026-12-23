@@ -1,10 +1,16 @@
 package fr.scaddons.creatif.client;
 
+import com.spacecraft.blueprint.BlueprintItem;
 import fr.scaddons.creatif.plans.PlansPayloads;
+import fr.scaddons.creatif.plans.PlansServeur;
+import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /** Côté client : interface des plans (bibliothèque ouverte par le serveur au clic droit, nommer une capture). */
 public final class CreatifClient implements ClientModInitializer {
@@ -18,7 +24,20 @@ public final class CreatifClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Ouvrir.TYPE, (payload, ctx) -> {
             if (ctx.client().gui.screen() == null) ctx.client().gui.setScreen(new PlansScreen());
         });
+        ItemTooltipCallback.EVENT.register((stack, ctx, flag, lines) -> infobulle(stack, lines));
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Nommer.TYPE, (payload, ctx) -> nommer(ctx.client(), payload));
+    }
+
+    /**
+     * Blueprint créatif chargé : une ligne de plus, juste après celle de la rotation. Ajoutée à l'affichage (et pas dans la
+     * description de l'objet) : les Blueprints déjà dans les sacs l'ont aussi, et seulement si le serveur sait décharger.
+     */
+    private static void infobulle(ItemStack stack, List<Component> lines) {
+        if (!PlansServeur.estPlanCreatif(stack) || BlueprintItem.ref(stack) == null
+            || !ClientPlayNetworking.canSend(PlansPayloads.Decharger.TYPE)) return;
+        int at = lines.size();
+        for (int i = 0; i < lines.size(); i++) if (lines.get(i).getString().startsWith("Maj + clic droit")) at = i + 1;
+        lines.add(at, Component.translatable("tooltip.sc_creatif.plan.unload").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
     }
 
     /** Un vaisseau est visé avec un Blueprint créatif vierge : demander le nom, puis capturer. */

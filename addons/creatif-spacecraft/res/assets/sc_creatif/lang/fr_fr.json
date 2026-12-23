@@ -3,6 +3,10 @@
   "gui.sc_creatif.plans.count": "%s plans",
   "gui.sc_creatif.plans.search": "Chercher un plan…",
   "gui.sc_creatif.plans.load": "Charger dans le Blueprint",
+  "gui.sc_creatif.plans.unload": "Décharger",
+  "gui.sc_creatif.plans.loaded": "Dans le Blueprint : %s",
+  "gui.sc_creatif.plans.loaded_none": "Blueprint vierge : aucun plan chargé",
+  "gui.sc_creatif.plans.unload_old_server": "Ce serveur a une version plus ancienne de Creatif SpaceCraft : il ne sait pas décharger un plan.",
   "gui.sc_creatif.plans.rename": "Renommer",
   "gui.sc_creatif.plans.delete": "Supprimer",
   "gui.sc_creatif.plans.folder": "Ouvrir le dossier",
@@ -28,5 +32,8 @@
   "gui.sc_creatif.capture.save": "Enregistrer",
   "message.sc_creatif.plans.ship_gone": "Vaisseau introuvable ou trop loin",
   "message.sc_creatif.plans.captured": "Plan « %s » enregistré (%s blocs) et chargé dans le plan",
-  "message.sc_creatif.plans.saved_pc_only": "Plan « %s » enregistré sur ton PC (pas chargé dans le plan : refus du serveur)"
+  "message.sc_creatif.plans.saved_pc_only": "Plan « %s » enregistré sur ton PC (pas chargé dans le plan : refus du serveur)",
+  "tooltip.sc_creatif.plan.unload": "Maj + clic droit dans le vide : décharger le plan.",
+  "message.sc_creatif.plans.unloaded": "Plan déchargé : %s",
+  "message.sc_creatif.plans.unload_again": "Rien de visé : refais Maj + clic droit pour décharger le plan"
 }

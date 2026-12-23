@@ -3,6 +3,8 @@ package fr.scaddons.creatif.plans;
 import fr.scaddons.creatif.Creatif;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import java.util.UUID;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -14,6 +16,7 @@ import net.minecraft.resources.Identifier;
  *   <li>{@link Ouvrir} serveur -> client : ouvrir la bibliothèque (clic droit avec un Blueprint créatif vierge, sans vaisseau visé).</li>
  *   <li>{@link Nommer} serveur -> client : un vaisseau est visé, demander un nom avant de le capturer.</li>
  *   <li>{@link Capturer} client -> serveur : capturer ce vaisseau sous ce nom dans le plan en main.</li>
+ *   <li>{@link Decharger} client -> serveur : rendre vierge le Blueprint créatif en main (bouton « Décharger », 0.7.1).</li>
  * </ul>
  * Le chargement d'un plan du PC dans le plan en main passe par le paquet d'envoi de SpaceCraft lui-même
  * (BlueprintUploadPayload), voir BlueprintTransferMixin.
@@ -45,7 +48,16 @@ public final class PlansPayloads {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** {@code plan} = le plan que le joueur voit à l'écran : si l'objet en main a changé entre-temps, rien ne se passe. */
+    public record Decharger(UUID plan) implements CustomPacketPayload {
+        public static final Type<Decharger> TYPE = new Type<>(id("plans_decharger"));
+        public static final StreamCodec<ByteBuf, Decharger> CODEC = StreamCodec.composite(
+            UUIDUtil.STREAM_CODEC, Decharger::plan, Decharger::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void register() {
+        PayloadTypeRegistry.serverboundPlay().register(Decharger.TYPE, Decharger.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Ouvrir.TYPE, Ouvrir.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Nommer.TYPE, Nommer.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Capturer.TYPE, Capturer.CODEC);

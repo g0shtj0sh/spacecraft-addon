@@ -5,7 +5,9 @@ import com.spacecraft.blueprint.BlueprintFileNames;
 import com.spacecraft.blueprint.BlueprintFiles;
 import com.spacecraft.blueprint.BlueprintIndex;
 import com.spacecraft.blueprint.BlueprintInfo;
+import com.spacecraft.blueprint.BlueprintItem;
 import com.spacecraft.blueprint.BlueprintLibrary;
+import com.spacecraft.blueprint.BlueprintRef;
 import com.spacecraft.blueprint.preview.PreviewCamera;
 import com.spacecraft.client.logic.LogicButton;
 import com.spacecraft.client.logic.LogicConfirmScreen;
@@ -16,6 +18,7 @@ import com.spacecraft.client.preview.PreviewMeshes;
 import com.spacecraft.client.projection.ClientBlueprintLibrary;
 import com.spacecraft.client.tabs.RowList;
 import fr.scaddons.creatif.client.mixin.GuiGraphicsAccessor;
+import fr.scaddons.creatif.plans.PlansPayloads;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -25,10 +28,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -38,7 +43,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Bibliothèque des plans du PC (dossier blueprints de l'instance), ouverte par clic droit dans le vide avec le plan violet (vierge ou écrit).
  * Liste + recherche à gauche, aperçu 3D tournant à droite (moteur d'aperçu de SpaceCraft), et les actions :
- * charger dans le plan en main, renommer, supprimer (avec confirmation), ouvrir le dossier, actualiser.
+ * charger dans le plan en main, le décharger, renommer, supprimer (avec confirmation), ouvrir le dossier, actualiser.
  * Tout passe par les classes de SpaceCraft (BlueprintLibrary, ClientBlueprintLibrary.upload, PreviewMeshes, LogicUi) :
  * même style que ses écrans, et le même écran marcherait pour le plan normal en changeant seulement la cible.
  */
@@ -50,7 +55,7 @@ public final class PlansScreen extends Screen {
     private static final int LIST_W = 214;
     private static final int TOP_Y = 22;
     private static final int LIST_Y = 38;
-    private static final int LIST_H = 132;
+    private static final int LIST_H = 121;
     private static final int VIEW = 142;
     private static final int BTN_H = 12;
     private static final int GAP = 6;
@@ -60,6 +65,7 @@ public final class PlansScreen extends Screen {
     private final PreviewCamera camera = new PreviewCamera();
     private @Nullable EditBox search;
     private @Nullable Button load;
+    private @Nullable Button unload;
     private @Nullable Button rename;
     private @Nullable Button delete;
     private int left;
@@ -103,9 +109,12 @@ public final class PlansScreen extends Screen {
         int rowA = this.top + HEIGHT - PAD - BTN_H - GAP - BTN_H;
         int rowB = rowA + BTN_H + GAP;
         int third = (inner - 2 * GAP) / 3;
-        this.load = this.addRenderableWidget(LogicButton.button(x, rowA, third, BTN_H, Component.translatable(K + "load"), b -> this.load()));
-        this.rename = this.addRenderableWidget(LogicButton.button(x + third + GAP, rowA, third, BTN_H, Component.translatable(K + "rename"), b -> this.askRename()));
-        this.delete = this.addRenderableWidget(LogicButton.button(x + 2 * (third + GAP), rowA, inner - 2 * (third + GAP), BTN_H,
+        int small = 66;
+        int wide = inner - 3 * (small + GAP);
+        this.load = this.addRenderableWidget(LogicButton.button(x, rowA, wide, BTN_H, Component.translatable(K + "load"), b -> this.load()));
+        this.unload = this.addRenderableWidget(LogicButton.button(x + wide + GAP, rowA, small, BTN_H, Component.translatable(K + "unload"), b -> this.unload()));
+        this.rename = this.addRenderableWidget(LogicButton.button(x + wide + small + 2 * GAP, rowA, small, BTN_H, Component.translatable(K + "rename"), b -> this.askRename()));
+        this.delete = this.addRenderableWidget(LogicButton.button(x + wide + 2 * small + 3 * GAP, rowA, small, BTN_H,
             Component.translatable(K + "delete"), b -> this.confirmDelete()));
         this.addRenderableWidget(LogicButton.button(x, rowB, third, BTN_H, Component.translatable(K + "folder"), b -> ClientBlueprintLibrary.openFolder()));
         this.addRenderableWidget(LogicButton.button(x + third + GAP, rowB, third, BTN_H, Component.translatable(K + "refresh"), b -> {
@@ -199,6 +208,19 @@ public final class PlansScreen extends Screen {
         });
     }
 
+    /** Plan chargé dans le Blueprint créatif en main, ou null. */
+    private @Nullable BlueprintRef loaded() {
+        return PlansKey.planEnMain(this.minecraft) ? BlueprintItem.ref(this.minecraft.player.getMainHandItem()) : null;
+    }
+
+    /** Le serveur décide et vide l'objet ; l'écran suit quand l'objet revient vierge. Le fichier du PC n'est pas touché. */
+    private void unload() {
+        BlueprintRef ref = this.loaded();
+        if (ref == null || this.sending || !ClientPlayNetworking.canSend(PlansPayloads.Decharger.TYPE)) return;
+        this.failure = null;
+        ClientPlayNetworking.send(new PlansPayloads.Decharger(ref.id()));
+    }
+
     private void askRename() {
         BlueprintIndex.Entry e = this.plans.selected();
         if (e == null) return;
@@ -225,6 +247,11 @@ public final class PlansScreen extends Screen {
     public void tick() {
         BlueprintIndex.Entry sel = this.plans.selected();
         if (this.load != null) this.load.active = sel != null && !this.sending && !ClientBlueprintLibrary.uploading() && PlansKey.planEnMain(this.minecraft);
+        if (this.unload != null) {
+            boolean ancien = !ClientPlayNetworking.canSend(PlansPayloads.Decharger.TYPE); // serveur resté en 0.7.0 ou avant
+            this.unload.active = !ancien && this.loaded() != null && !this.sending && !ClientBlueprintLibrary.uploading();
+            this.unload.setTooltip(ancien ? Tooltip.create(Component.translatable(K + "unload_old_server")) : null);
+        }
         if (this.rename != null) this.rename.active = sel != null && !this.sending;
         if (this.delete != null) this.delete.active = sel != null && !this.sending;
         this.updatePreview();
@@ -291,6 +318,11 @@ public final class PlansScreen extends Screen {
         int x = this.left + PAD;
         int y = this.top + LIST_Y + LIST_H + 4;
         int w = LIST_W;
+        if (PlansKey.planEnMain(this.minecraft)) {
+            BlueprintRef ref = this.loaded();
+            Component line = ref == null ? Component.translatable(K + "loaded_none") : Component.translatable(K + "loaded", ref.name());
+            LogicUi.text(g, this.font, line.getString(), x, y + 20, WIDTH - 2 * PAD, ref == null ? LogicUi.TEXT_DIM : LogicUi.AMBER, false, mouseX, mouseY);
+        }
         BlueprintIndex.Entry sel = this.plans.selected();
         if (this.sending || ClientBlueprintLibrary.uploading()) {
             g.text(this.font, Component.translatable(K + "sending").getString(), x, y, LogicUi.AMBER, false);

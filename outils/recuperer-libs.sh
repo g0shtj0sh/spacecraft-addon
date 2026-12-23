@@ -19,6 +19,7 @@ FABRIC_API_MODULES=(
     "fabric-creative-tab-api-v1:5.0.16+6468574f9e"
     "fabric-data-attachment-api-v1:2.2.21+515ac5339e"
     "fabric-events-interaction-v0:5.2.10+515ac5339e"
+    "fabric-item-api-v1:14.5.1+c68f6cbe9e"
     "fabric-key-mapping-api-v1:2.0.6+e2bdee789e"
     "fabric-lifecycle-events-v1:4.1.5+29b6eb019e"
     "fabric-model-loading-api-v1:8.0.18+c80601bb9e"

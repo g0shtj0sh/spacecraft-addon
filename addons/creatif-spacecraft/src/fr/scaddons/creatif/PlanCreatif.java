@@ -37,9 +37,9 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * Blueprint créatif (0.2.0) : clic droit = pose instantanée des blocs du plan, NON assemblés (impression par
- * BlueprintPrinter puis désassemblage immédiat), Maj + clic droit = +90°, aperçu = hologramme du Projecteur.
+ * BlueprintPrinter puis désassemblage immédiat), Maj + clic droit = +90° (dans le vide : décharger), aperçu = hologramme du Projecteur.
  */
-final class PlanCreatif {
+public final class PlanCreatif {
     private PlanCreatif() {}
 
     static final double RANGE = 48.0;
@@ -57,6 +57,71 @@ final class PlanCreatif {
         int r = (extraRot(s) + 1) & 3;
         CustomData.update(DataComponents.CUSTOM_DATA, s, t -> t.putInt("sc_rot", r));
         p.sendOverlayMessage(Component.literal("Blueprint créatif : rotation +" + (r * 90) + "°").withStyle(ChatFormatting.LIGHT_PURPLE));
+    }
+
+    // ---- Décharger (0.7.1) ----
+
+    /** Clic droit gardé enfoncé : le jeu reclique tous les 4 ticks ; en dessous de cet écart, c'est le même appui. */
+    private static final int MEME_APPUI = 8;
+    /** Après une rotation, on ne décharge pas tout de suite : la visée a pu glisser à côté du bloc. */
+    private static final int APRES_ROTATION = 20;
+
+    private static final class Clics {
+        int dernier = -1000;
+        int rotation = -1000;
+        /** Vient de décharger et n'a pas encore relâché le clic. */
+        boolean decharge;
+    }
+
+    private static final Map<UUID, Clics> CLICS = new HashMap<>();
+
+    /** Maj + clic droit : bloc ou vaisseau visé = +90° ; rien de visé = décharger le plan. */
+    private static void majClic(ServerPlayer p, ItemStack s) {
+        Clics c = CLICS.computeIfAbsent(p.getUUID(), k -> new Clics());
+        int now = p.level().getServer().getTickCount();
+        boolean nouvelAppui = now - c.dernier > MEME_APPUI;
+        c.dernier = now;
+        if (target(p) != null || vaisseauVise(p)) {
+            c.rotation = now;
+            rotate(p, s);
+        } else if (nouvelAppui && now - c.rotation > APRES_ROTATION) {
+            decharger(p, s);
+            c.decharge = true;
+        } else {
+            p.sendOverlayMessage(Component.translatableWithFallback("message.sc_creatif.plans.unload_again",
+                "Rien de visé : refais Maj + clic droit pour décharger le plan").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+    }
+
+    /** Vaisseau assemblé dans la visée (p.pick ne voit que les blocs du monde). */
+    private static boolean vaisseauVise(ServerPlayer p) {
+        var eye = p.getEyePosition();
+        return com.spacecraft.ship.ShipManager.get(p.level()).raycast(eye, eye.add(p.getViewVector(1.0F).scale(RANGE))).isPresent();
+    }
+
+    /** Vrai tant que le clic qui a déchargé le plan n'est pas relâché : le plan vierge ne doit rien ouvrir. */
+    public static boolean appuiDeDecharge(ServerPlayer p) {
+        Clics c = CLICS.get(p.getUUID());
+        if (c == null || !c.decharge) return false;
+        int now = p.level().getServer().getTickCount();
+        boolean meme = now - c.dernier <= MEME_APPUI;
+        c.dernier = now;
+        c.decharge = meme;
+        return meme;
+    }
+
+    /**
+     * Rend le Blueprint créatif vierge : référence du plan et rotation retirées de l'objet, hologramme caché.
+     * Ni le fichier du PC, ni la copie du serveur, ni les blocs posés ne sont touchés. L'appelant a vérifié les droits.
+     */
+    public static void decharger(ServerPlayer p, ItemStack s) {
+        BlueprintRef ref = BlueprintItem.ref(s);
+        if (ref == null || !Creatif.is(s)) return;
+        s.remove(com.spacecraft.registry.ModDataComponents.BLUEPRINT);
+        CustomData.update(DataComponents.CUSTOM_DATA, s, t -> t.remove("sc_rot"));
+        hide(p, SHOWN.get(p.getUUID()), p.level().getServer().getTickCount());
+        p.sendOverlayMessage(Component.translatableWithFallback("message.sc_creatif.plans.unloaded", "Plan déchargé : %s", ref.name())
+            .withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
     /** Rotation finale : regard du joueur (nord = 0) + rotation choisie à la main. */
@@ -94,7 +159,7 @@ final class PlanCreatif {
             return InteractionResult.FAIL;
         }
         if (p.isShiftKeyDown()) {
-            rotate(p, s);
+            majClic(p, s);
             return InteractionResult.SUCCESS_SERVER;
         }
         if (p.getCooldowns().isOnCooldown(s)) return InteractionResult.FAIL;
@@ -182,6 +247,7 @@ final class PlanCreatif {
             SHOWN.put(p.getUUID(), want);
         }
         SHOWN.keySet().retainAll(online);
+        CLICS.keySet().retainAll(online);
     }
 
     private static void hide(ServerPlayer p, Shown had, long now) {

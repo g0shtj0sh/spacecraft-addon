@@ -13,7 +13,7 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 ## Les objets
 | Objet | Effet |
 |---|---|
-| Blueprint créatif | écris un plan dessus comme sur un plan normal ; clic droit = les blocs du vaisseau sont posés d'un coup (non assemblés), avec un aperçu en hologramme ; Maj + clic droit = tourner de 90° |
+| Blueprint créatif | écris un plan dessus comme sur un plan normal ; clic droit = les blocs du vaisseau sont posés d'un coup (non assemblés), avec un aperçu en hologramme ; Maj + clic droit = tourner de 90° ; Maj + clic droit dans le vide = décharger le plan |
 | Batterie / batterie avancée | toujours pleines, sortie illimitée |
 | Petit / grand réacteur | 10 fois leur puissance, sans uranium |
 | Réservoirs H2 / O2 | toujours pleins |
@@ -22,9 +22,12 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 
 ## La bibliothèque des plans
 Clic droit dans le vide avec le Blueprint créatif : liste des plans du PC (dossier `blueprints`),
-recherche, aperçu 3D qui tourne, charger, renommer, supprimer, ouvrir le dossier.
+recherche, aperçu 3D qui tourne, charger, décharger, renommer, supprimer, ouvrir le dossier.
 Avec [SpaceCraft Painter](../spacecraft-painter), l'aperçu montre aussi la peinture du vaisseau : couleurs, matériaux et vitres teintées.
 Blueprint vierge + clic droit sur un de tes vaisseaux : l'enregistrer en plan, avec son nom.
+
+**Décharger le plan (0.7.1)** : Maj + clic droit dans le vide, ou le bouton « Décharger » de la bibliothèque. Le Blueprint redevient vierge ;
+le fichier du plan et les vaisseaux déjà posés ne changent pas. Le serveur doit avoir la 0.7.1 (sinon le bouton est grisé).
 
 ## Un vaisseau enregistré garde ses réglages (0.7.0)
 Un plan retient maintenant les noms, les groupes, les barres d'actions (siège, cockpit, boutons), les minuteries, capteurs,

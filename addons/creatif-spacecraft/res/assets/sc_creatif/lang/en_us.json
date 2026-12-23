@@ -3,6 +3,10 @@
   "gui.sc_creatif.plans.count": "%s blueprints",
   "gui.sc_creatif.plans.search": "Search…",
   "gui.sc_creatif.plans.load": "Load into blueprint",
+  "gui.sc_creatif.plans.unload": "Unload",
+  "gui.sc_creatif.plans.loaded": "In the Blueprint: %s",
+  "gui.sc_creatif.plans.loaded_none": "Blank Blueprint: no plan loaded",
+  "gui.sc_creatif.plans.unload_old_server": "This server runs an older version of Creatif SpaceCraft: it cannot unload a plan.",
   "gui.sc_creatif.plans.rename": "Rename",
   "gui.sc_creatif.plans.delete": "Delete",
   "gui.sc_creatif.plans.folder": "Open folder",
@@ -28,5 +32,8 @@
   "gui.sc_creatif.capture.save": "Save",
   "message.sc_creatif.plans.ship_gone": "Ship not found or too far",
   "message.sc_creatif.plans.captured": "Blueprint \"%s\" saved (%s blocks) and loaded",
-  "message.sc_creatif.plans.saved_pc_only": "Blueprint \"%s\" saved on your PC (not loaded: refused by the server)"
+  "message.sc_creatif.plans.saved_pc_only": "Blueprint \"%s\" saved on your PC (not loaded: refused by the server)",
+  "tooltip.sc_creatif.plan.unload": "Shift + right-click in the air: unload the plan.",
+  "message.sc_creatif.plans.unloaded": "Plan unloaded: %s",
+  "message.sc_creatif.plans.unload_again": "Nothing targeted: Shift + right-click again to unload the plan"
 }

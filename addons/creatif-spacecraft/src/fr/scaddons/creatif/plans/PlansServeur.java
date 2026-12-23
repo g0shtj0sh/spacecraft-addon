@@ -13,6 +13,7 @@ import com.spacecraft.registry.ModItems;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import fr.scaddons.creatif.Creatif;
+import fr.scaddons.creatif.PlanCreatif;
 import java.io.IOException;
 import java.util.Optional;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -32,6 +33,19 @@ public final class PlansServeur {
 
     public static void register() {
         ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Capturer.TYPE, (payload, ctx) -> capturer(ctx.player(), payload));
+        ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Decharger.TYPE, (payload, ctx) -> decharger(ctx.player(), payload));
+    }
+
+    /** Bouton « Décharger » : seulement le Blueprint créatif de la main principale, et seulement le plan vu par le joueur. */
+    private static void decharger(ServerPlayer p, PlansPayloads.Decharger req) {
+        ItemStack s = p.getMainHandItem();
+        BlueprintRef ref = BlueprintItem.ref(s);
+        if (!estPlanCreatif(s) || ref == null || !ref.id().equals(req.plan())) return;
+        if (!Creatif.allowed(p)) {
+            p.sendOverlayMessage(Creatif.refusal());
+            return;
+        }
+        PlanCreatif.decharger(p, s);
     }
 
     /** Blueprint créatif (vierge ou écrit) : l'objet Plan de SpaceCraft marqué sc_creatif. */
@@ -47,6 +61,7 @@ public final class PlansServeur {
     public static InteractionResult clicVierge(ServerPlayer p, InteractionHand hand) {
         ItemStack s = p.getItemInHand(hand);
         if (!estPlanCreatif(s) || BlueprintItem.ref(s) != null || !Creatif.allowed(p)) return null;
+        if (PlanCreatif.appuiDeDecharge(p)) return InteractionResult.SUCCESS_SERVER;
         if (!ServerPlayNetworking.canSend(p, PlansPayloads.Nommer.TYPE)) return null;
         Optional<ShipEntity> ship = BlueprintCapture.targetedShip(p.level(), p);
         if (ship.isPresent()) {
