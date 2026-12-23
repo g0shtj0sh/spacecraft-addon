@@ -1,0 +1,51 @@
+{
+  "slug": "spacecraft-medical-room",
+  "nom": "SpaceCraft Medical Room",
+  "jar": "sc-medical",
+  "categorie": "Construction",
+  "cote": "client-serveur",
+  "resume": "Une salle médicale en deux blocs, au sol ou à bord : Medical soigne, recharge et sert de point de réapparition ; Suit est le vestiaire où tu composes ta tenue.",
+  "dependances": [
+    "SpaceCraft 0.2.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": false,
+  "captures": [
+    {
+      "fichier": "1-salle-raccordee.webp",
+      "legende": "Suit et Medical raccordés, pendant un soin"
+    },
+    {
+      "fichier": "2-soudure.webp",
+      "legende": "Suit se soude à gauche de Medical, en survie"
+    },
+    {
+      "fichier": "3-ecran-soin.webp",
+      "legende": "L'écran de Medical : soin, recharges et point de réapparition"
+    },
+    {
+      "fichier": "4-vestiaire.webp",
+      "legende": "Le vestiaire : SpaceCraft Suit, de Maxou (MIT)"
+    },
+    {
+      "fichier": "5-tenue.webp",
+      "legende": "La tenue choisie, devant la salle"
+    },
+    {
+      "fichier": "6-a-bord.webp",
+      "legende": "La salle à bord d'un vaisseau en vol"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "ordre": 6,
+  "sous_titre": "addon non officiel pour SpaceCraft",
+  "socle": true,
+  "embarque": [
+    {
+      "fichier": "spacecraft-suit-0.6.1.jar",
+      "sha256": "96a628fc090b31dfb4e15ed6dbcbce67f6cec2659e5e9f6bc98daf6be2f8e2b9"
+    }
+  ],
+  "elargir": "outils/Elargir.java"
+}

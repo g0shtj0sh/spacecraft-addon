@@ -2,7 +2,7 @@
 # Télécharge dans libs/ tout ce qu'il faut pour compiler les addons, SAUF le jar de SpaceCraft
 # (tous droits réservés : copie-le toi-même depuis ton dossier mods/ dans libs/spacecraft-0.2.0.jar).
 #   bash outils/recuperer-libs.sh
-# Sources officielles uniquement : Mojang (Minecraft 26.2 et ses bibliothèques), le dépôt Maven de Fabric et Modrinth (Distant Horizons).
+# Sources officielles uniquement : Mojang (Minecraft 26.2 et ses bibliothèques), le dépôt Maven de Fabric, Modrinth (Distant Horizons) et notre site (SpaceCraft Suit).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p libs
@@ -24,6 +24,7 @@ FABRIC_API_MODULES=(
     "fabric-lifecycle-events-v1:4.1.5+29b6eb019e"
     "fabric-model-loading-api-v1:8.0.18+c80601bb9e"
     "fabric-networking-api-v1:6.3.6+7c7bbfe49e"
+    "fabric-object-builder-api-v1:24.1.2+6fcd5f039e"
     "fabric-registry-sync-v0:7.1.2+c7bd5b8e9e"
     "fabric-renderer-api-v1:14.1.5+2b0d8a229e"
     "fabric-rendering-v1:25.3.4+515ac5339e"
@@ -62,6 +63,9 @@ done
 
 echo "Distant Horizons (SpaceCraft Horizon s'en sert s'il est installé) :"
 telecharger "https://cdn.modrinth.com/data/uCdwusMi/versions/P7LAZZ88/DistantHorizons-3.4.1-26.2-fabric-neoforge.jar" "DistantHorizons-3.4.1-26.2-fabric-neoforge.jar"
+
+echo "SpaceCraft Suit, de Maxou (MIT), embarqué dans SpaceCraft Medical Room :"
+telecharger "https://addons-spacecraftmc.fr/telecharger/9" "spacecraft-suit-0.6.1.jar"
 
 if [ ! -f libs/spacecraft-0.2.0.jar ]; then
     echo

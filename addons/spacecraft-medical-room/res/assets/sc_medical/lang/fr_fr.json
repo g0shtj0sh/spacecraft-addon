@@ -1,0 +1,10 @@
+{
+  "block.sc_medical.medical": "Medical (soin)",
+  "block.sc_medical.suit": "Suit (vestiaire)",
+  "gui.sc_medical.sante": "Santé",
+  "gui.sc_medical.energie": "Énergie",
+  "gui.sc_medical.oxygene": "Oxygène",
+  "gui.sc_medical.hydrogene": "Hydrogène",
+  "gui.sc_medical.reserves": "Réserves : O2 %s, H2 %s",
+  "gui.sc_medical.vestiaire_ferme": "Tenue non enregistrée : trop loin du vestiaire"
+}

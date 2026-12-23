@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_medical",
+  "version": "0.2.0",
+  "name": "SpaceCraft Medical Room",
+  "description": "Une salle médicale pour SpaceCraft en deux blocs : MEDICAL (3 x 3 x 2 : soin, recharge de la combinaison, point de réapparition) et SUIT (1 x 3 x 2 : vestiaire pour composer sa tenue). Chacun marche seul ; posés côte à côte, SUIT à gauche, ils se raccordent tout seuls. Au sol comme sur un vaisseau, constructibles en survie. Comprend SpaceCraft Suit, © 2026 Maxou, licence MIT, embarqué sans modification. Addon non officiel pour SpaceCraft.",
+  "authors": [
+    "g0shtj0sh"
+  ],
+  "contributors": [
+    "Maxou (SpaceCraft Suit)"
+  ],
+  "contact": {
+    "sources": "https://github.com/g0shtj0sh/spacecraft-addon"
+  },
+  "icon": "assets/sc_medical/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "fr.scaddons.medical.MedicalMod"
+    ],
+    "client": [
+      "fr.scaddons.medical.client.MedicalClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "sc_medical.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "sc_medical.suit.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": "0.2.0",
+    "sc_addons_core": ">=0.8.0",
+    "spacecraft_suit": ">=0.6.1"
+  }
+}

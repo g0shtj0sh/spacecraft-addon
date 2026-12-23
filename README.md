@@ -20,6 +20,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [SpaceCraft Glass](addons/spacecraft-glass) | client + serveur | la vitre de SpaceCraft en 12 formes (pentes, coins, demi-vitre), à teinter avec Painter |
 | [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
 | [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
+| [SpaceCraft Medical Room](addons/spacecraft-medical-room) | client + serveur | salle médicale en deux blocs : soin, recharges et réapparition, vestiaire ; comprend [SpaceCraft Suit](communaute/spacecraft-suit) de Maxou (MIT) |
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **SpaceCraft 0.2.0** et **Fabric API**.
 Chaque addon marche seul : rien d'autre à installer.
@@ -74,8 +75,8 @@ addons/<addon>/
   src/           code Java
   res/           fabric.mod.json, mixins, modèles, langues, textures à nous
   captures/      captures d'écran
-socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter, Glass et Creatif
-                 (jar-in-jar, compilé et ajouté par compiler.sh). Ce n'est pas un mod à installer.
+socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter, Glass, Creatif et
+                 Medical Room (jar-in-jar, compilé et ajouté par compiler.sh). Ce n'est pas un mod à installer.
 texture-packs/   scripts de nos texture packs (chacun avec SA licence)
 communaute/      codes sources des addons des membres (rempli par le site, chacun avec SA licence)
 outils/          récupérer les bibliothèques, textures dérivées, compiler

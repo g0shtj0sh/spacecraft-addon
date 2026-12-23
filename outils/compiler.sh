@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compile un addon (ou tous) : bash outils/compiler.sh [spacecraft-custom-hud|spacecraft-painter|spacecraft-glass|creatif-spacecraft|spacecraft-horizon]
+# Compile un addon (ou tous) : bash outils/compiler.sh [spacecraft-custom-hud|spacecraft-painter|spacecraft-glass|creatif-spacecraft|spacecraft-horizon|spacecraft-medical-room]
 # Jars produits dans dist/. Il faut Java 25 (javac), libs/ rempli (outils/recuperer-libs.sh)
 # et, pour Painter, Glass et Creatif, les textures dérivées (outils/textures_derivees.py).
 #
@@ -45,15 +45,30 @@ compiler() {
         compiler_socle
         classpath="$classpath:$SOCLE"
     fi
+    # "embarque" : mods d'autres auteurs livrés tels quels dans le jar ; l'empreinte prouve qu'ils n'ont pas changé
+    local embarques=()
+    while read -r empreinte fichier; do
+        [ -n "$fichier" ] || continue
+        echo "$empreinte  libs/$fichier" | sha256sum -c --quiet
+        embarques+=("$RACINE/libs/$fichier")
+    done < <(python3 -c 'import json,sys; [print(e["sha256"], e["fichier"]) for e in json.load(open(sys.argv[1])).get("embarque", [])]' "$dossier/addon.json")
+    # "elargir" : copies plus ouvertes de classes de Minecraft, pour compiler seulement
+    local elargir
+    elargir=$(lire "$dossier/addon.json" elargir)
+    if [ -n "$elargir" ]; then
+        rm -rf dist/interne/elargi
+        java "$dossier/$elargir" libs/minecraft-26.2-client.jar dist/interne/elargi
+        classpath="$RACINE/dist/interne/elargi:$classpath"
+    fi
     javac -proc:none --release 25 -nowarn -encoding UTF-8 -cp "$classpath" -d "$travail" $(find "$dossier/src" -name '*.java')
     cp -r "$dossier/res/." "$travail/"
     if [ "$(lire "$dossier/addon.json" socle)" = "True" ]; then
-        mkdir -p "$travail/META-INF/jars" && cp "$SOCLE" "$travail/META-INF/jars/"
-        python3 - "$travail/fabric.mod.json" "$(basename "$SOCLE")" <<'PY'
+        mkdir -p "$travail/META-INF/jars" && cp "$SOCLE" ${embarques[@]+"${embarques[@]}"} "$travail/META-INF/jars/"
+        python3 - "$travail/fabric.mod.json" "$(basename "$SOCLE")" ${embarques[@]+"${embarques[@]##*/}"} <<'PY'
 import json, re, sys
-fichier, socle = sys.argv[1], sys.argv[2]
+fichier, socle = sys.argv[1:3]
 d = json.load(open(fichier))
-d["jars"] = [{"file": "META-INF/jars/" + socle}]
+d["jars"] = [{"file": "META-INF/jars/" + jar} for jar in sys.argv[2:]]
 d.setdefault("depends", {})["sc_addons_core"] = ">=" + re.search(r"sc-addons-core-(.*)\.jar", socle).group(1)
 json.dump(d, open(fichier, "w"), indent=2, ensure_ascii=False)
 PY
