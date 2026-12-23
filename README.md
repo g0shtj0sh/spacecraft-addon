@@ -21,7 +21,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **Fabric API** et **SpaceCraft 0.2.0**,
-sauf SpaceCraft Custom HUD 0.4.0 : **SpaceCraft 0.3.0**.
+sauf SpaceCraft Custom HUD 0.4.0 et Creatif SpaceCraft 0.8.0 : **SpaceCraft 0.3.0**.
 Chaque addon marche seul : rien d'autre à installer.
 
 ## Texture pack
@@ -48,16 +48,16 @@ ne couvre pas `communaute/`.
 2. Mets-le dans le dossier `mods/` de ton instance SpaceCraft (et sur le serveur pour les addons « client + serveur »).
 3. Lance le jeu.
 
-SpaceCraft Painter et Creatif SpaceCraft ne changent rien à SpaceCraft (même empreinte que le mod seul) : tu peux les garder installés pour jouer sur le serveur officiel `play.spacecraftmc.fr`.
-Leurs fonctions marchent sur les serveurs qui les ont (ton monde solo, ton serveur à toi).
+Le serveur officiel `play.spacecraftmc.fr` contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel.
+Les fonctions des addons « client + serveur » marchent en solo et sur les serveurs qui les ont.
 
 ## Compiler
 Il faut Java 25 (JDK), `curl`, `zip`, Python 3 et [uv](https://docs.astral.sh/uv/) (pour Pillow).
 
 ```bash
 bash outils/recuperer-libs.sh                 # Minecraft 26.2, Fabric Loader et Fabric API dans libs/
-cp <ton instance>/mods/spacecraft-0.2.0.jar libs/   # 0.3.0 pour Custom HUD (un seul des deux à la fois)
-uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0.jar
+cp <ton instance>/mods/spacecraft-0.2.0.jar libs/   # 0.3.0 pour Custom HUD et Creatif (un seul des deux à la fois)
+uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0.jar   # le même jar qu'au-dessus
 bash outils/compiler.sh                       # tous les addons -> dist/
 bash outils/compiler.sh spacecraft-custom-hud            # ou un seul
 ```
@@ -74,7 +74,7 @@ addons/<addon>/
   src/           code Java
   res/           fabric.mod.json, mixins, modèles, langues, textures à nous
   captures/      captures d'écran
-socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter et Creatif
+socle/           SpaceCraft Addons Core (sc_addons_core) : code commun, EMBARQUÉ dans Painter
                  (jar-in-jar, compilé et ajouté par compiler.sh). Ce n'est pas un mod à installer.
 texture-packs/   scripts de nos texture packs (chacun avec SA licence)
 communaute/      codes sources des addons des membres (rempli par le site, chacun avec SA licence)

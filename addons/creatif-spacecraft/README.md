@@ -6,9 +6,18 @@ Des objets créatifs pour construire et tester SpaceCraft vite. Ils sont violets
 d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un vaisseau ou imprimés depuis un plan.
 
 - **Côté** : client **et** serveur.
-- **Dépend de** : SpaceCraft 0.2.0, Fabric API, Minecraft 26.2.
-- **Serveur officiel** : compatible. L'addon ne change rien à SpaceCraft (même empreinte que le mod seul) :
-  tu peux le garder installé pour jouer sur `play.spacecraftmc.fr`. Ses fonctions marchent sur les serveurs qui l'ont (solo, ton serveur).
+- **Dépend de** : SpaceCraft 0.3.0 exactement, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.2.0, garde la version 0.7.2.
+- **Serveur officiel** : pas essayé avec la 0.8.0. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
+  pour y jouer, retire cet addon. Ses fonctions marchent en solo et sur les serveurs qui l'ont.
+- **Shaders** : BSL et Photon pas essayés avec la 0.8.0.
+
+## Passer de la 0.7 à la 0.8.0
+- **Aucun module commun** : si l'ancien « SpaceCraft Addons Core » (`sc_addons_core`) est dans ton dossier `mods`, seul ou dans un autre
+  addon, retire-le, sinon le jeu refuse de démarrer.
+- **Ouvre ton monde avec la 0.8.0 dès le premier lancement en SpaceCraft 0.3.0** : les blocs violets et les plans de la 0.7 sont repris.
+  Un monde déjà ouvert en 0.3.0 sans Creatif a perdu ses marques violettes : les blocs posés avec un objet créatif redeviennent violets
+  tout seuls, ceux venus d'un plan imprimé redeviennent des blocs normaux.
+- **Hologramme** : tout bleu, les blocs créatifs n'y sont plus teintés en violet. Ils redeviennent violets une fois posés.
 
 ## Les objets
 | Objet | Effet |
@@ -23,7 +32,6 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 ## La bibliothèque des plans
 Clic droit dans le vide avec le Blueprint créatif : liste des plans du PC (dossier `blueprints`),
 recherche, aperçu 3D qui tourne, charger, décharger, renommer, supprimer, ouvrir le dossier.
-Avec [SpaceCraft Painter](../spacecraft-painter), l'aperçu montre aussi la peinture du vaisseau : couleurs, matériaux et vitres teintées.
 Blueprint vierge + clic droit sur un de tes vaisseaux : l'enregistrer en plan, avec son nom.
 
 **Décharger le plan (0.7.1)** : Maj + clic droit dans le vide, ou le bouton « Décharger » de la bibliothèque. Le Blueprint redevient vierge ;
@@ -45,7 +53,10 @@ Une fois posé, dans n'importe quel sens, le vaisseau retrouve ses commandes, et
 - **Action vers un bloc hors du vaisseau** (ta base, par exemple) : retirée, un message te le dit.
 - **Plans enregistrés avant la 0.7.0** : ils se posent comme avant, mais leurs réglages n'ont jamais été dans le fichier.
   Réenregistre le vaisseau d'origine.
-- L'addon doit être à jour sur le serveur **et** chez toi. Sans lui, SpaceCraft lit le même plan, sans les réglages.
+- **Réglages de SpaceCraft 0.3.0 (0.8.0)** : puissance des propulseurs, demandes du trieur, mode et vitesse du pilote automatique sont gardés
+  aussi. Les points du parcours ne sont pas copiés : ce sont des positions de ton monde.
+- L'addon doit être à jour sur le serveur **et** chez toi. Sans lui, SpaceCraft lit le même plan, sans les réglages, et un plan
+  réenregistré sans Creatif les perd (le fichier d'origine reste bon).
 
 ## Commandes (op)
 - `/sccreatif vider` en visant un conteneur : le vide (Maj + clic et les touches 1 à 9 donnent une copie, la case reste pleine).
@@ -56,6 +67,6 @@ Une fois posé, dans n'importe quel sens, le vaisseau retrouve ses commandes, et
 
 ## Comment c'est fait
 Aucun nouveau bloc et aucun bloc de SpaceCraft modifié : un objet créatif est l'objet normal de SpaceCraft
-avec une marque, et le bloc posé reçoit une marque « créatif » rangée à part par le socle embarqué dans l'addon (au sol ou dans
+avec une marque, et le bloc posé reçoit une marque « créatif » rangée à part par l'addon (au sol ou dans
 le vaisseau). Des mixins changent seulement le comportement et la couleur des blocs marqués.
-Les mondes faits avec une version d'avant la 0.4.0 sont repris tout seuls au chargement.
+La 0.8.0 reprend les marques écrites par la 0.7. Les mondes d'avant la 0.4.0 ne sont plus repris directement : ouvre-les d'abord avec la 0.7.2.

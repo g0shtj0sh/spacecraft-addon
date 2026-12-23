@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc_creatif",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "name": "Creatif SpaceCraft",
   "description": "Objets créatifs pour tester SpaceCraft vite : plan violet (pose instantanée, aperçu hologramme, bibliothèque de plans), batteries, réacteurs, réservoirs H2/O2, conteneurs et soudeuse créatifs. Aucun bloc de SpaceCraft modifié. Addon non officiel pour SpaceCraft.",
   "authors": [
@@ -33,7 +33,9 @@
     "minecraft": "~26.2",
     "java": ">=25",
     "fabric-api": "*",
-    "spacecraft": "0.2.0",
-    "sc_addons_core": ">=0.8.0"
+    "spacecraft": "0.3.0"
+  },
+  "breaks": {
+    "sc_addons_core": "*"
   }
 }

@@ -6,10 +6,10 @@
   "cote": "client-serveur",
   "resume": "Des objets créatifs violets pour construire et tester vite : Blueprint créatif qui pose un plan en un clic, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis.",
   "dependances": [
-    "SpaceCraft 0.2.0",
+    "SpaceCraft 0.3.0",
     "Fabric API"
   ],
-  "serveur_officiel": true,
+  "serveur_officiel": false,
   "captures": [
     {
       "fichier": "1-apercu-hologramme.webp",
@@ -31,6 +31,5 @@
   "minecraft": "26.2",
   "licence": "MIT",
   "ordre": 3,
-  "sous_titre": "addon non officiel pour SpaceCraft",
-  "socle": true
+  "sous_titre": "addon non officiel pour SpaceCraft"
 }

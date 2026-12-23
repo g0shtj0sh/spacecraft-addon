@@ -10,9 +10,8 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.tools.ShipToolBlock;
-import fr.scaddons.socle.Canal;
-import fr.scaddons.socle.SocleMonde;
-import fr.scaddons.socle.SocleVaisseau;
+import fr.scaddons.creatif.marque.MarquesMonde;
+import fr.scaddons.creatif.marque.MarquesVaisseau;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -23,7 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Bloc créatif = bloc VIOLET (0.4.0) : c'est une MARQUE du socle (canal CREATIF) posée sur toutes ses cases,
+ * Bloc créatif = bloc VIOLET (0.4.0) : c'est une MARQUE posée sur toutes ses cases,
  * rangée à part (chunk ou vaisseau). Aucune propriété n'est ajoutée aux blocs de SpaceCraft
  * (avant la 0.4.0 : propriété d'état sc_creatif, que les serveurs SpaceCraft refusent).
  */
@@ -47,10 +46,10 @@ public final class Violet {
         if (be instanceof SEBlockEntity se) {
             GridContext ctx = se.gridContext();
             if (ctx != null && ctx.isShip()) {
-                return ctx.ship().orElse(null) instanceof ShipEntity ship && SocleVaisseau.get(ship, be.getBlockPos(), Canal.CREATIF) != 0;
+                return ctx.ship().orElse(null) instanceof ShipEntity ship && MarquesVaisseau.get(ship, be.getBlockPos()) != 0;
             }
         }
-        return SocleMonde.get(level, be.getBlockPos(), Canal.CREATIF) != 0;
+        return MarquesMonde.get(level, be.getBlockPos()) != 0;
     }
 
     /** Toutes les cases du bloc posé en pos (au sol). */
@@ -65,7 +64,7 @@ public final class Violet {
     public static int marquer(ServerLevel level, BlockPos pos, boolean oui) {
         int n = 0;
         for (BlockPos p : cases(level, pos)) {
-            if (cible(level.getBlockState(p)) && SocleMonde.set(level, p, Canal.CREATIF, oui ? 1 : 0)) n++;
+            if (cible(level.getBlockState(p)) && MarquesMonde.setBrut(level, p, oui ? 1 : 0)) n++;
         }
         return n;
     }

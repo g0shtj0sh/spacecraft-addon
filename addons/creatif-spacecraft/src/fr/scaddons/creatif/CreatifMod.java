@@ -1,5 +1,12 @@
 package fr.scaddons.creatif;
 
+import com.spacecraft.ship.ShipEntity;
+import fr.scaddons.creatif.marque.*;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
@@ -36,6 +43,24 @@ public final class CreatifMod implements ModInitializer {
     public static final ResourceKey<CreativeModeTab> TAB_KEY =
         ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(Creatif.MOD_ID, "main"));
 
+    /** Violet des blocs créatifs : envoi aux joueurs et reprise au chargement. */
+    private static void marques() {
+        MarquesMonde.init();
+        PayloadTypeRegistry.clientboundPlay().registerLarge(VaisseauPayload.TYPE, VaisseauPayload.CODEC, 16 * 1024 * 1024);
+        EntityTrackingEvents.START_TRACKING.register((e, joueur) -> {
+            if (e instanceof ShipEntity ship) MarquesVaisseau.envoyerA(joueur, ship);
+        });
+        ServerChunkEvents.CHUNK_LOAD.register((level, chunk, neuf) -> Soin.chunk(level, chunk));
+        ServerEntityEvents.ENTITY_LOAD.register((e, level) -> {
+            if (e instanceof ShipEntity ship) Soin.vaisseau(ship);
+        });
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> Soin.vider());
+        ServerTickEvents.END_SERVER_TICK.register(s -> {
+            Soin.tick();
+            MarquesVaisseau.envoyerChangements();
+        });
+    }
+
     @Override
     public void onInitialize() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB_KEY, FabricCreativeModeTab.builder()
@@ -48,6 +73,7 @@ public final class CreatifMod implements ModInitializer {
         UseItemCallback.EVENT.register((player, level, hand) -> onUse(player, player.getItemInHand(hand)));
         ServerTickEvents.END_SERVER_TICK.register(PlanCreatif::tick);
         fr.scaddons.creatif.plans.PlansPayloads.register();
+        marques();
         fr.scaddons.creatif.plans.PlansServeur.register();
         ServerTickEvents.END_SERVER_TICK.register(Banc::tick);
 

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Pose d'un objet créatif : une fois le bloc posé (toutes ses cases créées par SpaceCraft), on pose la marque
- * créative du socle sur chaque case. Le bloc de SpaceCraft lui-même n'est pas changé.
+ * créative sur chaque case. Le bloc de SpaceCraft lui-même n'est pas changé.
  */
 @Mixin(BlockItem.class)
 public abstract class BlockItemVioletMixin {

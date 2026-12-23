@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * /sccreatif violet [rayon] : les blocs créatifs marqués seulement dans leur entité de bloc (posés avant la 0.3.0)
- * reçoivent la marque violette du socle, toutes leurs cases comprises. Au sol seulement (désassembler un vaisseau avant).
+ * reçoivent la marque violette, toutes leurs cases comprises. Au sol seulement (désassembler un vaisseau avant).
  */
 final class VioletCmd {
     private VioletCmd() {}

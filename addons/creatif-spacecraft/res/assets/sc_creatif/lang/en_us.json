@@ -46,5 +46,9 @@
   "message.sc_creatif.ship.missed": "Lost sight of the ship: aim at it again",
   "message.sc_creatif.ship.unloaded": "Part of this ship is not loaded: move closer",
   "message.sc_creatif.ship.protected": "Protected area: ship kept",
-  "message.sc_creatif.ship.sprinting": "Stop sprinting to delete a ship"
+  "message.sc_creatif.ship.sprinting": "Stop sprinting to delete a ship",
+  "message.sc_creatif.plan.lost_targets": "Blueprint: %s action(s) pointed at a block outside this ship and were not kept.",
+  "message.sc_creatif.plan.programs_stopped": "Blueprint: %s program(s) placed stopped. Read them, then start them from their programmable block.",
+  "message.sc_creatif.plan.sensors_off": "Another player's blueprint: %s sensor(s) or controller(s) placed switched off. Check their actions, then turn them on.",
+  "message.sc_creatif.plan.too_big": "Blueprint: too many settings for one blueprint. The blocks are saved, not their settings."
 }

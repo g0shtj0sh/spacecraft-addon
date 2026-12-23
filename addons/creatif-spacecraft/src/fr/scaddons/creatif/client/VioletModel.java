@@ -17,7 +17,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 
 /**
- * Modèle VIOLET (bloc marqué créatif par le socle) : le modèle d'origine de SpaceCraft dont chaque face prend la version
+ * Modèle VIOLET (bloc marqué créatif) : le modèle d'origine de SpaceCraft dont chaque face prend la version
  * violette de sa texture (sc_creatif:block/violet/<nom>, mêmes dimensions) quand elle existe.
  * Les UV sont recalés d'un sprite à l'autre dans l'atlas des blocs. Calculé une fois par partie, au 1er rendu
  * (l'atlas est alors prêt) ; le cache est vidé à chaque rechargement des modèles.

@@ -27,6 +27,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 public final class Creatif {
     private Creatif() {}
 
+    public static void log(String msg) {
+        System.out.println("[Creatif SpaceCraft] " + msg);
+    }
+
     public static final String MOD_ID = "sc_creatif";
     public static final String KEY = "sc_creatif";
     private static final CompoundTag MARK = mark();
@@ -42,11 +46,15 @@ public final class Creatif {
         return d != null && d.matchedBy(MARK);
     }
 
-    /** Créatif = marqué dans l'entité de bloc (custom_data), OU marque créative du socle (bloc violet). */
+    /** Créatif = marqué dans l'entité de bloc (custom_data), OU marque violette. */
     public static boolean is(BlockEntity be) {
+        return pose(be) || Violet.on(be);
+    }
+
+    /** Posé avec un objet créatif : l'entité de bloc en garde la preuve, avec ou sans marque violette. */
+    public static boolean pose(BlockEntity be) {
         CustomData d = be.components().get(DataComponents.CUSTOM_DATA);
-        if (d != null && d.matchedBy(MARK)) return true;
-        return Violet.on(be);
+        return d != null && d.matchedBy(MARK);
     }
 
     /** Créatif, ou op (niveau 2) sur un serveur. */

@@ -46,5 +46,9 @@
   "message.sc_creatif.ship.missed": "Vaisseau perdu de vue : vise-le encore",
   "message.sc_creatif.ship.unloaded": "Une partie de ce vaisseau n'est pas chargée : rapproche-toi",
   "message.sc_creatif.ship.protected": "Zone protégée : vaisseau gardé",
-  "message.sc_creatif.ship.sprinting": "Arrête de courir pour supprimer un vaisseau"
+  "message.sc_creatif.ship.sprinting": "Arrête de courir pour supprimer un vaisseau",
+  "message.sc_creatif.plan.lost_targets": "Plan : %s action(s) visaient un bloc hors de ce vaisseau, elles ne sont pas gardées.",
+  "message.sc_creatif.plan.programs_stopped": "Plan : %s programme(s) posé(s) à l'arrêt. Lis-les, puis lance-les depuis leur bloc programmable.",
+  "message.sc_creatif.plan.sensors_off": "Plan d'un autre joueur : %s capteur(s) ou contrôleur(s) posé(s) éteint(s). Vérifie leurs actions, puis allume-les.",
+  "message.sc_creatif.plan.too_big": "Plan : trop de réglages pour un seul plan. Les blocs sont enregistrés, pas leurs réglages."
 }

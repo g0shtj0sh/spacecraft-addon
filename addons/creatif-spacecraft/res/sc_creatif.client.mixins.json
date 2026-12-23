@@ -5,7 +5,10 @@
   "client": [
     "GuiGraphicsAccessor",
     "BlockStateModelSetMixin",
-    "ClicDroitMixin"
+    "ClicDroitMixin",
+    "ShipBlockAndTintGetterMixin",
+    "SectionSnapshotMixin",
+    "ShipMeshBuilderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

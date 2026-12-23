@@ -12,7 +12,23 @@
     "ShipWelderMixin",
     "BlueprintItemMixin",
     "BlueprintTransferMixin",
-    "BlockItemVioletMixin"
+    "BlockItemVioletMixin",
+    "BlueprintCaptureMixin",
+    "BlueprintFilesMixin",
+    "BlueprintDataMixin",
+    "BlueprintDataAccess",
+    "BlueprintPrinterLayoutMixin",
+    "BlueprintPrinterMixin",
+    "BlueprintPrinterAccess",
+    "ProjectionServiceMixin",
+    "ShipBlockStorageMixin",
+    "ShipEntityMixin",
+    "MergeServiceMixin",
+    "ShipAssemblerMixin",
+    "ShipDisassemblerMixin",
+    "ImportedBlockMixin",
+    "LevelChunkMixin",
+    "ChunkMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,8 +1,5 @@
 package fr.scaddons.creatif.client;
 
-import fr.scaddons.socle.Canal;
-import fr.scaddons.socle.client.ChoixModele;
-import fr.scaddons.socle.client.SocleClient;
 import java.util.List;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
@@ -17,12 +14,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Modèle des blocs qui ont une version créative : à chaque position, le rendu demande au socle la marque CREATIF
+ * Modèle des blocs qui ont une version créative : à chaque position, le rendu demande si le bloc est marqué créatif
  * et prend le modèle violet ou le modèle d'origine. Au sol : emitQuads (Fabric Renderer API, Sodium compris) ;
- * sur un vaisseau : le socle appelle choisir() au moment de construire le maillage. Sans position (objet en main,
+ * sur un vaisseau : ShipMeshBuilderMixin appelle choisir() au moment de construire le maillage. Sans position (objet en main,
  * particules) : modèle d'origine.
  */
-public final class ChoixViolet implements BlockStateModel, FabricBlockStateModel, ChoixModele {
+public final class ChoixViolet implements BlockStateModel, FabricBlockStateModel {
     private final BlockStateModel normal;
     private final BlockStateModel violet;
 
@@ -31,13 +28,12 @@ public final class ChoixViolet implements BlockStateModel, FabricBlockStateModel
         this.violet = new VioletModel(normal);
     }
 
-    @Override
     public BlockStateModel choisir(int marques) {
-        return Canal.CREATIF.lire(marques) != 0 ? violet : normal;
+        return marques != 0 ? violet : normal;
     }
 
     private BlockStateModel choisir(BlockAndTintGetter getter, BlockPos pos) {
-        return choisir(SocleClient.marques(getter, pos));
+        return choisir(MarquesClient.marques(getter, pos));
     }
 
     @Override

@@ -16,11 +16,9 @@ import net.minecraft.world.item.ItemStack;
 public final class CreatifClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        // Blocs créatifs (marque CREATIF du socle) : modèle d'origine rendu avec les textures violettes.
+        // Blocs créatifs (marqués) : modèle d'origine rendu avec les textures violettes.
         // rendu violet : voir mixin BlockStateModelSetMixin (table état → modèle)
-        // hologramme du projecteur : blocs créatifs du plan en violet
-        fr.scaddons.socle.client.Hologramme.ajouter((state, m) ->
-            fr.scaddons.socle.Canal.CREATIF.lire(m) != 0 ? 0xFF000000 | (net.minecraft.world.item.DyeColor.PURPLE.getTextureDiffuseColor() & 0xFFFFFF) : -1);
+        MarquesClient.init();
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Ouvrir.TYPE, (payload, ctx) -> {
             if (ctx.client().gui.screen() == null) ctx.client().gui.setScreen(new PlansScreen());
         });

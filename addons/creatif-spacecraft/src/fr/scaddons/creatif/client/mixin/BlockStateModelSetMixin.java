@@ -19,7 +19,7 @@ import fr.scaddons.creatif.client.VioletModel;
 
 /**
  * Table état → modèle des blocs : chaque état d'un bloc qui a une version créative reçoit ChoixViolet (modèle
- * d'origine ou violet selon la marque CREATIF du socle à cette position). Fait ici et pas dans
+ * d'origine ou violet selon la marque CREATIF à cette position). Fait ici et pas dans
  * modifyBlockModelAfterBake : les blocs multicases de SpaceCraft partagent UN modèle cuit entre plusieurs états.
  */
 @Mixin(BlockStateModelSet.class)
