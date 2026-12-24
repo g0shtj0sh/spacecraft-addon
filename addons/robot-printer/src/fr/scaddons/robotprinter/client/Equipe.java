@@ -28,8 +28,9 @@ final class Equipe {
     final List<RobotVivant> robots = new ArrayList<>();
     private long heure = Long.MIN_VALUE;
     private Phase phase = Phase.VIDE;
-    private long[] cibles = new long[0];
+    private long[] recues, cibles = new long[0];
     private Vec3[] postes = new Vec3[0];
+    private @Nullable Contour contour;
     private int silence, attenteSoudure, attentePose;
 
     Equipe(StationBlockEntity station) {
@@ -64,6 +65,14 @@ final class Equipe {
             if (!saut) for (RobotVivant r : robots) r.evenement(phase);
         }
         BlockPos moi = station.getBlockPos();
+        Contour ancien = contour;
+        contour = station.isHosted() ? null : Contour.de(monde, moi, contour);
+        if (contour != ancien && contour != null) {      // l'hologramme vient d'arriver ou de bouger : chacun reprend sa place dehors
+            recues = null;
+            cibles = new long[0];
+            postes = new Vec3[0];
+            for (RobotVivant r : robots) r.oublierChemin();
+        }
         viser(monde, moi, saut);
         Player proche = monde.getNearestPlayer(moi.getX() + 0.5, moi.getY() + 1, moi.getZ() + 0.5, RobotVivant.regard(), false);
         Vec3 yeux = proche == null ? null : proche.getEyePosition().subtract(moi.getX(), moi.getY(), moi.getZ());
@@ -72,7 +81,16 @@ final class Equipe {
             boolean vise = i < cibles.length && cibles[i] != Long.MIN_VALUE;
             Vec3 cible = vise ? centre(cibles[i], moi) : null, poste = vise ? postes[i] : null, socle = socle(etat, i);
             if (saut) r.teleporter(poste != null ? poste : socle);
-            for (long k = 0; k < n; k++) r.tick(this, phase, cible, poste, socle, face, yeux);
+        }
+        for (long k = 0; k < n; k++) {
+            for (int i = 0; i < robots.size(); i++) {
+                boolean vise = i < cibles.length && cibles[i] != Long.MIN_VALUE;
+                Vec3 poste = vise ? postes[i] : null, socle = socle(etat, i);
+                int numero = i;
+                robots.get(i).route(poste != null ? poste : socle, (de, a) -> chemin(de, a, numero), poste != null, i);
+                robots.get(i).tick(this, phase, vise ? centre(cibles[i], moi) : null, poste, socle, face, yeux, frein(i), this::gene);
+            }
+            ecarter(etat, moi);
         }
         bruits(monde, moi, (int) n);
     }
@@ -95,12 +113,16 @@ final class Equipe {
     }
 
     private void viser(Level monde, BlockPos moi, boolean saut) {
-        long[] nouvelles = station.vueCibles();
-        if (nouvelles == cibles) return;
+        if (station.vueCibles() == recues) return;
+        recues = station.vueCibles();
+        long[] nouvelles = partager(recues, moi);
         Vec3[] places = new Vec3[nouvelles.length];
+        // les places gardées d'abord : une nouvelle n'est jamais prise sur un robot déjà en train de souder
+        for (int i = 0; i < nouvelles.length; i++) if (i < cibles.length && cibles[i] == nouvelles[i]) places[i] = postes[i];
         for (int i = 0; i < nouvelles.length; i++) {
             boolean avant = i < cibles.length && cibles[i] != Long.MIN_VALUE, meme = i < cibles.length && cibles[i] == nouvelles[i];
-            places[i] = meme && postes[i] != null ? postes[i] : nouvelles[i] == Long.MIN_VALUE ? null : poste(monde, moi, nouvelles[i], i);
+            places[i] = meme && postes[i] != null ? postes[i] : nouvelles[i] == Long.MIN_VALUE ? null
+                : contour != null ? posteDehors(moi, nouvelles[i], i, places) : poste(monde, moi, nouvelles[i], i);
             if (!avant || meme || saut || i >= robots.size()) continue;
             robots.get(i).blocFini();
             if (attentePose <= 0 && pres(monde)) {
@@ -112,7 +134,106 @@ final class Equipe {
         postes = places;
     }
 
-    /** Où se tenir pour souder ce bloc : une case d'air à côté, la plus proche du robot, sinon au-dessus. Robots pairs plutôt en haut, pour ne pas se gêner. */
+    private static final double ECART = 1.3;
+
+    /** Dans la zone de la station, les socles sont serrés : on y passe chacun son tour (voir RobotVivant.route) sans se repousser. */
+    private boolean chezLui(RobotVivant r) {
+        return r.pos.distanceToSqr(socle(station.getBlockState(), robots.indexOf(r))) < 2.6;
+    }
+
+    /** « a » est-il trop près d'un autre robot, et plus près que « de » ? */
+    private boolean gene(RobotVivant r, Vec3 de, Vec3 a) {
+        if (chezLui(r)) return false;
+        for (RobotVivant o : robots) {
+            if (o == r || chezLui(o)) continue;
+            double d = a.distanceTo(o.pos);
+            if (d < 1.1 && d < de.distanceTo(o.pos)) return true;
+        }
+        return false;
+    }
+
+    /** Priorité au plus petit numéro : celui qui va croiser un autre robot en vol ralentit. */
+    private double frein(int i) {
+        RobotVivant r = robots.get(i);
+        if (!r.enRoute || chezLui(r)) return 1;
+        for (int j = 0; j < i; j++) {
+            RobotVivant o = robots.get(j);
+            if (!o.enRoute || chezLui(o)) continue;
+            Vec3 e = o.pos.subtract(r.pos), v = r.pos.subtract(r.avant);
+            if (e.lengthSqr() < 9 && e.dot(v) > 0) return 0.3;
+        }
+        return 1;
+    }
+
+    /** Deux robots ne se traversent pas : celui qui vole s'écarte, toujours du même côté, celui qui soude ne bouge pas. */
+    private void ecarter(BlockState etat, BlockPos moi) {
+        Vec3 coin = new Vec3(moi.getX(), moi.getY(), moi.getZ());
+        for (int i = 0; i < robots.size(); i++) {
+            RobotVivant r = robots.get(i);
+            if (!r.enRoute || chezLui(r)) continue;
+            Vec3 pousse = Vec3.ZERO;
+            for (int j = 0; j < robots.size(); j++) {
+                RobotVivant o = robots.get(j);
+                if (o == r || chezLui(o)) continue;
+                Vec3 e = r.pos.subtract(o.pos);
+                double d = e.length();
+                if (d >= ECART) continue;
+                Vec3 dir = d < 0.05 ? new Vec3(0, i > j ? 1 : -1, 0) : e.scale(1 / d);
+                Vec3 cote = new Vec3(-dir.z, 0.3, dir.x);
+                pousse = pousse.add(dir.scale((ECART - d) * (o.enRoute ? 0.5 : 1))).add(cote.scale(0.12));
+            }
+            if (pousse == Vec3.ZERO) continue;
+            Vec3 p = r.pos.add(pousse);
+            if (contour == null || contour.tient(p.add(coin))) {
+                r.pos = p;
+                r.recalculer();
+            }
+        }
+    }
+
+    private List<Vec3> chemin(Vec3 de, Vec3 a, int numero) {
+        if (contour == null) return List.of(a);
+        BlockPos p = station.getBlockPos();
+        Vec3 coin = new Vec3(p.getX(), p.getY(), p.getZ());
+        return contour.chemin(de.add(coin), a.add(coin), autres(numero, postes, coin)).stream().map(v -> v.subtract(coin)).toList();
+    }
+
+    private Vec3 posteDehors(BlockPos moi, long bloc, int numero, Vec3[] places) {
+        Vec3 coin = new Vec3(moi.getX(), moi.getY(), moi.getZ()), robot = numero < robots.size() ? robots.get(numero).pos : centre(bloc, moi);
+        return contour.poste(BlockPos.of(bloc), robot.add(coin), autres(numero, places, coin)).subtract(coin);
+    }
+
+    private static List<Vec3> autres(int numero, Vec3[] places, Vec3 coin) {
+        List<Vec3> l = new ArrayList<>();
+        for (int i = 0; i < places.length; i++) if (i != numero && places[i] != null) l.add(places[i].add(coin));
+        return l;
+    }
+
+    /** Le serveur donne les blocs dans l'ordre : ici, chaque nouveau bloc va au robot libre le plus proche, pour moins se croiser. */
+    private long[] partager(long[] recues, BlockPos moi) {
+        long[] l = new long[recues.length];
+        java.util.Arrays.fill(l, Long.MIN_VALUE);
+        List<Long> reste = new ArrayList<>();
+        for (long b : recues) {
+            int garde = -1;
+            if (b != Long.MIN_VALUE) for (int i = 0; i < Math.min(l.length, cibles.length); i++) if (cibles[i] == b && l[i] == Long.MIN_VALUE) { garde = i; break; }
+            if (garde >= 0) l[garde] = b;
+            else if (b != Long.MIN_VALUE) reste.add(b);
+        }
+        for (long b : reste) {
+            int qui = -1;
+            double mieux = Double.MAX_VALUE;
+            for (int i = 0; i < l.length; i++) {
+                if (l[i] != Long.MIN_VALUE) continue;
+                double d = i < robots.size() ? robots.get(i).pos.distanceToSqr(centre(b, moi)) : 1e9;
+                if (d < mieux) { mieux = d; qui = i; }
+            }
+            l[qui] = b;
+        }
+        return l;
+    }
+
+    /** Sans hologramme connu. Où se tenir pour souder ce bloc : une case d'air à côté, la plus proche du robot, sinon au-dessus. Robots pairs plutôt en haut, pour ne pas se gêner. */
     private Vec3 poste(Level monde, BlockPos moi, long bloc, int numero) {
         Vec3 c = centre(bloc, moi);
         Vec3 robot = numero < robots.size() ? robots.get(numero).pos : c;

@@ -4,6 +4,7 @@ import fr.scaddons.robotprinter.Phase;
 import fr.scaddons.robotprinter.Robot;
 import fr.scaddons.robotprinter.client.Animations.Animation;
 import fr.scaddons.robotprinter.client.Animations.Pose;
+import java.util.List;
 import java.util.random.RandomGenerator;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -115,8 +116,45 @@ final class RobotVivant {
         visageAuTravail = n == 0 ? "fier" : n == 1 ? "content" : n == 2 ? "colere" : n == 3 ? "neutre" : n < 9 ? null : visageAuTravail;
     }
 
+    /** Trajet en cours autour du vaisseau, et le but pour lequel il a été cherché. */
+    private List<Vec3> chemin = List.of();
+    private int etape;
+    private @Nullable Vec3 butDuChemin;
+
+    /** En vol vers une place : c'est lui qui s'écarte des autres. */
+    boolean enRoute;
+    private boolean dehors;
+    private int patience;
+
+    /** « numero » : on quitte les socles, et on y revient, chacun son tour. */
+    void route(Vec3 but, Trajet cherche, boolean travail, int numero) {
+        if (but.equals(butDuChemin)) return;
+        butDuChemin = but;
+        if (travail != dehors) patience = numero * 7;
+        dehors = travail;
+        chemin = cherche.entre(pos, but);
+        etape = 0;
+    }
+
+    /** Écarté de sa route : la chercher de nouveau d'ici. */
+    void recalculer() {
+        butDuChemin = null;
+    }
+
+    private int bloque;
+
+    interface Gene { boolean gene(RobotVivant r, Vec3 de, Vec3 a); }
+
+    interface Trajet { List<Vec3> entre(Vec3 de, Vec3 a); }
+
+    void oublierChemin() {
+        butDuChemin = null;
+        chemin = List.of();
+        patience = 0;
+    }
+
     /** cible : le bloc à souder ; poste : où se tenir pour le faire ; joueur : les yeux à regarder. */
-    void tick(Equipe equipe, Phase phase, @Nullable Vec3 cible, @Nullable Vec3 poste, Vec3 socle, float face, @Nullable Vec3 joueur) {
+    void tick(Equipe equipe, Phase phase, @Nullable Vec3 cible, @Nullable Vec3 poste, Vec3 socle, float face, @Nullable Vec3 joueur, double frein, Gene gene) {
         avant = pos;
         lacetAvant = lacet;
         tangageAvant = tangage;
@@ -124,13 +162,27 @@ final class RobotVivant {
         depuis++;
         if (muet > 0) muet--;
         Vec3 but = poste != null ? poste : socle;
-        Vec3 reste = but.subtract(pos);
-        double loin = reste.length();
+        boolean suit = but.equals(butDuChemin);
+        while (suit && etape < chemin.size() - 1 && pos.distanceToSqr(chemin.get(etape)) < 1e-4) etape++;
+        Vec3 prochain = suit ? chemin.get(etape) : but, reste = prochain.subtract(pos);
+        double bout = reste.length(), loin = bout;
+        if (suit) for (int i = etape + 1; i < chemin.size(); i++) loin += chemin.get(i).distanceTo(chemin.get(i - 1));
         boolean voyage = loin > (anim.equals("vol") ? 0.7 : 3);
         // un petit arc pour les longs trajets
-        if (loin > 3) reste = reste.add(0, Math.min(3, Math.hypot(reste.x, reste.z) * 0.25), 0);
-        double pas = Math.min(loin, Mth.clamp(loin * 0.3, 0.03, VITESSE_MAX));
-        if (loin > 1e-3) pos = pos.add(reste.normalize().scale(pas));
+        if (loin > 3 && !suit) reste = reste.add(0, Math.min(3, Math.hypot(reste.x, reste.z) * 0.25), 0);
+        double pas = Math.min(bout, Mth.clamp(loin * 0.3, 0.03, VITESSE_MAX));
+        pas *= frein;
+        if (patience > 0) { patience--; pas = 0; }
+        enRoute = loin > 0.3;
+        if (bout > 1e-3 && pas > 0) {
+            Vec3 sens = reste.normalize();
+            double fait = 0;
+            // s'arrêter devant un autre robot ; coincé plus d'une seconde, on passe quand même
+            while (fait < pas && (bloque > 20 || !gene.gene(this, pos, pos.add(sens.scale(Math.min(pas, fait + 0.2)))))) fait = Math.min(pas, fait + 0.2);
+            bloque = fait > 0 ? bloque > 20 && enRoute ? bloque + 1 : 0 : bloque + 1;
+            if (bloque > 32) bloque = 0;
+            pos = pos.add(sens.scale(fait));
+        }
         soude = cible != null && loin < 1.6;
 
         humeur(equipe, phase, cible != null, voyage || loin > 1.2 && cible == null, joueur);
@@ -189,6 +241,7 @@ final class RobotVivant {
 
     void teleporter(Vec3 ou) {
         pos = avant = ou;
+        oublierChemin();
     }
 
     // ================= pour le dessin =================
