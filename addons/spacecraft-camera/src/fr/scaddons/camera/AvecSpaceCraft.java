@@ -1,19 +1,22 @@
 package fr.scaddons.camera;
 
+import com.spacecraft.client.camera.OrbitCamera;
 import com.spacecraft.client.input.ModKeyMappings;
 import com.spacecraft.client.ship.ClientAttachment;
 import com.spacecraft.client.ship.ClientShipState;
 import com.spacecraft.client.suit.FreeOrientation;
-import com.spacecraft.seat.WorldSeatEntity;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipRaycast;
+import com.spacecraft.registry.ModDataComponents;
+import com.spacecraft.ship.attach.AttachFrames;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
 import com.spacecraft.ship.math.ShipTransform;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
@@ -36,12 +39,37 @@ final class AvecSpaceCraft {
         return ModKeyMappings.CAMERA_ORBIT;
     }
 
-    static boolean descendre() {
-        return ModKeyMappings.SHIP_DOWN.isDown();
+    /** En 3e personne, la caméra de SpaceCraft règle déjà sa distance avec cette touche et la molette : elle garde la main. */
+    static boolean regleDistance() {
+        return OrbitCamera.orbitHeld();
     }
 
-    static boolean siegeFixe(Entity vehicule) {
-        return vehicule instanceof WorldSeatEntity || vehicule instanceof ShipEntity;
+    static boolean auPoste(@Nullable Entity vehicule) {
+        return vehicule instanceof ShipEntity;
+    }
+
+    static boolean plan(ItemStack objet) {
+        return objet.has(ModDataComponents.BLUEPRINT);
+    }
+
+    /** À bord, SpaceCraft lit et envoie un regard exprimé dans le repère du vaisseau : le regard prêté y est traduit, puis rendu. */
+    static void viserABord(LocalPlayer joueur, Runnable calcul) {
+        ShipAttachment attache = ShipAttachable.of(joueur);
+        ShipEntity vaisseau = attache == null ? null : ClientAttachment.shipOf(joueur);
+        if (vaisseau == null || !(vaisseau.getClientExtension() instanceof ClientShipState etat) || Double.isNaN(etat.playbackTick())) {
+            calcul.run();
+            return;
+        }
+        float lacet = attache.yaw, tangage = attache.pitch;
+        Vec3 regard = AttachFrames.localView(etat.currentTransform().rotation(), joueur.getLookAngle());
+        attache.yaw = AttachFrames.yawOf(regard);
+        attache.pitch = AttachFrames.pitchOf(regard);
+        try {
+            calcul.run();
+        } finally {
+            attache.yaw = lacet;
+            attache.pitch = tangage;
+        }
     }
 
     /** Remplit le sujet ; faux si SpaceCraft ne change rien à la vue du joueur. */
@@ -72,12 +100,6 @@ final class AvecSpaceCraft {
         s.lacet = attache.yaw;
         s.tangage = attache.pitch;
         return true;
-    }
-
-    /** Même chemin que la souris de SpaceCraft ; faux : rotation ordinaire du jeu. */
-    static boolean tourner(LocalPlayer joueur, double x, double y) {
-        if (FreeOrientation.isActive()) return FreeOrientation.turn(joueur, x, 0.0) && FreeOrientation.turn(joueur, 0.0, y);
-        return ClientAttachment.turn(joueur, x, y);
     }
 
     /** Distance du premier vaisseau touché, hors celui qu'on pilote. */

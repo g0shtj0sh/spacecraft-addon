@@ -3,7 +3,10 @@ package fr.scaddons.camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
-/** Longue-vue : touche maintenue = champ de vision resserré, molette = plus ou moins, dans toutes les vues. */
+/**
+ * Longue-vue : touche maintenue = champ de vision resserré, molette = plus ou moins, dans toutes les vues.
+ * La touche « tourner la caméra » + molette fait pareil là où elle ne règle pas déjà une distance de caméra : surtout en 1re personne.
+ */
 public final class Zoom {
     private static final double CRAN = 1.2;
     private static final double VITESSE = 16.0;
@@ -12,6 +15,8 @@ public final class Zoom {
     private static final double NEGLIGEABLE = 1e-3;
 
     private static boolean tenu;
+    /** Zoom commencé à la molette, jusqu'au relâchement de la touche « tourner la caméra ». */
+    private static boolean geste;
     private static double champNormal = 70.0;
     /** Logarithmes du grossissement : un cran de molette fait toujours le même effet, à ×2 comme à ×200. */
     private static double voulu, actuel;
@@ -28,24 +33,40 @@ public final class Zoom {
             return;
         }
         boolean appui = mc.gui.screen() == null && SpaceCraftCamera.toucheLongueVue().isDown();
-        if (appui != tenu) voulu = appui ? borner(Math.log(Reglages.longueVue)) : 0.0;
+        if (appui != tenu) {
+            voulu = appui ? borner(Math.log(Reglages.longueVue)) : 0.0;
+            geste = false;
+        }
         tenu = appui;
+        if (geste && !gestePossible()) {
+            geste = false;
+            voulu = 0.0;
+        }
         actuel += (voulu - actuel) * (1.0 - Math.exp(-dt * VITESSE));
         if (Math.abs(voulu - actuel) < NEGLIGEABLE) actuel = voulu;
     }
 
     static void couper() {
         tenu = false;
+        geste = false;
         voulu = 0.0;
         actuel = 0.0;
     }
 
-    /** Vrai pendant l'appui : la molette ne sert plus qu'au zoom. */
-    public static boolean tenu() {
-        return tenu;
+    /** Vrai si la molette ne sert qu'au zoom pour l'instant. */
+    public static boolean prendMolette() {
+        return tenu || gestePossible();
+    }
+
+    private static boolean gestePossible() {
+        Minecraft mc = Minecraft.getInstance();
+        return SpaceCraftCamera.toucheZoom().isDown() && mc.gui.screen() == null && mc.isWindowActive() && !VueLibre.active()
+            && !VuesDeportees.enCours()
+            && (mc.options.getCameraType().isFirstPerson() || !SpaceCraftCamera.SPACECRAFT || !AvecSpaceCraft.regleDistance());
     }
 
     public static void molette(int crans) {
+        if (!tenu) geste = true;
         voulu = borner(voulu + crans * Math.log(CRAN));
     }
 
@@ -69,6 +90,6 @@ public final class Zoom {
     }
 
     static String etat() {
-        return String.format(java.util.Locale.ROOT, "zoom=%.3f tenu=%b", Math.exp(actuel), tenu);
+        return String.format(java.util.Locale.ROOT, "zoom=%.3f tenu=%b geste=%b", Math.exp(actuel), tenu, geste);
     }
 }

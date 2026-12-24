@@ -6,14 +6,11 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Input;
-import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
@@ -23,19 +20,24 @@ import org.joml.Quaternionf;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
 
+import java.util.function.BooleanSupplier;
+
 /**
  * La 4e vue. Pour le jeu elle reste une vue « derrière » : seule la position finale de la caméra change.
- * Le joueur est tourné par le même chemin que la souris, et marche toujours « en avant » : le serveur ne voit qu'un joueur normal.
+ * La souris ne tourne jamais le joueur. Pour viser le centre de l'image, le regard de la caméra lui est prêté le temps d'un calcul
+ * ou d'un envoi au serveur, puis rendu aussitôt : ses déplacements n'en savent rien.
  */
 public final class VueLibre {
     private static final double DEGRES_PAR_PAS = 0.15; // une unité de souris du jeu
     private static final double TANGAGE_DEPART = 20.0;
     private static final double CRAN_ZOOM = 1.15;
-    private static final double VITESSE_ROTATION = 22.0, VITESSE_ZOOM = 14.0;
+    private static final double VITESSE_ZOOM = 14.0;
     /** Sans cette marge, la caméra touche le mur et montre ce qu'il y a derrière. */
     private static final double MARGE_MUR = 0.1;
     private static final double RECUL_MAX = 320.0;
-    private static final long TENUE_VISEE = 500_000_000L;
+    /** Après un clic, le serveur garde le regard de la caméra ce temps-là : des clics répétés partent sans attente. */
+    private static final long TENUE_VISEE = 200_000_000L;
+    private static final int REGARDS_RETENUS = 64;
 
     private static final Sujet sujet = new Sujet();
     private static final Repere repere = new Repere();
@@ -45,11 +47,15 @@ public final class VueLibre {
     private static boolean choisie;
     private static boolean aPlacer;
     private static Sujet.Genre genre = Sujet.Genre.MONDE;
-    private static boolean corpsTourne;
     private static double distance;
     private static long derniereImage;
     private static boolean visee;
     private static long finVisee;
+    /** Le dernier regard envoyé au serveur est celui de la caméra. */
+    private static boolean serveurVise;
+    /** Derniers regards de caméra envoyés : le serveur peut les renvoyer en replaçant le joueur. */
+    private static final float[] lacetsEnvoyes = new float[REGARDS_RETENUS], tangagesEnvoyes = new float[REGARDS_RETENUS];
+    private static int envois;
 
     private VueLibre() {
     }
@@ -73,14 +79,16 @@ public final class VueLibre {
     static void quitter() {
         choisie = false;
         visee = false;
-        corpsTourne = false;
+        serveurVise = false;
+        envois = 0;
     }
 
     /** À la connexion : la vue choisie reste, mais elle repart derrière le joueur. */
     static void replacer() {
         aPlacer = true;
         visee = false;
-        corpsTourne = false;
+        serveurVise = false;
+        envois = 0;
     }
 
     public static boolean active() {
@@ -128,20 +136,14 @@ public final class VueLibre {
         sujet.tangage = joueur.getXRot();
     }
 
-    /** Dans un bateau ou un siège, les touches gardent leur sens et le corps ne tourne pas. */
-    private static boolean corpsLibre(LocalPlayer joueur) {
-        Entity vehicule = joueur.getVehicle();
-        return vehicule == null || !(vehicule instanceof AbstractBoat) && !(SpaceCraftCamera.SPACECRAFT && AvecSpaceCraft.siegeFixe(vehicule));
+    /** Aux commandes d'un vaisseau, le clic va aux équipements du poste : il n'y a rien à viser. */
+    private static boolean peutViser(LocalPlayer joueur) {
+        return !aPlacer && !(SpaceCraftCamera.SPACECRAFT && AvecSpaceCraft.auPoste(joueur.getVehicle()));
     }
 
-    private static boolean regardeOuIlVa(LocalPlayer joueur) {
-        return sujet.genre == Sujet.Genre.APESANTEUR || joueur.isFallFlying() || joueur.isSwimming() || joueur.isUnderWater();
-    }
-
-    /** Un outil ou un bloc SpaceCraft montre son aperçu selon le regard du joueur : il doit donc viser en continu. */
-    private static boolean outilEnMain(LocalPlayer joueur) {
-        String mod = BuiltInRegistries.ITEM.getKey(joueur.getMainHandItem().getItem()).getNamespace();
-        return mod.equals("spacecraft") || mod.startsWith("sc_");
+    /** L'hologramme d'un plan tenu en main (« Creatif SpaceCraft ») est placé par le serveur, d'après le regard qu'il connaît. */
+    private static boolean planEnMain(LocalPlayer joueur) {
+        return SpaceCraftCamera.SPACECRAFT && AvecSpaceCraft.plan(joueur.getMainHandItem());
     }
 
     private static boolean clic(Options o) {
@@ -153,84 +155,71 @@ public final class VueLibre {
     }
 
     /**
-     * Avant les actions d'un tick. Au premier clic, le joueur se tourne vers ce que montre le centre de l'image et l'action part
-     * au tick suivant : le serveur connaît alors déjà le bon regard. Vrai = attendre ce tick.
+     * Les actions d'un tick. Au premier clic elles attendent le tick suivant : le serveur connaît alors déjà le regard de la caméra.
      */
-    public static boolean attendre() {
-        if (!active()) return false;
-        Minecraft mc = Minecraft.getInstance();
-        LocalPlayer joueur = mc.player;
-        if (!corpsLibre(joueur) || !(clic(mc.options) || joueur.isUsingItem())) return false;
-        finVisee = System.nanoTime() + TENUE_VISEE;
-        if (visee) return false;
-        visee = true;
-        lireSujet(joueur, 1.0F);
-        return versCamera(joueur, 1.0) > 0.5;
+    public static void agir(Runnable actions) {
+        LocalPlayer joueur = active() ? Minecraft.getInstance().player : null;
+        if (joueur == null || !peutViser(joueur)) {
+            visee = false;
+            actions.run();
+            return;
+        }
+        boolean avant = visee;
+        if (clic(Minecraft.getInstance().options) || joueur.isUsingItem()) {
+            visee = true;
+            finVisee = System.nanoTime() + TENUE_VISEE;
+        }
+        if (!visee) actions.run();
+        else if (avant || serveurVise) viser(actions);
     }
 
-    /** Tourne le joueur d'une fraction du chemin vers la caméra ; rend l'écart qu'il y avait, en degrés. */
-    private static double versCamera(LocalPlayer joueur, double fraction) {
-        return tourner(joueur, Repere.angle(repere.lacet - sujet.lacet), repere.tangage - sujet.tangage, fraction);
+    /** L'envoi de la position au serveur, avec le regard de la caméra tant qu'une action vise le centre de l'image. */
+    public static void envoyer(Runnable envoi) {
+        LocalPlayer joueur = active() ? Minecraft.getInstance().player : null;
+        if (joueur != null && !joueur.isUsingItem() && System.nanoTime() > finVisee) visee = false; // un écran ouvert arrête les actions
+        serveurVise = joueur != null && peutViser(joueur) && (visee || planEnMain(joueur));
+        if (!serveurVise) {
+            envoi.run();
+            return;
+        }
+        viser(() -> {
+            lacetsEnvoyes[envois % REGARDS_RETENUS] = joueur.getYRot();
+            tangagesEnvoyes[envois++ % REGARDS_RETENUS] = joueur.getXRot();
+            envoi.run();
+        });
     }
 
-    private static double tourner(LocalPlayer joueur, double lacet, double tangage, double fraction) {
-        double ecart = Math.max(Math.abs(lacet), Math.abs(tangage));
-        if (ecart < 0.01) return ecart;
-        double x = lacet * fraction / DEGRES_PAR_PAS, y = tangage * fraction / DEGRES_PAR_PAS;
-        if (!(SpaceCraftCamera.SPACECRAFT && AvecSpaceCraft.tourner(joueur, x, y))) joueur.turn(x, y);
-        corpsTourne = true;
-        return ecart;
+    /** Le serveur replace le joueur (retard, collision) avec le dernier regard reçu : si c'est celui de la caméra, le joueur garde le sien. */
+    public static boolean replacement(Entity entite, BooleanSupplier suite) {
+        float lacet = entite.getYRot(), tangage = entite.getXRot();
+        boolean resultat = suite.getAsBoolean();
+        if (entite != Minecraft.getInstance().player || !active()) return resultat;
+        for (int i = Math.min(envois, REGARDS_RETENUS) - 1; i >= 0; i--) {
+            if (Math.abs(Mth.wrapDegrees(lacetsEnvoyes[i] - entite.getYRot())) < 0.01F && Math.abs(tangagesEnvoyes[i] - entite.getXRot()) < 0.01F) {
+                entite.setYRot(lacet);
+                entite.setXRot(tangage);
+                entite.yRotO = lacet;
+                entite.xRotO = tangage;
+                break;
+            }
+        }
+        return resultat;
     }
 
-    /** Avant chaque image : le corps rejoint en douceur la direction voulue. */
-    public static void avantImage(float partiel) {
+    /** Avant chaque image. */
+    public static void avantImage() {
         long t = System.nanoTime();
         double dt = Math.clamp((t - derniereImage) * 1e-9, 0.0, 0.1);
         derniereImage = t;
         Zoom.avancer(dt);
-        if (!active() || aPlacer) return;
-        repere.avancer(dt);
-        Minecraft mc = Minecraft.getInstance();
-        LocalPlayer joueur = mc.player;
-        if (mc.isPaused() || !joueur.isAlive() || joueur.isSleeping() || !corpsLibre(joueur)) return;
-        lireSujet(joueur, partiel);
-        if (visee && t > finVisee && !joueur.isUsingItem()) visee = false;
-        if (visee || outilEnMain(joueur)) {
-            versCamera(joueur, 1.0);
-            return;
-        }
-        if (mc.gui.screen() != null) return;
-        Options o = mc.options;
-        int devant = signe(o.keyUp, o.keyDown), gauche = signe(o.keyLeft, o.keyRight);
-        double fraction = 1.0 - Math.exp(-dt * VITESSE_ROTATION);
-        if (regardeOuIlVa(joueur)) {
-            boolean vertical = sujet.genre == Sujet.Genre.APESANTEUR && (o.keyJump.isDown() || AvecSpaceCraft.descendre());
-            if (devant != 0 || gauche != 0 || vertical) versCamera(joueur, fraction);
-        } else if (devant != 0 || gauche != 0) {
-            tourner(joueur, Repere.angle(repere.lacet - Math.toDegrees(Math.atan2(gauche, devant)) - sujet.lacet), -sujet.tangage, fraction);
-        }
+        if (active() && !aPlacer) repere.avancer(dt);
     }
 
-    private static int signe(KeyMapping plus, KeyMapping moins) {
-        return (plus.isDown() ? 1 : 0) - (moins.isDown() ? 1 : 0);
-    }
-
-    /** Touches de marche : le corps est tourné vers la direction voulue, il n'a plus qu'à avancer. Null = ne rien changer. */
-    public static @Nullable Input marche(Input touches) {
-        if (!active()) return null;
-        LocalPlayer joueur = Minecraft.getInstance().player;
-        boolean bouge = touches.forward() != touches.backward() || touches.left() != touches.right();
-        if (!bouge || visee || outilEnMain(joueur) || !corpsLibre(joueur)) return null;
-        lireSujet(joueur, 1.0F);
-        if (regardeOuIlVa(joueur)) return null;
-        return new Input(true, false, false, false, touches.jump(), touches.shift(), touches.sprint());
-    }
-
-    /** Le bloc entouré et visé est celui du centre de l'image, même quand le corps regarde ailleurs. */
-    public static void viser(Runnable recherche) {
-        LocalPlayer j = active() && !aPlacer ? Minecraft.getInstance().player : null;
-        if (j == null || !corpsLibre(j)) {
-            recherche.run();
+    /** Pendant {@code calcul}, le joueur regarde ce que montre le centre de l'image ; son propre regard lui est rendu ensuite. */
+    public static void viser(Runnable calcul) {
+        LocalPlayer j = active() ? Minecraft.getInstance().player : null;
+        if (j == null || !peutViser(j)) {
+            calcul.run();
             return;
         }
         float y = j.getYRot(), yo = j.yRotO, x = j.getXRot(), xo = j.xRotO, t = j.yHeadRot, to = j.yHeadRotO;
@@ -242,7 +231,8 @@ public final class VueLibre {
         j.yRotO = j.yHeadRot = j.yHeadRotO = lacet;
         j.xRotO = tangage;
         try {
-            recherche.run();
+            if (SpaceCraftCamera.SPACECRAFT) AvecSpaceCraft.viserABord(j, calcul);
+            else calcul.run();
         } finally {
             j.setYRot(y);
             j.setXRot(x);
@@ -272,14 +262,13 @@ public final class VueLibre {
             premierePersonne.transform(avant.set(0.0, 0.0, -1.0));
             double lacet = sujet.genre == Sujet.Genre.VAISSEAU ? Math.toDegrees(Math.atan2(-avant.x, avant.z)) : sujet.lacet;
             repere.poser(base, Repere.angle(lacet), TANGAGE_DEPART);
-        } else if (sujet.genre != genre || corpsTourne && sujet.genre == Sujet.Genre.APESANTEUR) {
+        } else if (sujet.genre != genre) {
             repere.changer(base);
         } else {
             repere.suivre(base);
         }
         boolean change = sujet.genre != genre;
         genre = sujet.genre;
-        corpsTourne = false;
 
         boolean vaisseau = genre == Sujet.Genre.VAISSEAU;
         Vec3 centre = vaisseau ? new Vec3(sujet.x, sujet.y, sujet.z) : oeil;

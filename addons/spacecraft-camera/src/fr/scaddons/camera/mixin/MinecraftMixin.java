@@ -24,8 +24,8 @@ abstract class MinecraftMixin {
     }
 
     @WrapMethod(method = "handleKeybinds")
-    private void sc_camera$tournerAvantDAgir(Operation<Void> suite) {
-        if (!VueLibre.attendre()) suite.call();
+    private void sc_camera$agirAuCentre(Operation<Void> suite) {
+        VueLibre.agir(suite::call);
     }
 
     @WrapMethod(method = "pick")

@@ -46,7 +46,7 @@ abstract class CameraMixin {
 
     @Inject(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;alignWithEntity(F)V"))
     private void sc_camera$avant(DeltaTracker temps, CallbackInfo ci) {
-        VueLibre.avantImage(getCameraEntityPartialTicks(temps));
+        VueLibre.avantImage();
     }
 
     @ModifyReturnValue(method = "calculateFov", at = @At("RETURN"))

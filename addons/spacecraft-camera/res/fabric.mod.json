@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc_camera",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "SpaceCraft Camera",
   "description": "Une 4e vue à F5 : la caméra tourne librement autour du personnage ou du vaisseau piloté, jusqu'à la vue de dessus. Chez le joueur seulement. Addon non officiel pour SpaceCraft.",
   "authors": ["g0shtj0sh"],

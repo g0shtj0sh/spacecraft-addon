@@ -22,7 +22,7 @@ abstract class MouseHandlerMixin {
 
     @WrapOperation(method = "onScroll", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ScrollWheelHandler;onMouseScroll(DD)Lorg/joml/Vector2i;"))
     private Vector2i sc_camera$zoom(ScrollWheelHandler molette, double x, double y, Operation<Vector2i> suite) {
-        if (Zoom.tenu()) {
+        if (Zoom.prendMolette()) {
             Vector2i crans = molette.onMouseScroll(x, y);
             Zoom.molette(crans.y == 0 ? -crans.x : crans.y);
             return new Vector2i();
