@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "id": "sctoolui_test", "version": "1.0.0", "name": "SCTOOL UI (tests)", "environment": "*",
+	"entrypoints": { "fabric-client-gametest": ["fr.sctoolui.PaletteTest"] }, "mixins": ["sctoolui_test.mixins.json"], "depends": { "sctoolui": "*" } }

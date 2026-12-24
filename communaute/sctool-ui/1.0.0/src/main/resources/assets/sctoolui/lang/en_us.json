@@ -1,0 +1,10 @@
+{
+	"gui.sctoolui.title": "CONSTRUCTION TOOL",
+	"gui.sctoolui.weld": "Welding: %s s",
+	"gui.sctoolui.mass": "Mass: %s",
+	"gui.sctoolui.bar": "Your bar",
+	"gui.sctoolui.need": "Keep the tool on you to create shortcuts",
+	"gui.sctoolui.guide": "Open the guide for this item",
+	"gui.sctoolui.guide.short": "Guide",
+	"gui.sctoolui.original": "Open the original menu"
+}

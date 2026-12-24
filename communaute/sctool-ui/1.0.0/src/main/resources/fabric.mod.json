@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "sctoolui",
+	"version": "${version}",
+	"name": "SCTOOL UI",
+	"description": "Un nouveau menu pour l'outil de construction de SpaceCraft : de grandes catégories, le bloc en 3D, et en rouge les ressources qui te manquent. Les blocs des autres addons y apparaissent tout seuls.",
+	"icon": "assets/sctoolui/icon.png",
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": { "client": ["fr.sctoolui.ScToolUi"] },
+	"mixins": [{ "config": "sctoolui.client.mixins.json", "environment": "client" }],
+	"depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*", "spacecraft": "~0.3.0" }
+}
