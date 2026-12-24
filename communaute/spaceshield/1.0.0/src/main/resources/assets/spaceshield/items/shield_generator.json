@@ -1,0 +1,6 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "spaceshield:block/shield_generator_item"
+ }
+}

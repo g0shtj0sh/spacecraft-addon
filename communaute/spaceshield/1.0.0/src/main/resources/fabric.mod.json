@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "spaceshield",
+	"version": "${version}",
+	"name": "SpaceShield",
+	"description": "Un bouclier énergétique pour SpaceCraft. Il enveloppe tout le vaisseau et encaisse les tirs, les explosions et les collisions à la place de la coque.",
+	"icon": "assets/spaceshield/icon.png",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["fr.spaceshield.SpaceShield"],
+		"client": ["fr.spaceshield.client.SpaceShieldClient"]
+	},
+	"mixins": ["spaceshield.mixins.json", {"config": "spaceshield.client.mixins.json", "environment": "client"}],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": "~0.3.0"
+	},
+	"breaks": {
+		"spaceaddition": "*"
+	}
+}
