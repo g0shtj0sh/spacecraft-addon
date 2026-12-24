@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "spacestorage",
+	"version": "${version}",
+	"name": "SpaceStorage",
+	"description": "Le stockage pour SpaceCraft. Un stockage central qui montre tous les conteneurs reliés par des tubes dans un seul écran, avec recherche et tri.",
+	"icon": "assets/spacestorage/icon.png",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["fr.spacestorage.SpaceStorage"],
+		"client": ["fr.spacestorage.client.SpaceStorageClient"]
+	},
+	"mixins": ["spacestorage.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": "~0.3.0"
+	},
+	"breaks": {
+		"spaceaddition": "*"
+	}
+}
