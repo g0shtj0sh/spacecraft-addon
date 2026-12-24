@@ -19,5 +19,5 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid√
 | [SpaceCraft Suit](spacecraft-suit/) | Addon | Maxou | [0.6.1](spacecraft-suit/0.6.1/) | MIT |
 | [SpaceCrash](spacecrash/) | Addon | Maxou | [0.3.1](spacecrash/0.3.1/) | MIT |
 | [SpaceGuide](spaceguide/) | Addon | Maxou | [0.2.1](spaceguide/0.2.1/) | MIT |
-| [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.0](spacemenu/0.4.0/) | MIT |
+| [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.1](spacemenu/0.4.1/) | MIT |
 | [SpaceUI](spaceui/) | Texture pack | Maxou | [1.1](spaceui/1.1/) | CC-BY-4.0 |
