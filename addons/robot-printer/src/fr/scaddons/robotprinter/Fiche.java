@@ -2,7 +2,6 @@ package fr.scaddons.robotprinter;
 
 import com.spacecraft.core.definition.ConstructionDefinition.ComponentGroup;
 import com.spacecraft.core.definition.ConstructionDefinitions.Category;
-import com.spacecraft.registry.ModBlocks;
 import java.util.List;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -38,11 +37,6 @@ public final class Fiche {
 
     public static Block bloc() {
         return RobotPrinterMod.STATION;
-    }
-
-    /** Dans la palette, la station est une variante du projecteur. */
-    public static Block meneur() {
-        return ModBlocks.PROJECTOR;
     }
 
     public static List<ComponentGroup> composants() {

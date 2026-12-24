@@ -20,7 +20,7 @@ public abstract class ConstructionDefinitionsMixin {
 
     @Inject(method = "declare", at = @At("TAIL"))
     private static void scrp$station(CallbackInfo ci) {
-        ConstructionDefinitions.Builder b = define(Fiche.bloc(), Fiche.CATEGORIE, Fiche.SECONDES).variantOf(Fiche.meneur());
+        ConstructionDefinitions.Builder b = define(Fiche.bloc(), Fiche.CATEGORIE, Fiche.SECONDES);
         for (ConstructionDefinition.ComponentGroup g : Fiche.composants()) b.with(g.item(), g.count());
     }
 }
