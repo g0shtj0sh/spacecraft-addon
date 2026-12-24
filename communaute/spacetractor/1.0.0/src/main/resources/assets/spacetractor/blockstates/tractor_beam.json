@@ -1,0 +1,769 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "build_stage": "frame"
+   },
+   "apply": {
+    "model": "spacecraft:block/construction_frame"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_partial"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_partial",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_partial",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_partial",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_partial",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_partial",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "false",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "false",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "false",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "false",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "false",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "false",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "false",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "false",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active_push"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active_push",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active_push",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active_push",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "true",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active_push",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "active",
+    "push": "true",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_active_push",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active_push"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active_push",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active_push",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active_push",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "true",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active_push",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "active",
+    "push": "true",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_active_push",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle_push"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle_push",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle_push",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle_push",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "true",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle_push",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "idle",
+    "push": "true",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_idle_push",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle_push"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle_push",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle_push",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle_push",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "true",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle_push",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "idle",
+    "push": "true",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_idle_push",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "off",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "off",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "off",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "off",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "off",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_off",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "beam": "off",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_off",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "off",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "off",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "off",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "off",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "off",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_off",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "beam": "off",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacetractor:block/tractor_beam_damaged_off",
+    "x": 90
+   }
+  }
+ ]
+}

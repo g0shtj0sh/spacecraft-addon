@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "fr.spacetractor.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["ConstructionDefinitionsMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

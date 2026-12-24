@@ -1,0 +1,6 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "spacetractor:block/tractor_beam_active"
+ }
+}

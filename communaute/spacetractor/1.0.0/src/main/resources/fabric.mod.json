@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "spacetractor",
+	"version": "${version}",
+	"name": "SpaceTractor",
+	"description": "Un rayon tracteur pour SpaceCraft. Il attire ou repousse les objets, les débris, les joueurs et les petits vaisseaux.",
+	"icon": "assets/spacetractor/icon.png",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["fr.spacetractor.SpaceTractor"],
+		"client": ["fr.spacetractor.client.SpaceTractorClient"]
+	},
+	"mixins": ["spacetractor.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": "~0.3.0"
+	},
+	"breaks": {
+		"spaceaddition": "*"
+	}
+}
