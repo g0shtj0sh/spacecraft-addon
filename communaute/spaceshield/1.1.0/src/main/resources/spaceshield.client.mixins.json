@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "fr.spaceshield.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["EntityRenderDispatcherMixin", "ForceFieldsMixin", "ShipEntityRendererMixin", "ShipHudElementMixin", "ShipLayerMeshAccessor", "ShipOutlineRendererMixin", "SpriteContentsAccessor", "StoragePanelsMixin", "ThrusterSparksMixin"],
+	"injectors": { "defaultRequire": 1 }
+}
