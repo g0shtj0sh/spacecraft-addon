@@ -1,0 +1,1 @@
+{ "required": true, "package": "fr.spacebounty.client.mixin", "compatibilityLevel": "JAVA_25", "client": ["PipelinesAccessor", "RenderTypeInvoker", "SpecialModelsAccessor"], "injectors": { "defaultRequire": 1 } }

@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "spacebounty",
+	"version": "${version}",
+	"name": "SpaceBounty",
+	"icon": "assets/spacebounty/icon.png",
+	"description": "Pose une prime sur un joueur, accepte une traque et rapporte la plaque. Addon pour SpaceCraft.",
+	"license": "All Rights Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["fr.spacebounty.SpaceBounty"], "client": ["fr.spacebounty.client.SpaceBountyClient"] },
+	"mixins": ["spacebounty.mixins.json", { "config": "spacebounty.client.mixins.json", "environment": "client" }],
+	"depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*", "spacecraft": "~0.3.0" }
+}
