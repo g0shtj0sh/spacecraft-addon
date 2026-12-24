@@ -1,0 +1,52 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base { archivesName = 'spacebuilder' }
+
+loom {
+	splitEnvironmentSourceSets()
+	// Le jeu de test reste petit : l'ordinateur a peu de mémoire libre.
+	runs.configureEach { vmArgs '-Xmx1600M', '-Xms256M', '-XX:ReservedCodeCacheSize=128M' }
+	mods {
+		"spacebuilder" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'spacebuilder_test'
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// SpaceCraft n'est jamais inclus dans l'addon : on compile seulement contre son jar.
+	compileOnly files('libs/spacecraft-0.3.0.jar')
+	clientCompileOnly files('libs/spacecraft-0.3.0.jar')
+	gametestCompileOnly files('libs/spacecraft-0.3.0.jar')
+	runtimeOnly files('libs/spacecraft-0.3.0.jar')
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
