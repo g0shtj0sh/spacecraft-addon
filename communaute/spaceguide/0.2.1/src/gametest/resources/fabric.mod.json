@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "id": "spaceguide_test", "version": "1.0.0", "name": "SpaceGuide (tests)", "environment": "*",
+	"entrypoints": { "fabric-client-gametest": ["fr.spaceguide.GuideClientTest"] }, "depends": { "spaceguide": "*" } }

@@ -8,4 +8,5 @@ appuie sur H sur un bloc de SpaceCraft, et une petite scène 3D animée t'expliq
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [0.2.1](0.2.1/) | MIT | 2026-12-24 |
 | [0.1.2](0.1.2/) | MIT | 2026-12-23 |

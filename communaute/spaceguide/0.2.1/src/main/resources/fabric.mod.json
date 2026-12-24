@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "spaceguide",
+	"version": "${version}",
+	"name": "SpaceGuide",
+	"description": "Des scènes 3D animées, en français, qui expliquent les blocs et les objets de SpaceCraft depuis l'inventaire.",
+	"license": "All Rights Reserved",
+	"icon": "assets/spaceguide/icon.png",
+	"environment": "client",
+	"entrypoints": { "client": ["fr.spaceguide.SpaceGuideClient"] },
+	"mixins": [{ "config": "spaceguide.client.mixins.json", "environment": "client" }],
+	"depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*", "spacecraft": "~0.3.0" }
+}
