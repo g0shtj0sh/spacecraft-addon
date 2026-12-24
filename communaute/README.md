@@ -1,6 +1,6 @@
-# Addons, modèles 3D et texture packs de la communauté
+# Addons, modèles 3D, texture packs et blueprints de la communauté
 
-Codes sources des addons, fichiers des modèles 3D et des texture packs **communautaires et non officiels** pour le mod SpaceCraft, déposés par leurs
+Codes sources des addons, fichiers des modèles 3D, des texture packs et des blueprints **communautaires et non officiels** pour le mod SpaceCraft, déposés par leurs
 auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis validés par l'équipe du site.
 
 - Les fichiers `.jar` à installer se téléchargent sur le site : https://addons-spacecraftmc.fr/bibliotheque
@@ -19,6 +19,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [SpaceCraft Interfaces](spacecraft-interfaces/) | Texture pack | ⟡ JOSH ⟡ | [1.0.0](spacecraft-interfaces/1.0.0/) | CC-BY-4.0 |
 | [SpaceCraft Suit](spacecraft-suit/) | Addon | Maxou | [0.6.1](spacecraft-suit/0.6.1/) | MIT |
 | [SpaceCrash](spacecrash/) | Addon | Maxou | [0.3.1](spacecrash/0.3.1/) | MIT |
+| [SpaceDeco](spacedeco/) | Addon | Maxou | [1.0.0](spacedeco/1.0.0/) | MIT |
 | [SpaceGuide](spaceguide/) | Addon | Maxou | [0.2.1](spaceguide/0.2.1/) | MIT |
 | [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.1](spacemenu/0.4.1/) | MIT |
 | [SpaceUI](spaceui/) | Texture pack | Maxou | [1.1](spaceui/1.1/) | CC-BY-4.0 |

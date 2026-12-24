@@ -1,0 +1,4583 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "build_stage": "frame"
+   },
+   "apply": {
+    "model": "spacecraft:block/construction_frame"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_frame_partial"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_00"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_01"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_02"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_03"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_04"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_05"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_06"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_07"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_08"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_09"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_10"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_11"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_12"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_13"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_14"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_15"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_00"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_01"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_02"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_03"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_04"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_05"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_06"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_07"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_08"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_09"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_10"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_11"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_12"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_13"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_14"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_15"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_00"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_01"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_02"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_03"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_04"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_05"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_06"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_07"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_08"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_09"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_10"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_11"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_12"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_13"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_14"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_15"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_0"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_1"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_2"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_3"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_00_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_01_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_02_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_03_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_04_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_05_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_06_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_07_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_08_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_09_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_10_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_11_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_12_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_13_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_14_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_15_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_down_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_up_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_north_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/x_south_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_00_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_01_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_02_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_03_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_04_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_05_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_06_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_07_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_08_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_09_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_10_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_11_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_12_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_13_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_14_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_15_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_north_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_south_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_west_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/y_east_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_00_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_01_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_02_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_03_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_04_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_05_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_06_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_07_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_08_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_09_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_10_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_11_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_12_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_13_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_14_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_15_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_down_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_up_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_west_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_0_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_1_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_2_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "link_0": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/frame/z_east_3_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_line_y"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_line_z"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_hub"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_down"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_down"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_up"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_up"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_north"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_north"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_south"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "x",
+    "lit": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_south"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_line_y_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_line_z_broken"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "x",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_hub_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_down_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_down_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_up_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_up_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_north_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_north_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_south_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "x",
+    "lit": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_south_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_line_y_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_line_z_off"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "x",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_hub_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_down_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_down_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_up_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_up_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_north_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_north_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_arm_south_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "x",
+    "lit": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_x_strip_south_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_line_z"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_line_x"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_hub"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_north"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_north"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_south"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_south"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_west"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_west"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_east"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "y",
+    "lit": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_east"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_line_z_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_line_x_broken"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "y",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_hub_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_north_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_north_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_south_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_south_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_west_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_west_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_east_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "y",
+    "lit": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_east_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_line_z_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_line_x_off"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "y",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_hub_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_north_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_north_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_south_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_south_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_west_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_west_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_arm_east_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "y",
+    "lit": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_y_strip_east_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_line_y"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_line_x"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_hub"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_down"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_down"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_up"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_up"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_west"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_west"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_east"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "axis": "z",
+    "lit": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_east"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_line_y_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_line_x_broken"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "damaged",
+      "axis": "z",
+      "lit": "true",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_hub_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_down_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_down_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_up_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_up_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_west_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_west_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_east_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "axis": "z",
+    "lit": "true",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_east_broken"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_0": "true",
+    "link_1": "true",
+    "link_2": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_line_y_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_0": "false",
+    "link_1": "false",
+    "link_2": "true",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_line_x_off"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "false"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "false",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "false",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "false",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     },
+     {
+      "build_stage": "complete|damaged",
+      "axis": "z",
+      "lit": "false",
+      "link_0": "true",
+      "link_1": "true",
+      "link_2": "true",
+      "link_3": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_hub_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_0": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_down_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_0": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_down_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_1": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_up_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_1": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_up_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_2": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_west_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_2": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_west_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_3": "true"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_arm_east_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete|damaged",
+    "axis": "z",
+    "lit": "false",
+    "link_3": "false"
+   },
+   "apply": {
+    "model": "spacedeco:block/force_field_neon_z_strip_east_off"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "spacedeco:block/force_field_x"
+  },
+  "axis=y": {
+   "model": "spacedeco:block/force_field_y"
+  },
+  "axis=z": {
+   "model": "spacedeco:block/force_field_z"
+  }
+ }
+}

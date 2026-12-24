@@ -1,0 +1,46 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "veil": {
+   "sprite": "spacedeco:block/force_field",
+   "force_translucent": true
+  },
+  "particle": "spacedeco:block/force_field_neon"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    8,
+    0
+   ],
+   "to": [
+    16,
+    8,
+    16
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#veil"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#veil"
+    }
+   }
+  }
+ ]
+}

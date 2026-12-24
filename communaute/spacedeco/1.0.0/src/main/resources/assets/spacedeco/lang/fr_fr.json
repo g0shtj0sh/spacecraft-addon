@@ -1,0 +1,10 @@
+{
+ "block.spacedeco.force_field_frame": "Cadre de champ de force",
+ "block.spacedeco.force_field_frame.desc": "À poser tout autour d'un passage : le champ garde l'air et laisse passer joueurs et vaisseaux.",
+ "block.spacedeco.force_field": "Champ de force",
+ "message.spacedeco.field.on": "Champ de force allumé (%s kW)",
+ "message.spacedeco.field.off": "Champ de force coupé : l'air peut sortir",
+ "message.spacedeco.field.no_power": "Pas assez d'électricité : ce champ demande %s kW",
+ "message.spacedeco.field.open": "Cadre incomplet : fais tout le tour du passage avec ce bloc",
+ "message.spacedeco.field.blocked": "Un bloc gêne en %s %s %s : le tour doit être fait seulement de blocs de cadre"
+}

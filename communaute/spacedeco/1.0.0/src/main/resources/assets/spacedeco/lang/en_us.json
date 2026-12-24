@@ -1,0 +1,10 @@
+{
+ "block.spacedeco.force_field_frame": "Force Field Frame",
+ "block.spacedeco.force_field_frame.desc": "Place it all around an opening: the field holds the air and lets players and ships through.",
+ "block.spacedeco.force_field": "Force Field",
+ "message.spacedeco.field.on": "Force field on (%s kW)",
+ "message.spacedeco.field.off": "Force field off: air can escape",
+ "message.spacedeco.field.no_power": "Not enough power: this field needs %s kW",
+ "message.spacedeco.field.open": "Incomplete frame: go all the way around the opening with this block",
+ "message.spacedeco.field.blocked": "A block is in the way at %s %s %s: the outline must only be made of frame blocks"
+}

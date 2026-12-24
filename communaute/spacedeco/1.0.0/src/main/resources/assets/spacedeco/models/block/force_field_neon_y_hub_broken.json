@@ -1,0 +1,80 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "n": "spacedeco:block/force_field_neon_broken",
+  "t": "spacedeco:block/force_field_tube_broken",
+  "particle": "spacedeco:block/force_field_neon"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    -1,
+    5
+   ],
+   "to": [
+    11,
+    17,
+    11
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#n"
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#n"
+    },
+    "north": {
+     "uv": [
+      0,
+      5,
+      6,
+      6
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0,
+      5,
+      6,
+      6
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0,
+      5,
+      6,
+      6
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0,
+      5,
+      6,
+      6
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false,
+   "light_emission": 15
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "fr.spacedeco.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["LivingEntityRendererInvoker"],
+	"injectors": { "defaultRequire": 1 }
+}
