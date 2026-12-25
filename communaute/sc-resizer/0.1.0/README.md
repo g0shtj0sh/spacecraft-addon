@@ -1,0 +1,60 @@
+# SC Resizer
+
+*Addon non officiel pour SpaceCraft.*
+
+Une pente trop courte ? Un escalier trop bas ? Avec SC Resizer, tu choisis une forme dans l'outil de construction, tu appuies sur **O** et tu tires sur les flèches jusqu'à la bonne taille. Un clic droit, et la pièce entière est posée.
+
+**Bientôt compatible avec mon mod de meubles**, en préparation. L'Escalier de bord que tu vois dans la vidéo fait partie de cette collection ; il est déjà inclus dans SC Resizer, rien d'autre à installer.
+
+## Comment ça marche
+1. Prends le Construction Tool et choisis une pente, un coin ou l'**Escalier de bord**.
+2. Vise l'endroit où tu veux le poser, puis appuie sur **O**.
+3. Règle la longueur (bleu), la hauteur (vert) et la largeur (violet). La pièce s'affiche en vrai devant toi, avec son prix et sa masse.
+4. **Clic droit** pour la poser. Soude-la ensuite, comme n'importe quel bloc de SpaceCraft.
+
+## Les commandes
+| Touche | Effet |
+|---|---|
+| **O** | ouvrir ou fermer le réglage (modifiable dans les options, catégorie SpaceCraft) |
+| Viser une flèche + **molette** | un cran de plus ou de moins |
+| Viser une flèche + **clic gauche gardé** | tirer la flèche |
+| **←** **→** | longueur |
+| **↑** **↓** | hauteur |
+| **Maj** + **←** **→** | largeur |
+| **Retour arrière** | revenir à la petite taille |
+| **Clic droit** | poser la pièce |
+| **Échap** | fermer le réglage |
+
+## Les formes
+| Forme | Taille la plus grande |
+|---|---|
+| **Pente** d'armure, légère ou lourde | 8 de long sur 2 de haut, 2 sur 8, ou 4 sur 4 ; jusqu'à 8 de large |
+| **Coin** d'armure, léger ou lourd | 4 blocs dans un sens, ou dans deux sens égaux |
+| **Escalier de bord** | 8 de long, 6 de haut, 4 de large ; jamais plus haut que long |
+
+L'escalier a des marches de 25 cm, sans exception : tu le montes à pied, sans sauter.
+
+## Bon à savoir en jeu
+- **Survie** : chaque bloc de la pièce se paie, se soude et se meule comme un bloc de SpaceCraft. Pour poser, il faut de quoi commencer tous les blocs de la pièce ; sinon rien n'est posé et rien n'est pris.
+- **Si ça ne rentre pas**, le jeu te dit pourquoi et montre ce qui gêne.
+- **Au sol et sur les vaisseaux.** Le vaisseau d'un autre joueur est protégé, comme dans SpaceCraft.
+- **La collision suit la forme**, par petites marches de 12 cm, comme les pentes de SpaceCraft.
+- **La peinture** de SpaceCraft marche sur les pentes et les coins, pas sur l'escalier.
+
+## À savoir avant d'installer
+- **Client et serveur** : il faut l'addon des deux côtés. Un serveur qui l'a refuse un joueur qui ne l'a pas.
+- **Si tu retires l'addon**, les pièces réglées disparaissent de ton monde. Retire-les d'abord.
+- Une grande pièce est faite de plusieurs blocs : pour enlever une pente de 8, il faut meuler 8 blocs.
+- Les tailles avancent bloc par bloc, pas au centimètre.
+- Les vitres et les autres formes d'armure ne sont pas réglables pour l'instant.
+- Avec une pièce réglée en main, le clic droit la pose même si tu vises un bloc qui s'ouvre (cockpit, conteneur).
+- L'escalier est livré sans rambarde.
+- En armure lourde, il faut aussi des grilles métalliques : le panneau n'affiche que l'acier.
+- Dans l'aperçu 3D d'un plan, les pentes et coins réglés apparaissent sans leur peinture.
+
+## Ce qui est essayé, et ce qui ne l'est pas
+- **Essayé** : en créatif et en survie, au sol et sur un vaisseau, avec BSL et Photon ; pose, refus, soudure, meulage, peinture, assemblage et désassemblage. Par essai automatique sur serveur : dégâts, réparation, plans enregistrés puis imprimés, projecteur de blocs, étanchéité à l'air. Un joueur qui a le mod peut entrer sur un serveur qui ne l'a pas : il y joue normalement, sans les pièces réglées. Avec 160 blocs d'escalier à l'écran, les images par seconde sont les mêmes qu'avec 160 pentes de SpaceCraft.
+- **À savoir** : l'escalier et un coin seul ne ferment pas l'air d'une pièce ; dans un projecteur, l'escalier ne marche que debout.
+- **Pas essayé** : deux vrais joueurs ensemble, le serveur officiel, un très grand nombre de pièces dans le même monde, le pilotage d'un vaisseau qui en contient.
+
+**Il faut** : Minecraft 26.2, Fabric, Fabric API et SpaceCraft 0.3.0. Rien d'autre.

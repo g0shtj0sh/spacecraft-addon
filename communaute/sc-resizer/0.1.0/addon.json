@@ -1,0 +1,42 @@
+{
+  "slug": "sc-resizer",
+  "nom": "SC Resizer",
+  "jar": "sc-resizer",
+  "categorie": "Construction",
+  "cote": "client-serveur",
+  "resume": "Pentes, coins et escaliers à la taille voulue : appuie sur O, tire les flèches, pose la pièce entière. En survie comme en créatif, au sol et sur les vaisseaux.",
+  "dependances": [
+    "SpaceCraft 0.3.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": false,
+  "captures": [
+    {
+      "fichier": "1-escalier-reglage.webp",
+      "legende": "L'Escalier de bord en réglage : 4 de long, 3 de haut, 2 de large, avec son prix et sa masse"
+    },
+    {
+      "fichier": "2-longueur.webp",
+      "legende": "Une pente d'armure allongée à 4 blocs"
+    },
+    {
+      "fichier": "3-hauteur.webp",
+      "legende": "La même pente montée à 3 blocs de haut"
+    },
+    {
+      "fichier": "4-refus.webp",
+      "legende": "Trop grand : la pièce passe au rouge et le jeu dit pourquoi"
+    },
+    {
+      "fichier": "5-escalier-pose.webp",
+      "legende": "L'escalier posé : des marches de 25 cm, montées à pied"
+    },
+    {
+      "fichier": "6-pente-et-escalier.webp",
+      "legende": "Un escalier et une pente réglés, côte à côte"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "sous_titre": "addon non officiel pour SpaceCraft"
+}

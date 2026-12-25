@@ -13,6 +13,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | Titre | Catégorie | Auteur | Dernière version | Licence |
 |---|---|---|---|---|
 | [Medical Room \(modèle 3D\)](medical-room-modele-3d/) | Modèle 3D | ⟡ JOSH ⟡ | [1.0.0](medical-room-modele-3d/1.0.0/) | CC-BY-4.0 |
+| [SC Resizer](sc-resizer/) | Addon | ⟡ JOSH ⟡ | [0.1.0](sc-resizer/0.1.0/) | MIT |
 | [SCTOOL UI](sctool-ui/) | Addon | Maxou | [1.0.0](sctool-ui/1.0.0/) | MIT |
 | [SpaceBounty](spacebounty/) | Addon | Maxou | [0.2.4](spacebounty/0.2.4/) | MIT |
 | [SpaceBuild Ship](spacebuild-ship/) | Addon | Maxou | [0.1.2](spacebuild-ship/0.1.2/) | MIT |
