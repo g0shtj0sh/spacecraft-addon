@@ -56,6 +56,8 @@ public final class RobotPrinterMod implements ModInitializer {
         Fiche.initialiser();
         CreativeModeTabEvents.modifyOutputEvent(ModCreativeTabs.MAIN_KEY).register(o -> o.insertAfter(ModBlocks.PROJECTOR, STATION.asItem()));
         Session.initialiser();
+        Carnet.initialiser();
+        Memoire.initialiser();
         Reseau.initialiser();
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> Hologramme.oublier());
     }

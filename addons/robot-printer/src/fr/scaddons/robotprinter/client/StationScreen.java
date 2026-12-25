@@ -2,8 +2,10 @@ package fr.scaddons.robotprinter.client;
 
 import com.spacecraft.blueprint.BlueprintData;
 import com.spacecraft.client.screen.SEScreen;
+import fr.scaddons.robotprinter.Action2Payload;
 import fr.scaddons.robotprinter.ActionPayload;
 import fr.scaddons.robotprinter.ActionPayload.Geste;
+import fr.scaddons.robotprinter.Etat2Payload;
 import fr.scaddons.robotprinter.EtatPayload;
 import fr.scaddons.robotprinter.NomPayload;
 import fr.scaddons.robotprinter.Phase;
@@ -16,6 +18,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
@@ -25,6 +29,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,10 +42,10 @@ public class StationScreen extends SEScreen<StationMenu> {
     private static final int VIDE = 0xFF050B1A, FOND = 0xFF071228, NUIT = 0xFF0B1A3A, COQUE = 0xFF0E1F42, COQUE2 = 0xFF13254D, TRAIT = 0xFF24407A, TRAIT2 = 0xFF3A5DA3,
         ENCRE = 0xFF04112A, TEXTE = 0xFFE8EEF8, TEXTE2 = 0xFFA3B4D4, PALE = 0xFF5A6F99, ORANGE = 0xFFF0A12A, ORANGE2 = 0xFFFFC35C, ORANGE3 = 0xFF8A4D0C,
         CYAN = 0xFF3FD6F5, CYAN2 = 0xFF8BE8FA, ROUGE = 0xFFE03A3A, ROUGE2 = 0xFFFF9A90, JAUNE = 0xFFF5D65C, MENTHE = 0xFF5EE3B0, CHOISI = 0xFF1C4170;
-    private static final int PLANS_VUS = 5, MATERIAUX_VUS = 8;
+    private static final int PLANS_VUS = 5, MATERIAUX_VUS = 8, LIGNES_VUES = 5;
     private static final List<String> VISAGES = List.of("neutre", "content", "concentre", "vole", "triste", "colere", "surpris", "dort", "fier", "panne");
 
-    private enum Page { PLANS, IMPRESSION, AMELIORATIONS }
+    private enum Page { PLANS, IMPRESSION, VAISSEAUX, AMELIORATIONS }
     private enum Style { NORMAL, FORT, ROUGE, ETEINT }
     /** Pages d'Améliorations. */
     private enum Vue { LISTE, ROBOTS, FABRIQUER }
@@ -51,6 +56,10 @@ public class StationScreen extends SEScreen<StationMenu> {
     private boolean arrive, voirFile;
     private int defilePlans, defileMateriaux, amelioration, type, renomme = -1;
     private PlansDuJoueur.@Nullable Plan choisi;
+    /** Page Vaisseaux : le vaisseau montré ; sur : premier des deux clics d'un recyclage ; lance : le chantier demandé, dès qu'il commence, s'affiche. */
+    private @Nullable UUID vaisseau;
+    private boolean sur, lance;
+    private int defileVaisseaux;
     private List<PlansDuJoueur.Plan> plans = List.of();
     private final List<Zone> zones = new ArrayList<>();
     private EditBox cherche, nom;
@@ -96,8 +105,14 @@ public class StationScreen extends SEScreen<StationMenu> {
         ClientPlayNetworking.send(new ActionPayload(menu.containerId, geste, a, b, c));
     }
 
+    private void agir2(String geste, String cible, long a) {
+        if (ClientPlayNetworking.canSend(Action2Payload.TYPE)) ClientPlayNetworking.send(new Action2Payload(menu.containerId, geste, cible, a));
+    }
+
     private void allerA(Page p) {
         page = p;
+        fermerExamen();
+        lance = false;
         finirNom(false);
         vue = Vue.LISTE;
         if (p == Page.PLANS) plans = PlansDuJoueur.lire(minecraft);
@@ -151,6 +166,16 @@ public class StationScreen extends SEScreen<StationMenu> {
 
     private boolean assez(List<EtatPayload.Ligne> l) {
         return minecraft.player != null && minecraft.player.hasInfiniteMaterials() || l.stream().allMatch(x -> x.dispo() >= x.besoin());
+    }
+
+    /** En créatif rien n'est pris tant que le chantier n'a pas commencé ; ensuite il a pu être payé par un joueur en survie. */
+    private boolean gratuit(EtatPayload e) {
+        return minecraft.player.hasInfiniteMaterials() && !enCours(e);
+    }
+
+    /** Ce qu'on a / ce qu'il faut ; seulement la quantité quand c'est gratuit. */
+    private static Component quantite(EtatPayload.Ligne m, boolean gratuit) {
+        return Component.literal(gratuit ? "" + m.besoin() : m.dispo() + " / " + m.besoin());
     }
 
     private static boolean enCours(EtatPayload e) {
@@ -327,7 +352,7 @@ public class StationScreen extends SEScreen<StationMenu> {
         r(4, 4, L - 8, 1, ORANGE2);
         r(4, 20, L - 8, 1, ORANGE3);
         g.text(font, "Robot Printer", leftPos + 9, topPos + 9, ENCRE, false);
-        int x = 100;
+        int x = 84;
         for (Page p : Page.values()) {
             Component c = t("onglet." + p.name().toLowerCase(Locale.ROOT));
             int l = font.width(c) + 14;
@@ -341,11 +366,12 @@ public class StationScreen extends SEScreen<StationMenu> {
         cherche.visible = page == Page.PLANS && e != null;
         nom.visible = page == Page.AMELIORATIONS && (vue == Vue.FABRIQUER || vue == Vue.ROBOTS && renomme >= 0);
         if (e == null) return;
-        String robots = t("am.robots").getString() + " " + e.robots().size() + "/" + Regles.ROBOTS_MAX;
+        String robots = e.robots().size() + "/" + Regles.ROBOTS_MAX;
         g.text(font, robots, leftPos + L - 9 - font.width(robots), topPos + 9, ENCRE, false);
         switch (page) {
             case PLANS -> plans(e);
             case IMPRESSION -> impression(e);
+            case VAISSEAUX -> vaisseaux(e);
             case AMELIORATIONS -> ameliorations(e);
         }
     }
@@ -403,9 +429,11 @@ public class StationScreen extends SEScreen<StationMenu> {
 
     private void impression(EtatPayload e) {
         boolean travail = enCours(e), suite = e.phase() == Phase.SUITE;
-        BlueprintData plan = e.plan().map(p -> Apercus.pose(minecraft, p.id())).orElse(null);
-        scene(8, 26, 158, 110, plan, e.plan().isPresent() ? t("apercu") : t("phase.vide"));
-        e.plan().ifPresent(p -> {
+        Etat2Payload.EnCours m = mission();
+        BlueprintData plan = m != null ? null : e.plan().map(p -> Apercus.pose(minecraft, p.id())).orElse(null);
+        scene(8, 26, 158, 110, plan, m != null ? t(m.recycle() ? "mission.recyclage" : "mission.reparation") : e.plan().isPresent() ? t("apercu") : t("phase.vide"));
+        if (m != null) texte(13, 31, nomVaisseau(m.nom()), TEXTE, 144);
+        else e.plan().ifPresent(p -> {
             Component n = t("blocs", p.blocs());
             texte(13, 31, Component.literal(p.nom()), TEXTE, 144 - font.width(n));
             droite(161, 31, n, TEXTE2);
@@ -433,7 +461,7 @@ public class StationScreen extends SEScreen<StationMenu> {
         Runnable annuler = () -> agir(Geste.ANNULER, 0, 0, 0);
         if (e.phase() == Phase.IMPRESSION) {
             boolean f = voirFile;
-            pied("concentre", t(f ? e.file().isEmpty() || e.file().getFirst().manque() == 0 ? "dit.file" : "dit.file.attend" : "dit.travail"), raison != null ? raison : t(f ? "dit.file.2" : "dit.travail.2"), ORANGE2, 222);
+            pied("concentre", t(f ? e.file().isEmpty() || e.file().getFirst().manque() == 0 ? "dit.file" : "dit.file.attend" : mission() != null && mission().recycle() ? "dit.demonte" : "dit.travail"), raison != null ? raison : t(f ? "dit.file.2" : "dit.travail.2"), ORANGE2, 222);
             bouton(272, 204, 100, 20, t("annuler"), Style.NORMAL, annuler);
             return;
         }
@@ -449,7 +477,7 @@ public class StationScreen extends SEScreen<StationMenu> {
         if (!plan) pied("neutre", t("dit.vide"), t("dit.vide.2"), TEXTE, l);
         else if (!robot) pied("dort", t("dit.dort"), t("dit.dort.2"), TEXTE, l);
         else if (suite) pied("content", Component.translatable(e.phase().cle()), raison != null ? raison : t("dit.file.2"), ORANGE2, l);
-        else if (e.phase() == Phase.FINI) pied("fier", t("dit.fini"), t("dit.fini.2"), JAUNE, l);
+        else if (e.phase() == Phase.FINI) pied("fier", t("dit.fini"), t(reserve ? "dit.fini.reserve" : "dit.fini.2"), JAUNE, l);
         else if (raison != null) pied("colere", t("dit.refus"), raison, ROUGE2, l);
         else if (!assez) pied("triste", t("dit.manque"), t("dit.manque.2"), ROUGE2, l);
         else pied("content", t("dit.pret"), t("dit.pret.2"), MENTHE, l);
@@ -480,13 +508,13 @@ public class StationScreen extends SEScreen<StationMenu> {
             bouton(x + 34, 153, 13, 14, Component.literal("+"), s, () -> agir(Geste.DECALER, d.getX() + dx, d.getY() + dy, d.getZ() + dz));
         }
         bouton(13, 171, 72, 17, t("tourner"), s, () -> agir(Geste.TOURNER, p.quarts() + 1, 0, 0));
-        bouton(88, 171, 73, 17, t(p == null ? "choisir" : "autre_plan"), Style.NORMAL, () -> allerA(Page.PLANS));
+        bouton(88, 171, 73, 17, t(p == null ? "choisir_court" : "autre_plan"), Style.NORMAL, () -> allerA(Page.PLANS));
     }
 
     private void avancement(EtatPayload e) {
         cadre(8, 139, 158, 55, FOND, TRAIT);
         int total = Math.max(1, e.total()), pour = 100 * e.faits() / total;
-        texte(13, 144, t("poses", e.faits(), e.total()), TEXTE, 118);
+        texte(13, 144, t(mission() == null ? "poses" : mission().recycle() ? "recycles" : "repares", e.faits(), e.total()), TEXTE, 118);
         droite(161, 144, Component.literal(pour + " %"), ORANGE2);
         long maintenant = Util.getMillis();
         if (e.phase() != Phase.IMPRESSION || faitsDepart < 0 || e.faits() < faitsDepart) { faitsDepart = e.faits(); heureDepart = maintenant; }
@@ -494,7 +522,8 @@ public class StationScreen extends SEScreen<StationMenu> {
         if (e.phase() == Phase.IMPRESSION && fait >= 3) {
             long s = Math.max(1, (maintenant - heureDepart) * (e.total() - e.faits()) / fait / 1000);
             texte(13, 156, t("reste", s < 60 ? s + " s" : s / 60 + " min " + s % 60 + " s"), TEXTE2, 144);
-        } else if (e.phase() != Phase.IMPRESSION) texte(13, 156, Component.translatable(e.phase().cle()), ROUGE2, 144);
+        } else if (e.phase() != Phase.IMPRESSION) texte(13, 156, mission() != null ? t("vx.pause") : Component.translatable(e.phase().cle()), ROUGE2, 144);
+        if (e.phase() == Phase.IMPRESSION && menu.etat2 != null && menu.etat2.vite()) droite(161, 156, t("vite"), JAUNE);
         r(13, 170, 148, 16, ENCRE);
         r(14, 171, 146, 14, VIDE);
         int n = 24 * e.faits() / total;
@@ -505,7 +534,8 @@ public class StationScreen extends SEScreen<StationMenu> {
         cadre(170, 26, 202, 168, FOND, TRAIT);
         r(172, 28, 198, 13, COQUE2);
         texte(177, 31, t("materiaux"), TEXTE, 60);
-        droite(312, 31, t("on_a"), TEXTE2);
+        boolean gratuit = gratuit(e);
+        droite(312, 31, t(gratuit ? "gratuit" : "on_a"), gratuit ? MENTHE : TEXTE2);
         if (!e.cout().isEmpty()) {
             boolean ep = ListeCourses.epinglee(e);
             r(316, 29, 52, 11, ep ? ORANGE : dessus(316, 29, 52, 11) ? TRAIT2 : TRAIT);
@@ -515,8 +545,9 @@ public class StationScreen extends SEScreen<StationMenu> {
         }
         List<EtatPayload.Ligne> l = new ArrayList<>(e.cout());
         l.sort(Comparator.comparing(x -> x.dispo() >= x.besoin()));       // ce qui manque d'abord
-        defileMateriaux = Math.clamp(defileMateriaux, 0, Math.max(0, l.size() - MATERIAUX_VUS));
-        for (int k = 0; k < MATERIAUX_VUS && k + defileMateriaux < l.size(); k++) {
+        int vus = MATERIAUX_VUS - depot(e);
+        defileMateriaux = Math.clamp(defileMateriaux, 0, Math.max(0, l.size() - vus));
+        for (int k = 0; k < vus && k + defileMateriaux < l.size(); k++) {
             EtatPayload.Ligne m = l.get(k + defileMateriaux);
             int y = 43 + k * 18;
             boolean non = m.dispo() < m.besoin() && !minecraft.player.hasInfiniteMaterials();
@@ -524,7 +555,7 @@ public class StationScreen extends SEScreen<StationMenu> {
             if (non) r(173, y, 2, 17, ROUGE);
             ItemStack pile = new ItemStack(m.item());
             objet(pile, 178, y, 1);
-            Component n = Component.literal(m.dispo() + " / " + m.besoin());
+            Component n = quantite(m, gratuit);
             texte(198, y + 5, pile.getHoverName(), non ? 0xFFFFB0A6 : TEXTE, 150 - font.width(n));
             droite(352, y + 5, n, non ? 0xFFFF7568 : MENTHE);
             for (int i = 0; i < 7; i++) {
@@ -532,7 +563,26 @@ public class StationScreen extends SEScreen<StationMenu> {
                 else r(357 + i, y + (i < 3 ? 8 + i : 12 - i), 1, 2, MENTHE);
             }
         }
-        barreDefilement(368, 43, 144, defileMateriaux, MATERIAUX_VUS, l.size());
+        barreDefilement(368, 43, vus * 18, defileMateriaux, vus, l.size());
+    }
+
+    /** Plusieurs joueurs remplissent la même commande : qui a posé quoi, et mon bouton. Rend le nombre de lignes de matériaux cachées. */
+    private int depot(EtatPayload e) {
+        Etat2Payload d = menu.etat2;
+        if (d == null || e.plan().isEmpty() || d.aDeposer() == 0 && d.depots().isEmpty()) return 0;
+        boolean noms = !d.depots().isEmpty();
+        bouton(174, 173, 194, 18, d.aDeposer() > 0 ? t("deposer", d.aDeposer()) : t("deposer.rien"), d.aDeposer() > 0 ? Style.NORMAL : Style.ETEINT, () -> agir2(Action2Payload.DEPOSER, "", 0));
+        if (dessus(174, 173, 194, 18)) g.setTooltipForNextFrame(font, font.split(t("deposer.aide"), 200), sx, sy);
+        if (!noms) return 1;
+        Component l = Component.literal(String.join(", ", d.depots().stream().map(x -> x.nom() + " " + x.objets()).toList()));
+        r(173, 154, 195, 16, NUIT);
+        texte(177, 158, t("deposes", l), CYAN2, 188);
+        if (dessus(173, 154, 195, 16)) {
+            List<Component> bulle = new ArrayList<>();
+            for (Etat2Payload.Depot x : d.depots()) bulle.add(t("depose_par", x.nom(), x.objets()));
+            g.setTooltipForNextFrame(font, bulle, Optional.empty(), sx, sy);
+        }
+        return 2;
     }
 
     private void deuxRobots(int x, int y, int l, int h, int ecart) {
@@ -578,7 +628,7 @@ public class StationScreen extends SEScreen<StationMenu> {
             r(x, y, l, colonnes ? 34 : 25, NUIT);
             visage(x + 2, y + 2, v == null ? "neutre" : v.visage(), 3 * k);
             boolean travaille = v != null && e.phase() == Phase.IMPRESSION;
-            String fait = e.phase() != Phase.IMPRESSION ? "probleme" : travaille && v.soude ? "soude" : travaille && v.visage().equals("vole") ? "vole" : "repos";
+            String fait = e.phase() != Phase.IMPRESSION ? "probleme" : travaille && v.soude ? mission() != null && mission().recycle() ? "demonte" : "soude" : travaille && v.visage().equals("vole") ? "vole" : "repos";
             texte(x + 36, y + (colonnes ? 7 : 4), Component.literal(e.robots().get(k).nom()), TEXTE, l - 40);
             texte(x + 36, y + (colonnes ? 18 : 14), t("fait." + fait), TEXTE2, l - 40);
         }
@@ -603,6 +653,192 @@ public class StationScreen extends SEScreen<StationMenu> {
         if (l.isEmpty()) centre(271, 80, t("file.vide"), TEXTE2, 190);
         if (l.size() < 5) centre(271, 157, t("file.tour"), TEXTE2, 194);
         bouton(177, 170, 188, 18, t("file.ajouter"), l.size() < Regles.FILE_MAX ? Style.NORMAL : Style.ETEINT, () -> allerA(Page.PLANS));
+    }
+
+    // ================= vaisseaux : réparer, recycler =================
+    private Etat2Payload.@Nullable EnCours mission() {
+        return menu.etat2 == null ? null : menu.etat2.mission().orElse(null);
+    }
+
+    private static Component nomVaisseau(String nom) {
+        return nom.isBlank() ? t("vx.sans_nom") : Component.literal(nom);
+    }
+
+    private static final Set<String> RAISONS = Set.of("module", "vaisseau_absent", "vaisseau_autre", "vaisseau_loin", "vaisseau_bouge", "amarre", "occupe", "a_change", "rien_a_reparer", "abime", "sans_appui",
+        "dans_le_sol", "protege", "illisible", "eteinte", "sans_robot", "materiaux", "en_cours", "vaisseau", "deplacee", "agrandi", "vider_avant");
+
+    /** La station garde aussi ce qui cloche avec le plan affiché : sans rapport avec les vaisseaux. */
+    private static @Nullable Component raisonVaisseau(EtatPayload e) {
+        return e.raison().filter(r -> r.getContents() instanceof TranslatableContents c && (c.getKey().endsWith(".memorise") || RAISONS.contains(c.getKey().substring(c.getKey().lastIndexOf('.') + 1)))).orElse(null);
+    }
+
+    private void fermerExamen() {
+        if (menu.etat2 != null && menu.etat2.examen().isPresent()) agir2(Action2Payload.FERMER, "", 0);
+        sur = false;
+        defileMateriaux = 0;
+    }
+
+    private void examiner(int quoi) {
+        sur = false;
+        defileMateriaux = 0;
+        if (vaisseau != null) agir2(Action2Payload.EXAMINER, vaisseau.toString(), quoi);
+    }
+
+    private void vaisseaux(EtatPayload e) {
+        Etat2Payload d = menu.etat2;
+        boolean repare = connu(Regles.REPARATION) && d.installe(Regles.REPARATION), recycle = connu(Regles.RECYCLAGE) && d.installe(Regles.RECYCLAGE);
+        if (!repare && !recycle) {
+            cadre(8, 26, 364, 168, FOND, TRAIT);
+            entete(10, 28, 360, t("vx.titre"), TEXTE);
+            boolean ancien = !connu(Regles.REPARATION);
+            for (int k = 0; k < 2; k++) {
+                String m = k == 0 ? Regles.REPARATION : Regles.RECYCLAGE;
+                int n = 3 + k, x = 16 + k * 178;
+                cadre(x, 48, 170, 138, NUIT, TRAIT);
+                image("mini_" + m, x + 37, 54, 96, 60, 96, 60);
+                centre(x + 85, 118, t("am." + m), CYAN2, 160);
+                g.textWithWordWrap(font, t(ancien ? "am.serveur.aide" : "vx." + m), leftPos + x + 8, topPos + 130, 156, TEXTE2, false);
+                if (!ancien) bouton(x + 8, 164, 154, 17, t("vx.debloquer"), Style.FORT, () -> { allerA(Page.AMELIORATIONS); amelioration = n; });
+            }
+            pied("neutre", t("dit.vaisseaux"), t(ancien ? "am.serveur" : "dit.vaisseaux.2"), TEXTE, 322);
+            return;
+        }
+        if (lance && d.mission().isPresent()) { allerA(Page.IMPRESSION); return; }
+        List<Etat2Payload.Vaisseau> l = d.vaisseaux();
+        defileVaisseaux = Math.clamp(defileVaisseaux, 0, Math.max(0, l.size() - PLANS_VUS));
+        Etat2Payload.Vaisseau v = l.stream().filter(a -> a.id().equals(vaisseau)).findFirst().orElse(l.isEmpty() ? null : l.getFirst());
+        vaisseau = v == null ? null : v.id();
+        for (int k = 0; k < PLANS_VUS && k + defileVaisseaux < l.size(); k++) {
+            Etat2Payload.Vaisseau a = l.get(k + defileVaisseaux);
+            int y = 26 + k * 34;
+            boolean ici = a == v;
+            cadre(8, y, 128, 32, ici ? CHOISI : dessus(8, y, 128, 32) ? COQUE2 : FOND, ici ? CYAN : TRAIT);
+            if (ici) r(8, y + 2, 3, 28, ORANGE);
+            texte(15, y + 4, nomVaisseau(a.nom()), TEXTE, 116);
+            texte(15, y + 13, t("vx.blocs", a.blocs(), a.distance()), 0xFF6D83AD, 116);
+            texte(15, y + 22, a.aRefaire() < 0 ? t("vx.inconnu") : a.aRefaire() == 0 ? t("vx.bon_etat") : t("vx.a_refaire", a.aRefaire()), a.aRefaire() < 0 ? TEXTE2 : a.aRefaire() == 0 ? MENTHE : ORANGE2, 116);
+            if (!ici) zone(8, y, 128, 32, () -> { fermerExamen(); vaisseau = a.id(); });
+        }
+        barreDefilement(138, 26, 168, defileVaisseaux, PLANS_VUS, l.size());
+        cadre(144, 26, 228, 168, FOND, TRAIT);
+        if (v == null) {
+            cadre(8, 26, 128, 168, NUIT, TRAIT);
+            centre(72, 106, t("vx.aucun"), PALE, 120);
+            g.textWithWordWrap(font, t("vx.aucun.aide"), leftPos + 156, topPos + 90, 204, TEXTE2, false);
+            pied("neutre", t("dit.vaisseaux"), t("dit.vaisseaux.2"), TEXTE, 322);
+            return;
+        }
+        Etat2Payload.Examine x = d.examen().filter(a -> a.id().equals(v.id())).orElse(null);
+        if (x == null) choixVaisseau(e, v, repare, recycle);
+        else if (x.recycle()) recyclage(e, x);
+        else reparation(e, x);
+    }
+
+    private void choixVaisseau(EtatPayload e, Etat2Payload.Vaisseau v, boolean repare, boolean recycle) {
+        entete(146, 28, 224, nomVaisseau(v.nom()), TEXTE);
+        boolean libre = !enCours(e);
+        for (int k = 0; k < 2; k++) {
+            boolean la = k == 0 ? repare : recycle;
+            String m = k == 0 ? Regles.REPARATION : Regles.RECYCLAGE;
+            int n = 3 + k, quoi = k == 0 ? Action2Payload.REPARER : Action2Payload.RECYCLER, y = 45 + k * 74;
+            cadre(149, y, 218, 71, NUIT, TRAIT);
+            image("mini_" + m, 154, y + 6, 32, 20, 96, 60);
+            texte(192, y + 6, t("am." + m), CYAN2, 170);
+            texte(192, y + 17, k == 1 ? t("vx.recyclage.court") : v.aRefaire() < 0 ? t("vx.inconnu") : v.aRefaire() == 0 ? t("vx.bon_etat") : t("vx.a_refaire", v.aRefaire()), k == 0 && v.aRefaire() > 0 ? ORANGE2 : TEXTE2, 170);
+            texte(155, y + 32, t("vx." + m + ".note"), TEXTE2, 208);
+            if (!la) bouton(155, y + 47, 206, 18, t("vx.debloquer"), Style.NORMAL, () -> { allerA(Page.AMELIORATIONS); amelioration = n; });
+            else bouton(155, y + 47, 206, 18, t(k == 0 ? "vx.examiner" : "vx.voir_recyclage"), libre ? k == 0 ? Style.FORT : Style.NORMAL : Style.ETEINT, () -> examiner(quoi));
+        }
+        if (!libre) pied("concentre", t("dit.travail"), t("refus.en_cours"), ORANGE2, 322);
+        else Optional.ofNullable(raisonVaisseau(e)).ifPresentOrElse(r -> pied("neutre", t("dit.vaisseaux"), r, TEXTE, 322), () -> pied("neutre", t("dit.vaisseaux"), t("dit.vaisseaux.3"), TEXTE, 322));
+    }
+
+    /** Pièces demandées (réparation) ou rendues (recyclage). */
+    private void lignes(List<EtatPayload.Ligne> toutes, int y0, int vues, boolean rendues) {
+        boolean gratuit = gratuit(menu.etat);
+        List<EtatPayload.Ligne> l = new ArrayList<>(toutes);
+        if (!rendues) l.sort(Comparator.comparing(a -> a.dispo() >= a.besoin()));
+        defileMateriaux = Math.clamp(defileMateriaux, 0, Math.max(0, l.size() - vues));
+        for (int k = 0; k < vues && k + defileMateriaux < l.size(); k++) {
+            EtatPayload.Ligne m = l.get(k + defileMateriaux);
+            int y = y0 + k * 18;
+            boolean non = !rendues && m.dispo() < m.besoin() && !minecraft.player.hasInfiniteMaterials();
+            r(147, y, 219, 17, non ? 0xFF3C1420 : NUIT);
+            ItemStack pile = new ItemStack(m.item());
+            objet(pile, 151, y, 1);
+            Component n = rendues ? Component.literal("+ " + m.besoin()) : quantite(m, gratuit);
+            texte(171, y + 5, pile.getHoverName(), non ? 0xFFFFB0A6 : TEXTE, 186 - font.width(n));
+            droite(362, y + 5, n, non ? 0xFFFF7568 : MENTHE);
+        }
+        barreDefilement(367, y0, vues * 18, defileMateriaux, vues, l.size());
+    }
+
+    private void refuse(Etat2Payload.Examine x) {
+        g.textWithWordWrap(font, x.refus().orElseThrow(), leftPos + 154, topPos + 48, 208, ROUGE2, false);
+    }
+
+    private void reparation(EtatPayload e, Etat2Payload.Examine x) {
+        entete(146, 28, 224, t("vx.reparer_nom", nomVaisseau(x.nom())), TEXTE);
+        Runnable memoriser = () -> agir2(Action2Payload.MEMORISER, x.id().toString(), 0);
+        if (x.refus().isPresent()) {
+            refuse(x);
+            g.textWithWordWrap(font, t("vx.memoriser.aide"), leftPos + 154, topPos + 88, 208, TEXTE2, false);
+            bouton(149, 150, 218, 18, t("vx.memoriser"), Style.NORMAL, memoriser);
+            bouton(149, 171, 218, 18, e.plan().map(p -> t("vx.comparer", p.nom())).orElse(t("vx.comparer.aucun")), e.plan().isPresent() ? Style.NORMAL : Style.ETEINT, () -> examiner(Action2Payload.REPARER_PLAN));
+            pied("surpris", t("dit.inconnu"), Optional.ofNullable(raisonVaisseau(e)).orElse(t("dit.inconnu.2")), ORANGE2, 222);
+            bouton(272, 204, 100, 20, t("retour"), Style.NORMAL, this::fermerExamen);
+            return;
+        }
+        texte(150, 44, t("vx.source." + x.source(), x.reference()), TEXTE2, 216);
+        int[] n = {x.manquants(), x.abimes(), x.modifies(), x.ajoutes()};
+        String[] mots = {"manquants", "abimes", "modifies", "ajoutes"};
+        for (int k = 0; k < 4; k++) {
+            r(147 + k * 56, 55, 54, 26, NUIT);
+            centre(174 + k * 56, 58, Component.literal(String.valueOf(n[k])), n[k] == 0 ? PALE : k < 2 ? ORANGE2 : CYAN2, 52);
+            centre(174 + k * 56, 69, t("vx." + mots[k]), TEXTE2, 52);
+            if (dessus(147 + k * 56, 55, 54, 26)) g.setTooltipForNextFrame(font, font.split(t("vx." + mots[k] + ".aide"), 200), sx, sy);
+        }
+        boolean rien = x.manquants() + x.abimes() == 0, assez = assez(x.lignes());
+        if (rien) {
+            centre(258, 104, t(x.isoles() > 0 ? "vx.isoles" : "vx.rien"), x.isoles() > 0 ? ORANGE2 : MENTHE, 216);
+        } else {
+            lignes(x.lignes(), 84, LIGNES_VUES - (x.isoles() > 0 ? 1 : 0), false);
+            if (x.isoles() > 0) texte(150, 162, t("vx.isoles_n", x.isoles()), ORANGE2, 216);
+        }
+        bouton(149, 175, 218, 17, t("vx.memoriser"), x.abimes() == 0 ? Style.NORMAL : Style.ETEINT, memoriser);
+        if (dessus(149, 175, 218, 17)) g.setTooltipForNextFrame(font, font.split(t("vx.memoriser.aide"), 200), sx, sy);
+        Component raison = raisonVaisseau(e);
+        if (rien) pied("content", t("dit.bon_etat"), raison != null ? raison : t("dit.bon_etat.2"), MENTHE, 222);
+        else if (raison != null) pied("colere", t("dit.refus"), raison, ROUGE2, 154);
+        else if (!assez) pied("triste", t("dit.manque"), t("dit.manque.2"), ROUGE2, 154);
+        else pied("content", t("dit.reparer"), t(gratuit(e) ? "gratuit" : "dit.reparer.2"), MENTHE, 154);
+        if (rien) { bouton(272, 204, 100, 20, t("retour"), Style.NORMAL, this::fermerExamen); return; }
+        bouton(200, 204, 56, 20, t("retour"), Style.NORMAL, this::fermerExamen);
+        bouton(260, 204, 112, 20, t("vx.reparer", x.manquants() + x.abimes()), assez ? Style.FORT : Style.ROUGE, () -> { lance = true; agir2(Action2Payload.LANCER, x.id().toString(), x.marque()); });
+    }
+
+    private void recyclage(EtatPayload e, Etat2Payload.Examine x) {
+        entete(146, 28, 224, t("vx.recycler_nom", nomVaisseau(x.nom())), TEXTE);
+        if (x.refus().isPresent()) {
+            refuse(x);
+            pied("triste", t("dit.pause.recyclage"), t("dit.rien_touche"), ROUGE2, 222);
+            bouton(272, 204, 100, 20, t("retour"), Style.NORMAL, this::fermerExamen);
+            return;
+        }
+        texte(150, 44, t("vx.rendu"), TEXTE2, 216);
+        lignes(x.lignes(), 55, 6, true);
+        List<net.minecraft.util.FormattedCharSequence> note = font.split(t("vx.recyclage.perdu"), 214);
+        for (int i = 0; i < Math.min(2, note.size()); i++) g.text(font, note.get(i), leftPos + 150, topPos + 169 + 10 * i, ORANGE2, true);
+        Component raison = raisonVaisseau(e);
+        if (raison != null) pied("colere", t("dit.refus"), raison, ROUGE2, 154);
+        else pied(sur ? "surpris" : "neutre", t(sur ? "dit.recycler.sur" : "dit.recycler"), t(sur ? "dit.recycler.sur.2" : "dit.recycler.2", x.blocs()), sur ? ROUGE2 : TEXTE, 154);
+        bouton(200, 204, 56, 20, t("retour"), Style.NORMAL, this::fermerExamen);
+        bouton(260, 204, 112, 20, t(sur ? "vx.recycler.oui" : "vx.recycler"), sur ? Style.FORT : Style.NORMAL, () -> {
+            if (!sur) { sur = true; return; }
+            sur = false;
+            lance = true;
+            agir2(Action2Payload.LANCER, x.id().toString(), x.marque());
+        });
     }
 
     // ================= améliorations =================
@@ -635,8 +871,8 @@ public class StationScreen extends SEScreen<StationMenu> {
             r(197, y + 4, 34, 22, VIDE);
             image("mini_" + (k == 0 ? "boulon" : MODULES[k]), 198, y + 5, 32, 20, 96, 60);
             texte(238, y + 6, t("am." + MODULES[k]), TEXTE, 116);
-            Component etat = k == 0 ? Component.literal(e.robots().size() + " / " + Regles.ROBOTS_MAX) : k == 1 ? t("am.niveau", e.coffres(), Regles.COFFRES_MAX) : t("am.bientot");
-            texte(238, y + 17, etat, k < 2 ? CYAN2 : PALE, 116);
+            Component etat = k == 0 ? Component.literal(e.robots().size() + " / " + Regles.ROBOTS_MAX) : k == 1 ? t("am.niveau", e.coffres(), Regles.COFFRES_MAX) : etatModule(MODULES[k]);
+            texte(238, y + 17, etat, k < 2 ? CYAN2 : !connu(MODULES[k]) ? PALE : menu.etat2.installe(MODULES[k]) ? MENTHE : ORANGE2, 116);
             for (int i = 0; i < 5; i++) r(360 + i, y + 11 + i, 1, 9 - 2 * i, TEXTE2);
             zone(191, y, 178, 30, () -> amelioration = n);
         }
@@ -647,17 +883,47 @@ public class StationScreen extends SEScreen<StationMenu> {
             bouton(14, 172, 80, 18, t("tes_robots"), e.robots().isEmpty() ? Style.ETEINT : Style.NORMAL, () -> vue = Vue.ROBOTS);
             bouton(98, 172, 80, 18, t("fabriquer", ""), e.prixRobot().isEmpty() ? Style.ETEINT : Style.FORT, () -> { versFabriquer(); });
         } else if (amelioration == 1) {
+            if (menu.etat2 != null) droite(178, 126, menu.etat2.relies() > 0 ? t("tubes", menu.etat2.relies()) : t("tubes.aucun"), menu.etat2.relies() > 0 ? MENTHE : PALE);
             if (e.coffres() == 0) texte(15, 139, t("am.coffre.aide"), TEXTE2, 164);
             for (int i = 0; i < e.coffres(); i++) { int n = i; bouton(14 + i * 56, 137, 52, 14, t("ouvrir", i + 1), Style.NORMAL, () -> agir(Geste.COFFRE, n, 0, 0)); }
             prix(e.prixCoffre(), 15, 155, 55, 3);
             if (e.prixCoffre().isEmpty()) centre(96, 158, t("am.complet"), MENTHE, 164);
             else bouton(14, 172, 164, 18, t("ajouter_coffre"), assez(e.prixCoffre()) ? Style.FORT : Style.ROUGE, () -> agir(Geste.AMELIORER_COFFRE, 0, 0, 0));
-        } else {
-            texte(15, 139, t("am.bientot.aide"), TEXTE2, 164);
-            bouton(14, 172, 164, 18, t("am.bientot"), Style.ETEINT, () -> {});
-        }
-        pied("fier", t(e.robots().size() >= Regles.ROBOTS_MAX ? "dit.complet" : "dit.amel"), e.raison().orElse(t("dit.amel.2")), JAUNE, 222);
+        } else module(MODULES[amelioration]);
+        boolean nouveau = amelioration > 1 && connu(MODULES[amelioration]);
+        pied("fier", t(nouveau ? "dit." + MODULES[amelioration] : e.robots().size() >= Regles.ROBOTS_MAX ? "dit.complet" : "dit.amel"), e.raison().orElse(t(nouveau ? "dit.module" : "dit.amel.2")), JAUNE, 222);
         bouton(272, 204, 100, 20, t("mes_robots"), Style.NORMAL, () -> vue = Vue.ROBOTS);
+    }
+
+    /** Faux : le serveur a une version d'avant ce module. */
+    private boolean connu(String module) {
+        return menu.etat2 != null && menu.etat2.modules().stream().anyMatch(m -> m.nom().equals(module));
+    }
+
+    private Component etatModule(String module) {
+        return t(!connu(module) ? "am.serveur" : menu.etat2.installe(module) ? "am.installe" : "am.a_debloquer");
+    }
+
+    private void module(String m) {
+        if (!connu(m)) {
+            g.textWithWordWrap(font, t("am.serveur.aide"), leftPos + 15, topPos + 141, 164, TEXTE2, false);
+            return;
+        }
+        texte(15, 139, t("am." + m + ".aide"), TEXTE2, 164);
+        if (!menu.etat2.installe(m)) {
+            List<EtatPayload.Ligne> prix = menu.etat2.prix(m);
+            prix(prix, 15, 154, 55, 3);
+            bouton(14, 172, 164, 18, t("am.fabriquer"), assez(prix) ? Style.FORT : Style.ROUGE, () -> agir2(Action2Payload.MODULE, m, 0));
+            return;
+        }
+        if (!m.equals(Regles.BATTERIE)) bouton(14, 172, 164, 18, t("vx.voir"), Style.NORMAL, () -> allerA(Page.VAISSEAUX));
+        else {
+            int c = Math.clamp(menu.etat2.charge(), 0, 1000);
+            r(15, 154, 162, 14, ENCRE);
+            r(16, 155, 160, 12, VIDE);
+            for (int i = 0; i < (c * 20 + 999) / 1000; i++) r(17 + i * 8, 156, 7, 10, i % 2 == 0 ? ORANGE : ORANGE2);
+            texte(15, 176, t(c == 0 ? "am.batterie.vide" : "am.batterie.charge", (c + 9) / 10), c == 0 ? TEXTE2 : MENTHE, 164);
+        }
     }
 
     private void champNom(int x, int y, int l) {
@@ -741,6 +1007,7 @@ public class StationScreen extends SEScreen<StationMenu> {
         int pas = -(int) Math.signum(dy);
         if (page == Page.PLANS) defilePlans += pas;
         else if (page == Page.IMPRESSION) defileMateriaux += pas;
+        else if (page == Page.VAISSEAUX) { if (x < leftPos + 140) defileVaisseaux += pas; else defileMateriaux += pas; }
         else return super.mouseScrolled(x, y, dx, dy);
         return true;
     }

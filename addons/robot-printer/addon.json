@@ -4,7 +4,7 @@
   "jar": "sc-robot-printer",
   "categorie": "Construction",
   "cote": "client-serveur",
-  "resume": "Une station et ses robots construisent ton plan bloc par bloc, avec les matériaux que tu donnes, puis assemblent le vaisseau.",
+  "resume": "Une station et ses robots construisent ton plan bloc par bloc avec tes matériaux, puis assemblent le vaisseau. Améliorés, ils le réparent et le recyclent.",
   "dependances": [
     "SpaceCraft 0.3.0",
     "Fabric API"
@@ -14,23 +14,23 @@
   "captures": [
     {
       "fichier": "1-soudure.webp",
-      "legende": "Deux robots soudent un petit vaisseau, l'hologramme montre ce qui reste à construire"
+      "legende": "Les robots soudent un petit vaisseau, l'hologramme montre ce qui reste à construire"
     },
     {
       "fichier": "2-station.webp",
-      "legende": "La station et ses six robots, Boulon et Costaud"
+      "legende": "La station, trois robots Boulon et ses trois modules (batterie, réparation, recyclage)"
     },
     {
       "fichier": "3-materiaux.webp",
-      "legende": "Le plan choisi et ses matériaux (en créatif : tout est gratuit)"
+      "legende": "Le plan choisi et ses matériaux : en rouge, ce qui manque encore"
     },
     {
       "fichier": "4-ameliorations.webp",
-      "legende": "Les améliorations : robots et coffre ; batterie, réparation et recyclage arrivent plus tard"
+      "legende": "Les améliorations : robots, coffre, batterie, réparation et recyclage, avec leur prix"
     },
     {
       "fichier": "5-chantier-x-wing.webp",
-      "legende": "Six robots sur un X-wing de 1 304 blocs"
+      "legende": "Trois robots sur un X-wing de 1 299 blocs"
     },
     {
       "fichier": "6-vaisseau-fini.webp",

@@ -210,6 +210,49 @@ public final class Chantier {
         return new Bon(new Chantier(plan, tr, boite, List.copyOf(unites), List.copyOf(finitions), rang));
     }
 
+    /**
+     * Un plan posé dans le repère d'un vaisseau, pour le comparer et le réparer. Ce qui ne sait pas se refaire (bloc sans objet, case orpheline) est
+     * ignoré, jamais bloquant ; aucun ordre.
+     */
+    static Chantier abord(BlueprintData plan, BlueprintTransform tr) {
+        Long2ObjectOpenHashMap<BlockState> etats = new Long2ObjectOpenHashMap<>(plan.blockCount());
+        plan.forEachBlock((x, y, z, s) -> {
+            BlockState t = plan.rotateState(s, tr.rotation());
+            if (t == null) return;
+            t = ShipAssembler.withoutFluid(t);
+            if (ConstructionDefinitions.get(t) != null ? !ConstructionDefinitions.isHidden(t.getBlock()) : minecraft(t)) etats.put(tr.toGrid(x, y, z).asLong(), t);
+        });
+        List<Unite> unites = new ArrayList<>(etats.size());
+        suite:
+        for (var e : etats.long2ObjectEntrySet()) {
+            BlockState s = e.getValue();
+            if (MultiCellBlock.isSecondary(s)) continue;
+            BlockPos p = BlockPos.of(e.getLongKey());
+            List<MultiCellBlock.Cell> autres = MultiCellBlock.secondaries(s, p);
+            long[] cases = new long[1 + autres.size()];
+            cases[0] = e.getLongKey();
+            for (int i = 0; i < autres.size(); i++) {
+                cases[i + 1] = autres.get(i).pos().asLong();
+                BlockState la = etats.get(cases[i + 1]);
+                if (la == null || la.getBlock() != s.getBlock()) continue suite;
+            }
+            unites.add(new Unite(p, s, ConstructionDefinitions.get(s), cases));
+        }
+        return new Chantier(plan, tr, tr.toGrid(plan.bounds()), unites, List.of(), rangs(unites));
+    }
+
+    /** Le même plan à la même place, réduit à ces unités, dans cet ordre. */
+    Chantier avec(List<Unite> choix) {
+        return new Chantier(plan, transform, boite, List.copyOf(choix), List.of(), rangs(choix));
+    }
+
+    private static Long2IntOpenHashMap rangs(List<Unite> unites) {
+        Long2IntOpenHashMap rang = new Long2IntOpenHashMap();
+        rang.defaultReturnValue(-1);
+        for (int i = 0; i < unites.size(); i++) for (long c : unites.get(i).cases) rang.put(c, i);
+        return rang;
+    }
+
     private static double[] cle(Unite u, int i, double cx, double cz) {
         double dx = u.pos.getX() - cx, dz = u.pos.getZ() - cz;
         return new double[] {u.pos.getY(), dx * dx + dz * dz, i};

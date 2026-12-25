@@ -1,5 +1,6 @@
 package fr.scaddons.robotprinter.client;
 
+import fr.scaddons.robotprinter.Etat2Payload;
 import fr.scaddons.robotprinter.EtatPayload;
 import fr.scaddons.robotprinter.RobotPrinterMod;
 import fr.scaddons.robotprinter.StationMenu;
@@ -23,6 +24,9 @@ public final class RobotPrinterClient implements ClientModInitializer {
             if (!(c.player().containerMenu instanceof StationMenu m) || m.containerId != p.menu()) return;
             m.etat = p;
             ListeCourses.suivre(p);
+        });
+        ClientPlayNetworking.registerGlobalReceiver(Etat2Payload.TYPE, (p, c) -> {
+            if (c.player().containerMenu instanceof StationMenu m && m.containerId == p.menu()) m.etat2 = p;
         });
     }
 }

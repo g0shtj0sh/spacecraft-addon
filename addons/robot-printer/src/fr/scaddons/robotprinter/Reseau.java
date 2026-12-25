@@ -45,6 +45,9 @@ final class Reseau {
             StationMenu m = menu(c.player(), p.menu());
             if (m != null && !tropVite(DERNIER_LOURD, c.player(), ENTRE_GESTES_LOURDS)) m.station().nommer(p.numero(), p.nom());
         });
+        PayloadTypeRegistry.clientboundPlay().register(Etat2Payload.TYPE, Etat2Payload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(Action2Payload.TYPE, Action2Payload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(Action2Payload.TYPE, (p, c) -> geste2(c.player(), p));
         ServerPlayNetworking.registerGlobalReceiver(PlanPayload.TYPE, (p, c) -> plan(c.player(), p));
         ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> {
             DERNIER_PLAN.remove(h.player.getUUID());
@@ -77,7 +80,7 @@ final class Reseau {
             case DECALER -> { s.deplacer(p.a(), p.b(), p.c()); yield null; }
             case TOURNER -> { s.tourner(p.a()); yield null; }
             case IMPRIMER -> s.imprimer(joueur);
-            case ANNULER -> { s.annuler(joueur); yield null; }
+            case ANNULER -> s.annuler(joueur);
             case REPRENDRE -> s.reprendre(joueur);
             case RECUPERER -> { s.recuperer(joueur); yield null; }
             case AMELIORER_ROBOT -> s.ameliorer(joueur, Robot.Type.de(p.a()));
@@ -87,6 +90,29 @@ final class Reseau {
             case COFFRE -> { menu.ouvrirCoffre(joueur, p.a()); yield null; }
         };
         menu.dire(refus);
+    }
+
+    private static void geste2(ServerPlayer joueur, Action2Payload p) {
+        StationMenu menu = menu(joueur, p.menu());
+        if (menu == null || tropVite(DERNIER_LOURD, joueur, ENTRE_GESTES_LOURDS)) return;
+        StationBlockEntity s = menu.station();
+        switch (p.geste()) {
+            case Action2Payload.MODULE -> menu.dire(s.fabriquerModule(joueur, p.cible()));
+            case Action2Payload.DEPOSER -> menu.dire(s.deposer(joueur));
+            case Action2Payload.EXAMINER -> menu.examiner(joueur, id(p.cible()), p.a());
+            case Action2Payload.LANCER -> menu.lancer(joueur, id(p.cible()), p.a());
+            case Action2Payload.MEMORISER -> menu.memoriser(joueur, id(p.cible()));
+            case Action2Payload.FERMER -> menu.oublierExamen();
+            default -> {}
+        }
+    }
+
+    private static UUID id(String s) {
+        try {
+            return UUID.fromString(s);
+        } catch (IllegalArgumentException e) {
+            return new UUID(0, 0);
+        }
     }
 
     private static Component planObjet(ServerPlayer joueur, StationBlockEntity s, int case_, boolean file) {

@@ -22,8 +22,13 @@ public class StationMenu extends SEMenu {
     private final Player joueur;
     private int attente, versionVue = -1, finMessage;
     private @Nullable Component message;
+    private @Nullable Examen examen;
+    private List<Etat2Payload.Vaisseau> vaisseaux = List.of();
+    private int attenteVaisseaux;
     /** Côté client : dernier état reçu. */
     public @Nullable EtatPayload etat;
+    /** Côté client : null si le serveur a une version d'avant la 0.3.0. */
+    public @Nullable Etat2Payload etat2;
 
     public StationMenu(int id, Inventory inventaire) {
         this(id, inventaire, null);
@@ -59,23 +64,85 @@ public class StationMenu extends SEMenu {
         if (--attente > 0 && versionVue == station.version) return;
         attente = INTERVALLE;
         versionVue = station.version;
-        if (ServerPlayNetworking.canSend(j, EtatPayload.TYPE)) ServerPlayNetworking.send(j, etat(j));
+        Lot station = this.station.dispo(j, false);
+        if (ServerPlayNetworking.canSend(j, EtatPayload.TYPE)) ServerPlayNetworking.send(j, etat(j, station));
+        if (ServerPlayNetworking.canSend(j, Etat2Payload.TYPE)) ServerPlayNetworking.send(j, etat2(j, station));
     }
 
-    EtatPayload etat(ServerPlayer j) {
+    private static Lot somme(Lot a, Lot b) {
+        Lot l = a.copie();
+        l.ajouter(b);
+        return l;
+    }
+
+    /** achat : ce qu'il y a dans la station pour une amélioration, sans les dépôts, qui sont pour le plan. */
+    private Etat2Payload etat2(ServerPlayer j, Lot achat) {
+        StationBlockEntity s = station;
+        Lot dispo = somme(achat, StationBlockEntity.inventaire(j));
+        List<Etat2Payload.Module> modules = Regles.MODULES.stream()
+            .map(m -> new Etat2Payload.Module(m, s.installe(m) ? List.of() : EtatPayload.Ligne.de(Lot.de(Regles.prixModule(m)), dispo, achat))).toList();
+        return new Etat2Payload(containerId, s.charge() < 0 ? -1 : (int) Math.ceil(1000 * s.charge()), s.vite(), Tubes.relies(s, j).size(), modules, s.deposants(),
+            s.aDeposer(j, somme(achat, s.depose())).total(), vaisseaux(j), Optional.ofNullable(examen).map(e -> new Etat2Payload.Examine(e.vaisseau(), e.nom(), e.recycle(), e.source().ordinal(), e.refNom(),
+                e.releve() == null ? 0 : e.releve().manquants(), e.releve() == null ? 0 : e.releve().abimes(), e.releve() == null ? 0 : e.releve().modifies(), e.releve() == null ? 0 : e.releve().ajoutes(),
+                e.releve() == null ? 0 : e.releve().isoles(), e.blocs(), e.marque(), EtatPayload.Ligne.de(e.lot(), dispo, achat), Optional.ofNullable(e.refus()))),
+            Optional.ofNullable(s.mission()).map(m -> new Etat2Payload.EnCours(m.recycle(), m.nom)));
+    }
+
+    /** Relu toutes les 2 s, ou tout de suite après un geste sur un vaisseau. */
+    private List<Etat2Payload.Vaisseau> vaisseaux(ServerPlayer j) {
+        if (!station.installe(Regles.REPARATION) && !station.installe(Regles.RECYCLAGE)) return vaisseaux = List.of();
+        int t = j.level().getServer().getTickCount();
+        if (t < attenteVaisseaux) return vaisseaux;
+        attenteVaisseaux = t + 40;
+        return vaisseaux = station.vaisseauxDe(j).stream().limit(12).map(v -> new Etat2Payload.Vaisseau(v.getUUID(), Examen.nom(v), v.getStorage().blockCount(), (int) station.distance(v), aRefaire(v))).toList();
+    }
+
+    private static int aRefaire(com.spacecraft.ship.ShipEntity v) {
+        Reference r = Memoire.de(v);
+        return r == null || r.plan() == null || v.gridContext() == null ? -1 : Releve.de(v, v.gridContext(), Chantier.abord(r.plan(), r.transform())).aFaire();
+    }
+
+    // ================= réparer, recycler =================
+    void examiner(ServerPlayer j, java.util.UUID vaisseau, long quoi) {
+        examen = station.examiner(j, vaisseau, quoi == Action2Payload.RECYCLER, quoi == Action2Payload.REPARER_PLAN);
+        dire(null);
+    }
+
+    /** Rien ne part sans l'examen que ce joueur a sous les yeux. */
+    void lancer(ServerPlayer j, java.util.UUID vaisseau, long marque) {
+        if (examen == null || examen.refus() != null || !examen.vaisseau().equals(vaisseau) || examen.marque() != marque) return;
+        Component non = station.lancer(j, examen);
+        examen = non == null ? null : station.examiner(j, vaisseau, examen.recycle(), examen.source() == Examen.Source.PLAN);
+        attenteVaisseaux = 0;
+        dire(non);
+    }
+
+    void memoriser(ServerPlayer j, java.util.UUID vaisseau) {
+        examen = null;
+        attenteVaisseaux = 0;
+        dire(station.memoriser(j, vaisseau));
+    }
+
+    void oublierExamen() {
+        examen = null;
+        attente = 0;
+    }
+
+    private EtatPayload etat(ServerPlayer j, Lot achat) {
         StationBlockEntity s = station;
         Chantier c = s.chantier();
-        Lot dispo = s.dispo(j).lot(), station = s.dispo(null).lot(), cout = c == null ? new Lot() : s.actif() ? s.sequestre() : c.cout();
+        Lot sac = StationBlockEntity.inventaire(j), station = somme(achat, s.depose()), dispo = somme(station, sac), dispoAchat = somme(achat, sac), cout = c == null ? new Lot() : s.actif() ? s.sequestre() : c.cout();
+        Lot rendu = s.aRendre(j);
         Optional<EtatPayload.Plan> plan = Optional.empty();
         if (s.plan() != null) {
             Vec3i t = Chantier.taille(s.plan(), s.quarts());
             plan = Optional.of(new EtatPayload.Plan(s.plan().id(), s.plan().name(), s.plan().blockCount(), t, s.quarts(), s.decalage()));
         }
         return new EtatPayload(containerId, s.phase(), Optional.ofNullable(message != null ? message : s.raison()), s.equipe(), s.coffres(), plan,
-            s.faits(), c == null ? 0 : c.unites.size(), EtatPayload.Ligne.de(cout, dispo, station),
-            s.robots() >= Regles.ROBOTS_MAX ? List.of() : EtatPayload.Ligne.de(Lot.de(Regles.prixRobot(s.robots() + 1)), dispo, station),
-            s.coffres() >= Regles.COFFRES_MAX ? List.of() : EtatPayload.Ligne.de(Lot.de(Regles.prixCoffre(s.coffres() + 1)), dispo, station),
-            EtatPayload.Ligne.de(s.reserve(), s.reserve(), s.reserve()), s.attente(station));
+            s.faits(), s.total(), EtatPayload.Ligne.de(cout, dispo, station),
+            s.robots() >= Regles.ROBOTS_MAX ? List.of() : EtatPayload.Ligne.de(Lot.de(Regles.prixRobot(s.robots() + 1)), dispoAchat, achat),
+            s.coffres() >= Regles.COFFRES_MAX ? List.of() : EtatPayload.Ligne.de(Lot.de(Regles.prixCoffre(s.coffres() + 1)), dispoAchat, achat),
+            EtatPayload.Ligne.de(rendu, rendu, rendu), s.attente(achat));
     }
 
     void ouvrirCoffre(ServerPlayer j, int numero) {

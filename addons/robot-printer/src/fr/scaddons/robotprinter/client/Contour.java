@@ -2,8 +2,10 @@ package fr.scaddons.robotprinter.client;
 
 import com.spacecraft.client.projection.ClientProjections;
 import com.spacecraft.network.payload.ProjectionPayload;
+import com.spacecraft.ship.ShipEntity;
 import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.BitSet;
@@ -27,19 +29,62 @@ final class Contour {
     private final BoundingBox b;           // le plan, plus une case d'air tout autour
     private final int lx, ly, lz;
     /** Cases du plan et vides enfermés dedans. */
-    private final BitSet dedans = new BitSet();
+    private final BitSet dedans;
+    /** Cases tenues par un vrai vaisseau : ses blocs ne sont pas dans le monde. */
+    private final @Nullable BitSet coque;
+    private final int blocs;
 
     private Contour(Level monde, ClientProjections.Projection p) {
         this.monde = monde;
         plan = p.plan();
         transform = p.transform();
-        BoundingBox g = p.transform().toGrid(p.plan().bounds());
-        b = new BoundingBox(g.minX() - 1, g.minY() - 1, g.minZ() - 1, g.maxX() + 1, g.maxY() + 1, g.maxZ() + 1);
+        b = p.transform().toGrid(p.plan().bounds()).inflatedBy(1);
         lx = b.getXSpan();
         ly = b.getYSpan();
         lz = b.getZSpan();
+        coque = null;
+        blocs = 0;
         BitSet prevu = new BitSet();
         p.plan().forEachBlock((x, y, z, s) -> { BlockPos c = p.transform().toGrid(x, y, z); prevu.set(rang(c.getX(), c.getY(), c.getZ())); });
+        dedans = enferme(prevu);
+    }
+
+    /** Autour d'un vaisseau déjà là : réparation, recyclage. */
+    private Contour(Level monde, ShipEntity ship, Vec3 pose, List<BlockPos> cases) {
+        this.monde = monde;
+        plan = ship;
+        transform = pose;
+        blocs = ship.getStorage().blockCount();
+        b = BoundingBox.encapsulatingPositions(cases).orElseThrow().inflatedBy(1);
+        lx = b.getXSpan();
+        ly = b.getYSpan();
+        lz = b.getZSpan();
+        coque = new BitSet();
+        for (BlockPos c : cases) coque.set(rang(c.getX(), c.getY(), c.getZ()));
+        dedans = (long) lx * ly * lz > VOLUME_MAX ? (BitSet) coque.clone() : enferme(boucher(coque));
+    }
+
+    /** Une coque trouée reste une coque : un vide entouré d'au moins cinq côtés sur six est dans le vaisseau. */
+    private BitSet boucher(BitSet pleins) {
+        byte[] cotes = new byte[lx * ly * lz];
+        int[] n = {lx, ly, lz}, pas = {1, lx * lz, lx};
+        for (int axe = 0; axe < 3; axe++) {
+            int u = (axe + 1) % 3, v = (axe + 2) % 3;
+            for (int i = 0; i < n[u]; i++) for (int j = 0; j < n[v]; j++) for (int sens = 0; sens < 2; sens++) {
+                boolean vu = false;
+                for (int k = 0; k < n[axe]; k++) {
+                    int c = i * pas[u] + j * pas[v] + (sens == 0 ? k : n[axe] - 1 - k) * pas[axe];
+                    if (pleins.get(c)) vu = true;
+                    else if (vu) cotes[c]++;
+                }
+            }
+        }
+        BitSet l = (BitSet) pleins.clone();
+        for (int c = 0; c < cotes.length; c++) if (cotes[c] >= 5) l.set(c);
+        return l;
+    }
+
+    private BitSet enferme(BitSet prevu) {
         // ce que l'air du dessus n'atteint pas, sol et décor compris, est dedans
         BitSet dehors = new BitSet();
         ArrayDeque<int[]> file = new ArrayDeque<>();
@@ -59,8 +104,23 @@ final class Contour {
                 file.add(new int[] {x, y, z});
             }
         }
-        dedans.set(0, lx * ly * lz);
-        dedans.andNot(dehors);
+        BitSet l = new BitSet();
+        l.set(0, lx * ly * lz);
+        l.andNot(dehors);
+        return l;
+    }
+
+    /** Refait seulement si le vaisseau a bougé ou beaucoup changé : sinon les robots perdraient leur place à chaque bloc. */
+    static @Nullable Contour autour(Level monde, int vaisseau, @Nullable Contour avant) {
+        if (!(monde.getEntity(vaisseau) instanceof ShipEntity ship) || ship.getStorage().isEmpty()) return null;
+        Vec3 pose = ship.getTransform().toWorld(Vec3.ZERO);
+        int n = ship.getStorage().blockCount();
+        if (avant != null && avant.monde == monde && avant.plan == ship && pose.distanceToSqr((Vec3) avant.transform) < 0.25 && Math.abs(n - avant.blocs) <= Math.max(8, avant.blocs / 10)) return avant;
+        LongOpenHashSet cases = new LongOpenHashSet();
+        ship.getStorage().forEachBlock((x, y, z, s) -> {      // un vaisseau penché déborde sur les cases voisines
+            for (int k = 0; k < 8; k++) cases.add(BlockPos.containing(ship.getTransform().toWorld(new Vec3(x + ((k & 1) == 0 ? 0.1 : 0.9), y + ((k & 2) == 0 ? 0.1 : 0.9), z + ((k & 4) == 0 ? 0.1 : 0.9)))).asLong());
+        });
+        return new Contour(monde, ship, pose, cases.longStream().mapToObj(BlockPos::of).toList());
     }
 
     /** Le contour du plan montré pour cette station ; null sans hologramme (à bord, trop loin, plan pas encore reçu). */
@@ -86,6 +146,7 @@ final class Contour {
     }
 
     private boolean vide(int x, int y, int z) {
+        if (coque != null && dansBoite(x, y, z) && coque.get(rang(x, y, z))) return false;
         BlockPos p = new BlockPos(x, y, z);
         BlockState s = monde.getBlockState(p);
         return s.isAir() || s.getCollisionShape(monde, p).isEmpty();

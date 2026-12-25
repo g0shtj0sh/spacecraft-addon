@@ -66,7 +66,7 @@ final class Equipe {
         }
         BlockPos moi = station.getBlockPos();
         Contour ancien = contour;
-        contour = station.isHosted() ? null : Contour.de(monde, moi, contour);
+        contour = station.isHosted() ? null : station.vueVaisseau() >= 0 ? Contour.autour(monde, station.vueVaisseau(), contour) : Contour.de(monde, moi, contour);
         if (contour != ancien && contour != null) {      // l'hologramme vient d'arriver ou de bouger : chacun reprend sa place dehors
             recues = null;
             cibles = new long[0];

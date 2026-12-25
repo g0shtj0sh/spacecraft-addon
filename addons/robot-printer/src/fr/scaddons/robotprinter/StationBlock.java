@@ -7,6 +7,7 @@ import com.spacecraft.content.block.multicell.FootprintEntityBlock;
 import com.spacecraft.content.block.multicell.MultiCellSpec;
 import com.spacecraft.content.blockentity.VisualStateSync;
 import com.spacecraft.grid.GridContext;
+import com.spacecraft.grid.conveyor.ConveyorConnectable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -17,13 +18,14 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jspecify.annotations.Nullable;
 
 /** La station : 3 de large, 2 de haut, 2 de profond, façade au nord. Pose, soudure, meulage et plans viennent des blocs multi-cases de SpaceCraft. */
-public class StationBlock extends FootprintEntityBlock {
+public class StationBlock extends FootprintEntityBlock implements ConveyorConnectable {
     public static final MapCodec<StationBlock> CODEC = simpleCodec(StationBlock::new);
     /** « active » et « link » : noms que les plans de SpaceCraft tiennent pour passagers. Un autre nom ferait voir un conflit au projecteur. */
     public static final EnumProperty<Phase.Voyant> VOYANT = EnumProperty.create("active", Phase.Voyant.class);
     public static final EnumProperty<Phase.Coffre> COFFRE = EnumProperty.create("link", Phase.Coffre.class);
     static final MultiCellSpec PLAN = MultiCellSpec.box(3, 2, 2).upright().main(1, 0, 0)
         .visualCells(0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 1, 0, 1, 1, 0, 2, 1, 0, 0, 0, 1, 1, 0, 1, 2, 0, 1, 0, 1, 1, 1, 1, 1, 2, 1, 1)
+        .conveyorPort(0, 0, 1, Direction.SOUTH).conveyorPort(2, 0, 1, Direction.SOUTH)
         .allLightPassing().build();
 
     public StationBlock(Properties properties) {
