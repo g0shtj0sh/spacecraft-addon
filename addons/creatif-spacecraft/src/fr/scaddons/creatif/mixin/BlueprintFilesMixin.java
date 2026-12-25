@@ -14,13 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(BlueprintFiles.class)
 public abstract class BlueprintFilesMixin {
     @Inject(method = "encode", at = @At("RETURN"))
-    private static void creatif$ecrire(BlueprintData data, CallbackInfoReturnable<CompoundTag> cir) {
+    private static void creatif$ecrire(BlueprintData data, CallbackInfoReturnable<CompoundTag> cir) throws java.io.IOException {
         CompoundTag nous = Plans.versNbt(data);
         if (nous != null) cir.getReturnValue().put(Plans.CLE, nous);
     }
 
     @Inject(method = "decode", at = @At("RETURN"))
     private static void creatif$lire(CompoundTag tag, BlueprintSettings.Limits limits, CallbackInfoReturnable<BlueprintFiles.Read> cir) {
-        if (cir.getReturnValue() != null) Plans.relire(tag, cir.getReturnValue().data());
+        if (cir.getReturnValue() != null) Plans.relire(tag, cir.getReturnValue().data(), limits);
     }
 }

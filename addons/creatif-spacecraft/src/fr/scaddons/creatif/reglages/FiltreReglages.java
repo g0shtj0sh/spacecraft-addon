@@ -38,7 +38,8 @@ public final class FiltreReglages {
     public static final int SOURCE_MAX = 8000;
     /** Réglages qui AGISSENT avec les droits du propriétaire du bloc (actions, conditions, programmes). */
     static final Set<String> ACTIFS = Set.of("toolbar", "actions", "on_met", "on_cleared", "on_detect", "on_lost",
-        "button_0", "button_1", "button_2", "button_3", "targets", "source", "frequency", "target_players", "target_ships");
+        "button_0", "button_1", "button_2", "button_3", "targets", "source", "frequency", "target_players", "target_ships",
+        "persist", "stopped", "continuous", "anyone", "running", "remaining", "autopilot");
 
     /** Relit une valeur ; null = jetée. « ref » traduit l'identifiant d'un bloc visé, 0 = cible retirée. */
     private interface Lecteur {
@@ -93,6 +94,7 @@ public final class FiltreReglages {
         // pilote automatique : mode et vitesse. Jamais ses points (positions du monde de l'auteur), ni « engagé », ni sa cible
         PILOTE.put("mode", (t, r) -> t instanceof StringTag s && Set.of("one_way", "round_trip", "patrol").contains(s.value()) ? s : null);
         PILOTE.put("speed", FiltreReglages::reel);
+        PILOTE.put("route_mode", (t, r) -> t instanceof StringTag s && Set.of("one_way", "round_trip", "patrol").contains(s.value()) ? s : null);
         CHAMPS.put("autopilot", (t, r) -> enfant(t, PILOTE, r));
         // joints et roues : réglages seulement, ni position actuelle, ni lien, ni commande forcée
         for (String k : List.of("velocity", "target", "lower", "upper", "effort")) JOINT.put(k, FiltreReglages::reel);
@@ -104,6 +106,99 @@ public final class FiltreReglages {
         for (String k : List.of("invert_propulsion", "invert_steering", "propulsion", "steering", "brake", "handbrake")) ROUE.put(k, FiltreReglages::bool);
         CHAMPS.put("joint", (t, r) -> enfant(t, JOINT, r));
         CHAMPS.put("wheel", (t, r) -> enfant(t, ROUE, r));
+    }
+
+    // ---- partie privée (0.9.0) : remise seulement sur un plan prouvé comme venant du poseur (Confiance) ----
+
+    /** Ce qui agit seul ou parle du monde de l'auteur : mémoire et marche d'un programme, parcours, tir continu, droits du panneau, projecteur. */
+    private static final Map<String, Lecteur> ETATS = new HashMap<>();
+    /** Ce que contient le bloc : Blueprint créatif seulement, joueur en mode créatif. */
+    private static final Map<String, Lecteur> CONTENUS = new HashMap<>();
+    private static final Map<String, Lecteur> PARCOURS = new HashMap<>();
+    private static final Map<String, Lecteur> ROUE_FORCEE = new HashMap<>();
+    static final int MAX_OBJETS = 256, MAX_POINTS = 32, MAX_MEMOIRE = 256;
+
+    static {
+        ETATS.put("persist", FiltreReglages::memoire);
+        ETATS.put("stopped", FiltreReglages::bool); // écrit même à « non » : le programme tournait
+        ETATS.put("continuous", FiltreReglages::vrai);
+        ETATS.put("anyone", FiltreReglages::vrai);
+        ETATS.put("running", FiltreReglages::vrai);
+        ETATS.put("remaining", (t, r) -> t instanceof NumericTag n && n.intValue() > 0 ? IntTag.valueOf(n.intValue()) : null);
+        ETATS.put("yaw", FiltreReglages::reel);
+        ETATS.put("pitch", FiltreReglages::reel);
+        ETATS.put("blueprint", (t, r) -> t instanceof CompoundTag c ? c : null); // contrôlé à la pose, comme un fichier (PoseReglages)
+        ETATS.put("offset", (t, r) -> t instanceof IntArrayTag a && a.getAsIntArray().length == 3 ? a : null);
+        ETATS.put("rotation", FiltreReglages::entier);
+        PARCOURS.put("points", (t, r) -> t instanceof ListTag l && !l.isEmpty() && l.size() <= MAX_POINTS ? l : null);
+        PARCOURS.put("index", FiltreReglages::entier);
+        PARCOURS.put("direction", FiltreReglages::entier);
+        ETATS.put("autopilot", (t, r) -> t instanceof CompoundTag c && c.contains("points") ? enfant(t, PARCOURS, r) : null);
+
+        for (String k : List.of("propulsion_override", "steering_override")) ROUE_FORCEE.put(k, FiltreReglages::entier);
+        ETATS.put("wheel", (t, r) -> enfant(t, ROUE_FORCEE, r)); // commandes forcées : la roue tourne toute seule
+
+        CONTENUS.put("Items", (t, r) -> t instanceof ListTag l && !l.isEmpty() && l.size() <= MAX_OBJETS ? l : null);
+        CONTENUS.put("queue", (t, r) -> t instanceof ListTag l && !l.isEmpty() && l.size() <= MAX_OBJETS ? l : null);
+        CONTENUS.put("rounds", (t, r) -> quantite(t) == null ? null : entier(t, r));
+        CONTENUS.put("refine_fractions", (t, r) -> t instanceof CompoundTag c && !c.isEmpty() && c.size() <= MAX_OBJETS ? c : null);
+        for (String k : List.of("stored", "fuel", "litres", "ice_reserve", "oxygen", "hydrogen", "scan_charge", "assembly_progress", "refine_progress")) {
+            CONTENUS.put(k, (t, r) -> quantite(t));
+        }
+    }
+
+    public static CompoundTag etats(CompoundTag brut, LongUnaryOperator ref) {
+        return passer(brut, ETATS, ref);
+    }
+
+    public static CompoundTag contenus(CompoundTag brut) {
+        return passer(brut, CONTENUS, id -> 0L);
+    }
+
+    private static CompoundTag passer(CompoundTag brut, Map<String, Lecteur> champs, LongUnaryOperator ref) {
+        return enfant(brut, champs, ref) instanceof CompoundTag c ? c : new CompoundTag();
+    }
+
+    /** Tous les champs gardés, pour l'essai qui parcourt les blocs de SpaceCraft : « champ » ou « groupe.champ ». */
+    public static Set<String> champsGardes() {
+        Set<String> out = new java.util.TreeSet<>();
+        out.addAll(CHAMPS.keySet());
+        out.addAll(ETATS.keySet());
+        out.addAll(CONTENUS.keySet());
+        out.removeAll(Set.of("joint", "wheel", "autopilot"));
+        out.add("joint.value"); // dans le lien de la partie mobile (Tetes)
+        JOINT.keySet().forEach(k -> out.add("joint." + k));
+        ROUE.keySet().forEach(k -> out.add("wheel." + k));
+        ROUE_FORCEE.keySet().forEach(k -> out.add("wheel." + k));
+        PILOTE.keySet().forEach(k -> out.add("autopilot." + k));
+        PARCOURS.keySet().forEach(k -> out.add("autopilot." + k));
+        return out;
+    }
+
+    private static @Nullable Tag quantite(Tag t) {
+        return t instanceof NumericTag n && Double.isFinite(n.doubleValue()) && n.doubleValue() > 0 ? DoubleTag.valueOf(n.doubleValue()) : null;
+    }
+
+    /** Variables d'un programme ; une variable qui désigne un bloc est retraduite comme une action. */
+    private static @Nullable Tag memoire(Tag t, LongUnaryOperator ref) {
+        if (!(t instanceof ListTag l) || l.isEmpty() || l.size() > MAX_MEMOIRE) return null;
+        ListTag out = new ListTag();
+        for (Tag e : l) {
+            if (!(e instanceof CompoundTag c)) continue;
+            CompoundTag v = c.copy(); // { name, value: { type, ... } } ; { type: "ref", id, label } = un bloc
+            if (v.get("value") instanceof CompoundTag val && "ref".equals(val.getStringOr("type", ""))) {
+                long id = val.getLongOr("id", 0L), neuf = id == 0L ? 0L : ref.applyAsLong(id);
+                if (neuf != 0L) {
+                    val.putLong("id", neuf);
+                } else { // le bloc n'est pas dans le plan
+                    CompoundTag rien = new CompoundTag();
+                    rien.putString("type", "nil");
+                    v.put("value", rien);
+                }
+            }
+            out.add(v);
+        }
+        return out.isEmpty() ? null : out;
     }
 
     public static CompoundTag filtrer(CompoundTag brut, LongUnaryOperator ref) {

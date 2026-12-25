@@ -23,7 +23,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [SpaceCraft Camera](addons/spacecraft-camera) | client | une 4e vue à F5, libre autour du personnage ou du vaisseau, et une touche de zoom |
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **Fabric API** et **SpaceCraft 0.2.0**,
-sauf SpaceCraft Custom HUD 0.4.0 et plus, Creatif SpaceCraft 0.8.0, SpaceCraft Horizon 1.0.3 et Robot Printer : **SpaceCraft 0.3.0**.
+sauf SpaceCraft Custom HUD 0.4.0 et plus, Creatif SpaceCraft 0.8.0 et plus, SpaceCraft Horizon 1.0.3 et Robot Printer : **SpaceCraft 0.3.0**.
 SpaceCraft Camera est faite pour la 0.3.0 et marche aussi sans SpaceCraft.
 Chaque addon marche seul : rien d'autre à installer.
 

@@ -34,6 +34,30 @@ public abstract class ShipBlockStorageMixin implements StockageMarques, fr.scadd
         this.sca$reglages = reglages;
     }
 
+    @Unique private volatile fr.scaddons.creatif.reglages.Tetes sca$tetes;
+
+    @Unique private volatile fr.scaddons.creatif.reglages.Signature sca$signature;
+
+    @Override
+    public fr.scaddons.creatif.reglages.Tetes sca$tetes() {
+        return sca$tetes;
+    }
+
+    @Override
+    public void sca$setTetes(fr.scaddons.creatif.reglages.Tetes tetes) {
+        this.sca$tetes = tetes;
+    }
+
+    @Override
+    public fr.scaddons.creatif.reglages.Signature sca$signature() {
+        return sca$signature;
+    }
+
+    @Override
+    public void sca$setSignature(fr.scaddons.creatif.reglages.Signature signature) {
+        this.sca$signature = signature;
+    }
+
     @Shadow public abstract BlockState getBlockState(int x, int y, int z);
 
     @Override

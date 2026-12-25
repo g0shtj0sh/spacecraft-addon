@@ -27,7 +27,7 @@ public abstract class BlueprintDataMixin {
     /** Même plan, réglages différents = pas le même plan (SpaceCraft partage en mémoire les plans « identiques »). */
     @Inject(method = "sameAs", at = @At("RETURN"), cancellable = true)
     private void creatif$memesReglages(BlueprintData other, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ() && !fr.scaddons.creatif.reglages.Reglages.pareils((BlueprintData) (Object) this, other)) cir.setReturnValue(false);
+        if (cir.getReturnValueZ() && !Plans.pareils((BlueprintData) (Object) this, other)) cir.setReturnValue(false);
     }
 
     @Inject(method = "capture", at = @At("RETURN"))

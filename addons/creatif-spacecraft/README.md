@@ -7,9 +7,9 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 
 - **Côté** : client **et** serveur.
 - **Dépend de** : SpaceCraft 0.3.0 exactement, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.2.0, garde la version 0.7.2.
-- **Serveur officiel** : pas essayé avec la 0.8.0. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
+- **Serveur officiel** : pas essayé avec la 0.9.0. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
   pour y jouer, retire cet addon. Ses fonctions marchent en solo et sur les serveurs qui l'ont.
-- **Shaders** : BSL et Photon pas essayés avec la 0.8.0.
+- **Shaders** : BSL et Photon pas essayés avec la 0.9.0.
 
 ## Passer de la 0.7 à la 0.8.0
 - **Aucun module commun** : si l'ancien « SpaceCraft Addons Core » (`sc_addons_core`) est dans ton dossier `mods`, seul ou dans un autre
@@ -41,22 +41,31 @@ le fichier du plan et les vaisseaux déjà posés ne changent pas. Le serveur do
 Ce qui y tient par un rotor, un piston ou une charnière part avec lui ; un vaisseau seulement amarré reste. Il faut le mode créatif et le droit
 de démonter ce vaisseau. Refusé si un autre joueur est à bord, si tu es assis ou si tu cours. Le serveur doit avoir la 0.7.2.
 
-## Un vaisseau enregistré garde ses réglages (0.7.0)
-Un plan retient maintenant les noms, les groupes, les barres d'actions (siège, cockpit, boutons), les minuteries, capteurs,
-contrôleurs d'événements, filtres de trieurs, portes de hangar, articulations, roues, gravité, connecteurs et programmes.
-Une fois posé, dans n'importe quel sens, le vaisseau retrouve ses commandes, et chaque copie ne commande que ses propres blocs.
-Ça marche avec le Blueprint créatif, l'impression et la construction en survie au Projecteur.
+## Un plan garde le vaisseau entier (0.9.0)
+SpaceCraft seul n'écrit que les blocs dans un plan. Creatif y ajoute tout le reste :
 
-- **Jamais copiés** : contenu des conteneurs, énergie, gaz, carburant, munitions, propriétaire, case « tout le monde peut appuyer ».
-- **Programmes** : posés à l'arrêt. Lis-les, puis lance-les.
-- **Plan d'un autre joueur** : capteurs et contrôleurs sont posés éteints, un message te le dit.
+| Quoi | Exemples | Qui le retrouve |
+|---|---|---|
+| Réglages | noms, groupes, barres d'actions, boutons, minuteries, capteurs, trieurs, portes, puissance, articulations, roues, texte des programmes | tout le monde |
+| États | programme en marche et sa mémoire, minuterie en cours, points de route, plan d'un projecteur | l'auteur du plan |
+| Contenus | objets, énergie, gaz, carburant, munitions | l'auteur, en mode créatif, avec le Blueprint créatif |
+| Parties mobiles | tout ce qui est construit sur les charnières, rotors et pistons, même l'une sur l'autre, avec l'angle, la peinture et les réglages | avec le Blueprint créatif |
+
+Le vaisseau se pose dans n'importe quel sens, et chaque copie ne commande que ses propres blocs.
+À l'enregistrement, le jeu dit combien de parties mobiles sont gardées, et ce qui ne l'est pas.
+
+- **Réenregistre tes vaisseaux à parties mobiles** : un plan enregistré avant la 0.9.0 ne les contient pas.
+- **Projecteur et soudeuse** : ils gardent le fonctionnement de SpaceCraft et ne reposent pas les parties mobiles.
+- **Hologramme** : il ne montre que la coque. S'il n'y a pas la place pour une partie mobile, rien n'est posé et le jeu dit où ça bloque.
+- **À qui est ce plan** : le serveur signe chaque plan avec sa propre clé (`config/sc_creatif-signature.key`, à ne pas partager).
+  Un ancien plan, ou un plan d'un autre serveur, demande un clic pour être reconnu comme le tien.
+- **Plan d'un autre joueur** : programmes à l'arrêt, capteurs et contrôleurs éteints, tourelles sans cible, aucun contenu.
+- **Avant de partager un plan** : contenus, mémoires de programmes et points de route sont écrits dans le fichier.
 - **Action vers un bloc hors du vaisseau** (ta base, par exemple) : retirée, un message te le dit.
-- **Plans enregistrés avant la 0.7.0** : ils se posent comme avant, mais leurs réglages n'ont jamais été dans le fichier.
-  Réenregistre le vaisseau d'origine.
-- **Réglages de SpaceCraft 0.3.0 (0.8.0)** : puissance des propulseurs, demandes du trieur, mode et vitesse du pilote automatique sont gardés
-  aussi. Les points du parcours ne sont pas copiés : ce sont des positions de ton monde.
-- L'addon doit être à jour sur le serveur **et** chez toi. Sans lui, SpaceCraft lit le même plan, sans les réglages, et un plan
-  réenregistré sans Creatif les perd (le fichier d'origine reste bon).
+- **Jamais gardés** : le propriétaire (c'est celui qui pose), un pilote automatique en route, un vaisseau amarré par connecteur,
+  le contenu des blocs de Minecraft (coffre, panneau).
+- **Limites** : 32 parties mobiles, 512 Kio par plan, et la limite de blocs du serveur.
+- **Tout le monde doit passer en 0.9.0**, serveur compris : un joueur resté en 0.8.0 perd les parties mobiles quand il renvoie un plan.
 
 ## Commandes (op)
 - `/sccreatif vider` en visant un conteneur : le vide (Maj + clic et les touches 1 à 9 donnent une copie, la case reste pleine).

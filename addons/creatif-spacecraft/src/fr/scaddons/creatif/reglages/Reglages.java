@@ -8,14 +8,20 @@ import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.grid.ShipBlockEntityHost;
 import fr.scaddons.creatif.Creatif;
-import fr.scaddons.creatif.mixin.BlueprintDataAccess;
-import it.unimi.dsi.fastutil.longs.Long2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.function.LongUnaryOperator;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -36,10 +42,14 @@ public final class Reglages {
     /** Limites d'un fichier venu de n'importe où. */
     static final int MAX_BLOCS = 16384, MAX_OCTETS = 2 << 20;
 
-    /** Un bloc du plan : numero = 0 si aucune action ne le vise. */
-    public record Entree(long pos, int numero, CompoundTag donnees) {
+    /** Un bloc du plan : numero = 0 si aucune action ne le vise. etats et contenus : partie privée (voir {@link FiltreReglages}). */
+    public record Entree(long pos, int numero, CompoundTag donnees, CompoundTag etats, CompoundTag contenus) {
         public BlockPos position() {
             return BlockPos.of(pos);
+        }
+
+        boolean vide() {
+            return numero == 0 && donnees.isEmpty() && etats.isEmpty() && contenus.isEmpty();
         }
     }
 
@@ -59,6 +69,8 @@ public final class Reglages {
             t.putLong("p", e.pos());
             if (e.numero() != 0) t.putInt("i", e.numero());
             t.put("d", e.donnees());
+            if (!e.etats().isEmpty()) t.put("x", e.etats());
+            if (!e.contenus().isEmpty()) t.put("c", e.contenus());
             l.add(t);
         }
         nbt = new CompoundTag();
@@ -129,90 +141,151 @@ public final class Reglages {
 
     // ---- lecture d'un fichier ----
 
-    /** Relit la partie « r » d'un plan ; tout ce qui est faux est ignoré, jamais d'exception. */
-    public static @Nullable Reglages lire(@Nullable Tag tag) {
-        if (!(tag instanceof CompoundTag t)) return null;
-        try {
-            if (t.getIntOr("v", 0) != VERSION) return null;
-            ListTag l = t.getListOrEmpty("l");
-            if (l.isEmpty()) return null;
-            if (l.size() > MAX_BLOCS || t.sizeInBytes() > MAX_OCTETS) {
-                Creatif.log("plan : réglages trop gros, ignorés (" + l.size() + " blocs)");
-                return null;
+    /** Relit la partie « r » de chaque grille d'un plan (coque puis parties mobiles, numéros communs) ; tout ce qui est faux est ignoré, jamais d'exception. */
+    static List<@Nullable Reglages> lire(List<@Nullable Tag> tags) {
+        Set<Integer> numeros = new HashSet<>();
+        List<List<Entree>> lues = new ArrayList<>();
+        long octets = 0;
+        for (Tag tag : tags) {
+            List<Entree> l = new ArrayList<>();
+            try {
+                if (tag instanceof CompoundTag t && t.getIntOr("v", 0) == VERSION) {
+                    octets += t.sizeInBytes();
+                    if (t.getListOrEmpty("l").size() > MAX_BLOCS || octets > MAX_OCTETS) {
+                        Creatif.log("plan : réglages trop gros, ignorés");
+                        return Collections.nCopies(tags.size(), null);
+                    }
+                    l = entrees(t.getListOrEmpty("l"), numeros);
+                }
+            } catch (RuntimeException e) {
+                Creatif.log("plan : réglages illisibles, ignorés (" + e + ")");
             }
-            Long2ObjectLinkedOpenHashMap<Entree> lus = new Long2ObjectLinkedOpenHashMap<>();
-            java.util.Set<Integer> numeros = new java.util.HashSet<>();
-            for (Tag x : l) {
-                if (!(x instanceof CompoundTag e) || e.getLong("p").isEmpty()) continue;
-                long p = e.getLongOr("p", 0L);
-                int i = e.getIntOr("i", 0);
-                if (lus.containsKey(p) || i < 0 || i > MAX_BLOCS || i != 0 && !numeros.add(i)) continue;
-                lus.put(p, new Entree(p, i, e.getCompoundOrEmpty("d")));
-            }
-            // les cibles une fois tous les numéros connus
-            java.util.List<Entree> bons = new java.util.ArrayList<>();
-            for (Entree e : lus.values()) {
-                CompoundTag d = FiltreReglages.filtrer(e.donnees(), n -> n > 0 && n <= MAX_BLOCS && numeros.contains((int) n) ? n : 0L);
-                if (e.numero() != 0 || !d.isEmpty()) bons.add(new Entree(e.pos(), e.numero(), d));
-            }
-            return bons.isEmpty() ? null : new Reglages(bons);
-        } catch (RuntimeException e) {
-            Creatif.log("plan : réglages illisibles, ignorés (" + e + ")");
-            return null;
+            lues.add(l);
         }
+        // les cibles une fois tous les numéros connus
+        LongUnaryOperator ref = n -> n > 0 && n <= MAX_BLOCS && numeros.contains((int) n) ? n : 0L;
+        List<@Nullable Reglages> out = new ArrayList<>();
+        for (List<Entree> l : lues) {
+            List<Entree> bons = new ArrayList<>();
+            for (Entree e : l) {
+                try {
+                    Entree b = new Entree(e.pos(), e.numero(), FiltreReglages.filtrer(e.donnees(), ref), FiltreReglages.etats(e.etats(), ref),
+                        FiltreReglages.contenus(e.contenus()));
+                    if (!b.vide()) bons.add(b);
+                } catch (RuntimeException x) {
+                    Creatif.log("plan : réglages d'un bloc illisibles, ignorés (" + x + ")");
+                    if (e.numero() != 0) bons.add(new Entree(e.pos(), e.numero(), new CompoundTag(), new CompoundTag(), new CompoundTag()));
+                }
+            }
+            out.add(bons.isEmpty() ? null : new Reglages(bons));
+        }
+        return out;
+    }
+
+    private static List<Entree> entrees(ListTag l, Set<Integer> numeros) {
+        Long2ObjectLinkedOpenHashMap<Entree> lus = new Long2ObjectLinkedOpenHashMap<>();
+        for (Tag x : l) {
+            if (!(x instanceof CompoundTag e) || e.getLong("p").isEmpty()) continue;
+            long p = e.getLongOr("p", 0L);
+            int i = e.getIntOr("i", 0);
+            if (lus.containsKey(p) || i < 0 || i > MAX_BLOCS || i != 0 && !numeros.add(i)) continue;
+            lus.put(p, new Entree(p, i, e.getCompoundOrEmpty("d"), e.getCompoundOrEmpty("x"), e.getCompoundOrEmpty("c")));
+        }
+        return new ArrayList<>(lus.values());
     }
 
     // ---- capture ----
 
-    /** Copie les réglages d'un vaisseau dans le plan qui vient d'en être tiré. Renvoie le nombre d'actions perdues (cible hors du vaisseau), -1 si tout est trop gros pour un plan. */
-    public static int capturer(ShipEntity ship, BlueprintData plan) {
-        ShipBlockEntityHost host = ship.blockEntityHost();
-        BoundingBox box = BlueprintDataAccess.sca$bornes(ship.getStorage());
-        if (host == null || box == null) return 0;
-        HolderLookup.Provider registres = ship.level().registryAccess();
-        Long2ObjectOpenHashMap<SEBlockEntity> parId = new Long2ObjectOpenHashMap<>();
-        java.util.List<SEBlockEntity> blocs = new java.util.ArrayList<>();
-        for (SEBlockEntity be : host.blockEntities()) {
-            BlockPos p = local(be, box);
-            if (!concerne(be) || !Plans.stockage(plan).getBlockState(p).is(be.getBlockState().getBlock())) continue;
-            blocs.add(be);
-            if (be.assignedBlockId() != 0L) parId.putIfAbsent(be.assignedBlockId(), be);
-        }
-        Long2IntLinkedOpenHashMap numeros = new Long2IntLinkedOpenHashMap(); // position -> numéro
-        int[] perdues = {0};
-        Long2ObjectLinkedOpenHashMap<CompoundTag> donnees = new Long2ObjectLinkedOpenHashMap<>();
-        for (SEBlockEntity be : blocs) {
-            CompoundTag brut = new CompoundTag();
-            if (be instanceof ProjectorBlockEntity) { // sans relire tout le plan qu'il contient
-                brut.putBoolean("enabled", be.isEnabled());
-                brut.putString("custom_name", be.customName());
-                ListTag g = new ListTag();
-                for (String nom : be.groups()) g.add(net.minecraft.nbt.StringTag.valueOf(nom));
-                brut.put("groups", g);
-            } else {
-                brut = be.saveCustomOnly(registres);
+    /** Une grille du plan en cours de capture : le vaisseau et le plan qui vient d'en être tiré. prive : le vaisseau est au joueur. */
+    record Grille(ShipEntity ship, BlueprintData plan, BoundingBox box, boolean prive) {}
+
+    private record Case(int grille, long pos) {}
+
+    /** perdues : actions dont la cible n'est pas dans le plan ; -1 si tout est trop gros. prive : quelque chose d'utile au seul auteur est gardé. */
+    record Copie(int perdues, boolean prive) {}
+
+    /** Copie les réglages des grilles d'un vaisseau dans leurs plans. */
+    static Copie capturer(List<Grille> grilles, boolean contenus) {
+        Long2ObjectOpenHashMap<Case> parId = new Long2ObjectOpenHashMap<>();
+        List<List<SEBlockEntity>> blocs = new ArrayList<>();
+        for (int g = 0; g < grilles.size(); g++) {
+            Grille grille = grilles.get(g);
+            List<SEBlockEntity> l = new ArrayList<>();
+            ShipBlockEntityHost host = grille.ship().blockEntityHost();
+            if (host != null) for (SEBlockEntity be : host.blockEntities()) {
+                BlockPos p = local(be, grille.box());
+                if (!concerne(be) || !Plans.stockage(grille.plan()).getBlockState(p).is(be.getBlockState().getBlock())) continue;
+                l.add(be);
+                if (be.assignedBlockId() != 0L) parId.putIfAbsent(be.assignedBlockId(), new Case(g, p.asLong()));
             }
-            CompoundTag d = FiltreReglages.filtrer(brut, id -> {
-                SEBlockEntity vise = parId.get(id);
-                if (vise == null) {
-                    perdues[0]++;
-                    return 0L;
-                }
-                long p = local(vise, box).asLong();
-                int n = numeros.getOrDefault(p, 0);
-                if (n == 0) numeros.put(p, n = numeros.size() + 1);
-                return n;
-            });
-            if (!d.isEmpty()) donnees.put(local(be, box).asLong(), d);
+            blocs.add(l);
         }
-        for (long p : numeros.keySet().toLongArray()) donnees.putIfAbsent(p, new CompoundTag());
-        java.util.List<Entree> l = new java.util.ArrayList<>();
-        for (long p : donnees.keySet().toLongArray()) l.add(new Entree(p, numeros.get(p), donnees.get(p))); // 0 = jamais visé
+        Map<Case, Integer> numeros = new HashMap<>();
+        int[] perdues = {0};
+        LongUnaryOperator ref = id -> {
+            Case vise = parId.get(id);
+            if (vise == null) {
+                perdues[0]++;
+                return 0L;
+            }
+            return numeros.computeIfAbsent(vise, k -> numeros.size() + 1);
+        };
+        boolean prive = false;
+        List<Map<Long, Entree>> donnees = new ArrayList<>();
+        for (int g = 0; g < grilles.size(); g++) {
+            Grille grille = grilles.get(g);
+            Map<Long, Entree> l = new LinkedHashMap<>();
+            for (SEBlockEntity be : blocs.get(g)) {
+                CompoundTag brut = brut(be, contenus && grille.prive());
+                Entree e = new Entree(local(be, grille.box()).asLong(), 0, FiltreReglages.filtrer(brut, ref),
+                    grille.prive() ? FiltreReglages.etats(brut, ref) : new CompoundTag(), contenus ? FiltreReglages.contenus(brut) : new CompoundTag());
+                if (e.vide()) continue;
+                l.put(e.pos(), e);
+                prive |= !e.contenus().isEmpty() || e.etats().contains("persist") || e.etats().contains("autopilot") || e.etats().contains("blueprint");
+            }
+            donnees.add(l);
+        }
+        numeros.forEach((c, n) -> donnees.get(c.grille()).merge(c.pos(),
+            new Entree(c.pos(), n, new CompoundTag(), new CompoundTag(), new CompoundTag()),
+            (la, neuve) -> new Entree(la.pos(), n, la.donnees(), la.etats(), la.contenus())));
         // même contrôle que pour un fichier : ce qui sort est toujours relisible
-        Reglages r = l.isEmpty() ? null : lire(new Reglages(l).nbt);
-        ranger(plan, r);
-        if (r == null && !l.isEmpty()) return -1;
-        return perdues[0];
+        List<@Nullable Tag> tags = new ArrayList<>();
+        boolean rien = true;
+        for (Map<Long, Entree> l : donnees) {
+            tags.add(l.isEmpty() ? null : new Reglages(l.values()).nbt);
+            rien &= l.isEmpty();
+        }
+        List<@Nullable Reglages> relus = lire(tags);
+        for (int g = 0; g < grilles.size(); g++) ranger(grilles.get(g).plan(), relus.get(g));
+        return new Copie(!rien && relus.stream().allMatch(Objects::isNull) ? -1 : perdues[0], prive);
+    }
+
+    /** Ce que SpaceCraft enregistre de ce bloc, mis en ordre pour le plan. */
+    private static CompoundTag brut(SEBlockEntity be, boolean planDuProjecteur) {
+        if (be instanceof ProjectorBlockEntity proj) { // sans réécrire deux fois tout le plan qu'il contient
+            CompoundTag t = new CompoundTag();
+            t.putBoolean("enabled", be.isEnabled());
+            t.putString("custom_name", be.customName());
+            ListTag g = new ListTag();
+            for (String nom : be.groups()) g.add(net.minecraft.nbt.StringTag.valueOf(nom));
+            t.put("groups", g);
+            if (planDuProjecteur && proj.plan() != null) {
+                try {
+                    t.put(ProjectorBlockEntity.BLUEPRINT_KEY, com.spacecraft.blueprint.BlueprintFiles.encode(proj.plan()));
+                    t.store(ProjectorBlockEntity.OFFSET_KEY, BlockPos.CODEC, proj.offset());
+                    t.putInt(ProjectorBlockEntity.ROTATION_KEY, proj.rotationIndex());
+                } catch (java.io.IOException e) {
+                    Creatif.log("plan : contenu d'un projecteur non copié (" + e + ")");
+                }
+            }
+            return t;
+        }
+        CompoundTag t = be.saveCustomOnly(be.getLevel().registryAccess());
+        if (t.contains("source") && !t.contains("stopped")) t.putBoolean("stopped", false); // SpaceCraft n'écrit que « arrêté »
+        if (t.get("autopilot") instanceof CompoundTag a && "target".equals(a.getStringOr("mode", ""))) { // en attaque : le mode du parcours
+            a.putString("mode", a.getStringOr("route_mode", "one_way"));
+        }
+        return t;
     }
 
     private static BlockPos local(SEBlockEntity be, BoundingBox box) {

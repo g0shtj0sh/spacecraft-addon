@@ -18,4 +18,10 @@ public interface BlueprintPrinterAccess {
     static BoundingBox sca$rotatedBox(BoundingBox plan, AxisRotation rotation) {
         throw new AssertionError();
     }
+
+    @Invoker("deniedCell")
+    static BlockPos sca$deniedCell(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer actor,
+                                   com.spacecraft.ship.storage.ShipBlockStorage storage, BlockPos min, java.util.List<BlockPos> headCells) {
+        throw new AssertionError();
+    }
 }

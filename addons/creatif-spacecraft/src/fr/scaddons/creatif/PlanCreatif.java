@@ -192,7 +192,7 @@ public final class PlanCreatif {
         var placement = new BlueprintPrinter.Placement(min, rot);
         var req = new BlueprintPrinter.Request(p.getUUID(), p.getScoreboardName(), p, f.origin(), true);
         // 1) impression par l'API officielle (blocs, orientations, données des blocs, têtes de joints)
-        var out = BlueprintPrinter.print((ServerLevel) p.level(), data, placement, req);
+        var out = fr.scaddons.creatif.reglages.PoseReglages.avecContenus(() -> BlueprintPrinter.print((ServerLevel) p.level(), data, placement, req));
         p.getCooldowns().addCooldown(s, 10);
         if (!(out instanceof BlueprintPrinter.Result.Printed pr)) {
             p.sendSystemMessage(Component.literal("Blueprint créatif refusé : ").withStyle(ChatFormatting.RED)
@@ -206,7 +206,9 @@ public final class PlanCreatif {
                 .withStyle(ChatFormatting.GOLD).append(dis.message()));
             return InteractionResult.SUCCESS_SERVER;
         }
-        p.sendOverlayMessage(Component.literal("« " + data.name() + " » posé (" + data.blockCount() + " blocs, non assemblé)")
+        var parties = fr.scaddons.creatif.reglages.Tetes.de(data);
+        p.sendOverlayMessage(Component.literal("« " + data.name() + " » posé (" + data.blockCount() + " blocs, non assemblé"
+            + (parties == null ? "" : ", + " + parties.liste().size() + " partie(s) mobile(s)") + ")")
             .withStyle(ChatFormatting.LIGHT_PURPLE));
         return InteractionResult.SUCCESS_SERVER;
     }

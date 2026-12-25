@@ -77,6 +77,18 @@ public final class CreatifMod implements ModInitializer {
         fr.scaddons.creatif.plans.PlansServeur.register();
         ServerTickEvents.END_SERVER_TICK.register(Banc::tick);
 
+        // clic sur « [clique ici…] » : ouvert à qui peut poser un Blueprint créatif, et seulement pour un plan qui vient de lui être proposé
+        CommandRegistrationCallback.EVENT.register((dispatcher, ctx, sel) -> dispatcher.register(
+            Commands.literal("sccreatifplan").then(Commands.argument("plan", net.minecraft.commands.arguments.UuidArgument.uuid()).executes(c -> {
+                ServerPlayer p = c.getSource().getPlayerOrException();
+                boolean ok = Creatif.allowed(p) && fr.scaddons.creatif.reglages.Confiance.confirmer(p.getUUID(),
+                    net.minecraft.commands.arguments.UuidArgument.getUuid(c, "plan"));
+                p.sendSystemMessage(ok
+                    ? Component.translatableWithFallback("message.sc_creatif.plan.confirmed", "Plan reconnu comme le tien. Repose-le : tout reviendra.")
+                    : Component.translatableWithFallback("message.sc_creatif.plan.confirm_none", "Aucun plan à confirmer. Pose-le d'abord avec le Blueprint créatif."));
+                return ok ? 1 : 0;
+            }))));
+
         CommandRegistrationCallback.EVENT.register((dispatcher, ctx, sel) -> dispatcher.register(
             Commands.literal("sccreatif").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> {
