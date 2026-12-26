@@ -20,6 +20,7 @@
   "gui.sc_creatif.plans.no_plan": "Hold the creative blueprint to load a plan.",
   "gui.sc_creatif.plans.sending": "Loading…",
   "gui.sc_creatif.plans.preview_building": "Building preview…",
+  "gui.sc_creatif.plans.preview_simplified": "Simplified preview",
   "gui.sc_creatif.plans.preview_too_big": "Too detailed to preview",
   "gui.sc_creatif.plans.preview_hint": "Drag: rotate · wheel: zoom",
   "gui.sc_creatif.plans.rename_title": "Rename blueprint",

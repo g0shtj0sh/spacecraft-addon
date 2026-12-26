@@ -20,6 +20,7 @@
   "gui.sc_creatif.plans.no_plan": "Prends le Blueprint créatif en main pour charger un plan.",
   "gui.sc_creatif.plans.sending": "Chargement du plan…",
   "gui.sc_creatif.plans.preview_building": "Préparation…",
+  "gui.sc_creatif.plans.preview_simplified": "Aperçu simplifié",
   "gui.sc_creatif.plans.preview_too_big": "Trop détaillé pour l'aperçu",
   "gui.sc_creatif.plans.preview_hint": "Glisser : tourner · molette : zoom",
   "gui.sc_creatif.plans.rename_title": "Renommer le plan",

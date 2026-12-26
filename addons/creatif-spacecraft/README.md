@@ -7,9 +7,9 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 
 - **Côté** : client **et** serveur.
 - **Dépend de** : SpaceCraft 0.3.0 exactement, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.2.0, garde la version 0.7.2.
-- **Serveur officiel** : pas essayé avec la 0.9.0. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
+- **Serveur officiel** : pas essayé avec la 0.9.2. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
   pour y jouer, retire cet addon. Ses fonctions marchent en solo et sur les serveurs qui l'ont.
-- **Shaders** : BSL et Photon pas essayés avec la 0.9.0.
+- **Shaders** : BSL et Photon pas essayés avec la 0.9.2.
 
 ## Passer de la 0.7 à la 0.8.0
 - **Aucun module commun** : si l'ancien « SpaceCraft Addons Core » (`sc_addons_core`) est dans ton dossier `mods`, seul ou dans un autre
@@ -33,6 +33,11 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 Clic droit dans le vide avec le Blueprint créatif : liste des plans du PC (dossier `blueprints`),
 recherche, aperçu 3D qui tourne, charger, décharger, renommer, supprimer, ouvrir le dossier.
 Blueprint vierge + clic droit sur un de tes vaisseaux : l'enregistrer en plan, avec son nom.
+
+**Aperçu des gros plans (0.9.1)** : un plan trop détaillé affiche un aperçu simplifié au lieu de « Trop détaillé pour l'aperçu ».
+Les petits plans ne changent pas. Les écrans propres à SpaceCraft (projecteur) gardent leur message.
+
+**Écran des plans réécrit (0.9.2)** : mêmes boutons aux mêmes places. Un renommage raté dit maintenant pourquoi, et un texte coupé se lit en entier au survol.
 
 **Décharger le plan (0.7.1)** : Maj + clic droit dans le vide, ou le bouton « Décharger » de la bibliothèque. Le Blueprint redevient vierge ;
 le fichier du plan et les vaisseaux déjà posés ne changent pas. Le serveur doit avoir la 0.7.1 (sinon le bouton est grisé).

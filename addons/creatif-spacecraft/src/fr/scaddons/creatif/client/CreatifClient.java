@@ -1,10 +1,12 @@
 package fr.scaddons.creatif.client;
 
 import com.spacecraft.blueprint.BlueprintItem;
+import fr.scaddons.creatif.client.apercu.ApercuAllege;
 import fr.scaddons.creatif.plans.PlansPayloads;
 import fr.scaddons.creatif.plans.PlansServeur;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
@@ -23,6 +25,7 @@ public final class CreatifClient implements ClientModInitializer {
             if (ctx.client().gui.screen() == null) ctx.client().gui.setScreen(new PlansScreen());
         });
         SuppressionClient.init();
+        ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> mc.execute(ApercuAllege::vider));
         ItemTooltipCallback.EVENT.register((stack, ctx, flag, lines) -> infobulle(stack, lines));
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Nommer.TYPE, (payload, ctx) -> nommer(ctx.client(), payload));
     }
