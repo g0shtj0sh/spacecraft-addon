@@ -1,0 +1,14 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_transfert_essais",
+	"version": "1.0.0",
+	"name": "SpaceCraft Transfert (essais)",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["com.spacecrafttransfert.essais.ServerTrials"],
+		"fabric-client-gametest": ["com.spacecrafttransfert.essais.ClientTrials"]
+	},
+	"depends": {
+		"spacecraft_transfert": "*"
+	}
+}

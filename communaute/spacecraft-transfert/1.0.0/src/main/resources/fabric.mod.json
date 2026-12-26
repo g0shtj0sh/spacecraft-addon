@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_transfert",
+	"version": "${version}",
+	"name": "SpaceCraft Transfert",
+	"description": "Permet aux joueurs de transmettre la propriété de leurs vaisseaux, pour SpaceCraft (par Oxilac). Addon créé par Feroz.",
+	"authors": ["Feroz"],
+	"license": "MIT",
+	"icon": "assets/spacecraft_transfert/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.spacecrafttransfert.SpaceCraftTransfert"],
+		"client": ["com.spacecrafttransfert.client.SpaceCraftTransfertClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": ">=0.3.0"
+	}
+}

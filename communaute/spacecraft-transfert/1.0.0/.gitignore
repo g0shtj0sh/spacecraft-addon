@@ -1,0 +1,19 @@
+.gradle/
+build/
+out/
+run/
+.idea/
+*.iml
+.vscode/
+__pycache__/
+*.args
+hs_err_pid*
+
+# SpaceCraft (tous droits réservés) ne doit jamais être publié avec l'addon.
+libs/*
+!libs/README.md
+
+# Secrets
+.env
+*.pem
+*.key

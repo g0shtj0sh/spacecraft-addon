@@ -1,0 +1,43 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'com.spacecrafttransfert'
+
+// Essais automatiques : ./gradlew runGameTest (serveur) et ./gradlew runClientGameTest (vrai client, avec captures).
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'spacecraft_transfert_essais'
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// SpaceCraft (par Oxilac) : à placer dans libs/, NON redistribué par cet addon.
+	compileOnly files('libs/spacecraft-0.3.0.jar')
+	localRuntime files('libs/spacecraft-0.3.0.jar')
+	gametestCompileOnly files('libs/spacecraft-0.3.0.jar')
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.named('jar') {
+	from('LICENSE') { rename { "${it}_spacecraft_transfert" } }
+}
