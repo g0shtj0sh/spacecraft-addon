@@ -8,5 +8,6 @@ Un bouclier énergétique qui encaisse les coups à la place de ton vaisseau, et
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [2.0.0](2.0.0/) | MIT | 2026-12-26 |
 | [1.1.0](1.1.0/) | MIT | 2026-12-24 |
 | [1.0.0](1.0.0/) | MIT | 2026-12-24 |

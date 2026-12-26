@@ -1,0 +1,56 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "build_stage": "frame"
+   },
+   "apply": {
+    "model": "spacecraft:block/construction_frame"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial"
+   },
+   "apply": {
+    "model": "spaceshield:block/cloak_generator_partial"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "spaceshield:block/cloak_generator_on"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "spaceshield:block/cloak_generator_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "spaceshield:block/cloak_generator_damaged_on"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "spaceshield:block/cloak_generator_damaged_off"
+   }
+  }
+ ]
+}
