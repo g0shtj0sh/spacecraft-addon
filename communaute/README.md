@@ -23,6 +23,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [SpaceChat](spacechat/) | Addon | Maxou | [0.2.1](spacechat/0.2.1/) | MIT |
 | [SpaceCraft Interfaces](spacecraft-interfaces/) | Texture pack | ⟡ JOSH ⟡ | [1.0.0](spacecraft-interfaces/1.0.0/) | CC-BY-4.0 |
 | [SpaceCraft Mobs](spacecraft-mobs/) | Addon | Lukas | [0.26.1](spacecraft-mobs/0.26.1/) | MIT |
+| [SpaceCraft Peinture Machines](spacecraft-peinture-machines/) | Addon | Feroz | [1.0.0](spacecraft-peinture-machines/1.0.0/) | MIT |
 | [SpaceCraft Suit](spacecraft-suit/) | Addon | Maxou | [0.6.1](spacecraft-suit/0.6.1/) | MIT |
 | [SpaceCraft Transfert](spacecraft-transfert/) | Addon | Feroz | [1.0.0](spacecraft-transfert/1.0.0/) | MIT |
 | [SpaceCrash](spacecrash/) | Addon | Maxou | [0.3.1](spacecrash/0.3.1/) | MIT |

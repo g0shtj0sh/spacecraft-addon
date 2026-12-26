@@ -1,0 +1,9 @@
+{
+	"sources": [
+		{
+			"type": "spacecraft_peinture_machines:coques",
+			"exclues": "(armor|window|wheel|.*_ore$|raw_|.*_partial$|construction_frame|hangar|sliding_door|cockpit|.*turret|missile).*",
+			"entieres": ["block/hydrogen_thruster_armor", "block/large_hydrogen_thruster_armor"]
+		}
+	]
+}
