@@ -1,0 +1,1 @@
+Mets ici spacecraft-0.3.0.jar pour compiler. Il n'est pas fourni dans ce zip.

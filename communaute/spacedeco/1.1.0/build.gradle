@@ -1,0 +1,67 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base { archivesName = 'spacedeco' }
+
+loom {
+	splitEnvironmentSourceSets()
+	// Le jeu de test reste petit : l'ordinateur a peu de mémoire libre.
+	runs.configureEach { vmArgs name == 'essai' ? '-Xmx3G' : '-Xmx' + (System.getenv('DECO_TAS') ?: '1600M'), '-Xms256M', '-XX:ReservedCodeCacheSize=128M' }
+	mods {
+		"spacedeco" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// La partie d'essai : gradlew runEssai
+loom.runs.register('essai') {
+	client()
+	runDir 'run/essai'
+	programArgs '--username', 'Testeur', '--width', '1600', '--height', '900', '--quickPlaySingleplayer', 'Neons'
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// SpaceCraft n'est jamais inclus dans l'addon : on compile seulement contre son jar.
+	compileOnly files('libs/spacecraft-0.3.0.jar')
+	clientCompileOnly files('libs/spacecraft-0.3.0.jar')
+	runtimeOnly files('libs/spacecraft-0.3.0.jar')
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// L'essai automatique des trappes, écrit dans le banc commun : gradlew runClientGameTest -Ptests
+if (hasProperty('tests')) {
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = 'spacedeco_test'
+			enableGameTests = false
+			enableClientGameTests = true
+		}
+	}
+	sourceSets.gametest.java {
+		srcDir '../vaisseau/src/gametest/java'
+		include 'fr/vaisseau/test/TrapTest.java', 'fr/vaisseau/test/DecoTest.java', 'fr/vaisseau/test/Planche.java', 'fr/vaisseau/test/Neons.java', 'fr/vaisseau/test/Signs.java', 'fr/vaisseau/test/Bench.java'
+	}
+	dependencies { gametestCompileOnly files('libs/spacecraft-0.3.0.jar') }
+	loom.runs.configureEach { if (name.contains('GameTest')) programArgs '--width', '1600', '--height', '900' }
+}

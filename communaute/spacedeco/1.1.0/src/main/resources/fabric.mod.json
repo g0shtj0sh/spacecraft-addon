@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "spacedeco",
+	"version": "${version}",
+	"name": "SpaceDeco",
+	"description": "De la déco pour SpaceCraft : 16 modèles de trappes en trois tailles, des néons à raccorder et des enseignes où écrire son texte.",
+	"icon": "assets/spacedeco/icon.png",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["fr.spacedeco.SpaceDeco"],
+		"client": ["fr.spacedeco.client.SpaceDecoClient"]
+	},
+	"mixins": ["spacedeco.mixins.json", {"config": "spacedeco.client.mixins.json", "environment": "client"}],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": "~0.3.0"
+	}
+}
