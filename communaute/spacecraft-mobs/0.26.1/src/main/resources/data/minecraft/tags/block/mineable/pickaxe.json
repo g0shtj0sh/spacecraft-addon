@@ -1,0 +1,10 @@
+{
+ "values": [
+  "spacecraft_mobs:olivine_ore",
+  "spacecraft_mobs:deepslate_olivine_ore",
+  "spacecraft_mobs:raw_olivine_block",
+  "spacecraft_mobs:olivine_crystal",
+  "spacecraft_mobs:weapon_bench",
+  "spacecraft_mobs:inhibitor"
+ ]
+}

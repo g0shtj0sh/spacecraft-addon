@@ -1,0 +1,22 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+	maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "com.geckolib:geckolib-fabric-26.2:${project.geckolib_version}"
+	include "com.geckolib:geckolib-fabric-26.2:${project.geckolib_version}"
+	// Copier spacecraft-0.3.0.jar dans le dossier libs (et dans run/mods pour runClient)
+	compileOnly files('libs/spacecraft-0.3.0.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "spacecraft_mobs:block/weapon_bench_right",
+ "textures": {
+  "particle": "spacecraft_mobs:block/weapon_bench_damaged",
+  "t": "spacecraft_mobs:block/weapon_bench_damaged"
+ }
+}

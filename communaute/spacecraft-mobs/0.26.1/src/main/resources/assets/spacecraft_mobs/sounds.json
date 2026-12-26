@@ -1,0 +1,239 @@
+{
+  "mangeur.mord": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.mord",
+    "sounds": [
+      "spacecraft_mobs:mangeur/mord1",
+      "spacecraft_mobs:mangeur/mord2",
+      "spacecraft_mobs:mangeur/mord3",
+      "spacecraft_mobs:mangeur/mord4"
+    ]
+  },
+  "mangeur.avale": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.avale",
+    "sounds": [
+      "spacecraft_mobs:mangeur/avale1",
+      "spacecraft_mobs:mangeur/avale2"
+    ]
+  },
+  "mangeur.voix": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.voix",
+    "sounds": [
+      "spacecraft_mobs:mangeur/voix1",
+      "spacecraft_mobs:mangeur/voix2",
+      "spacecraft_mobs:mangeur/voix3",
+      "spacecraft_mobs:mangeur/voix4"
+    ]
+  },
+  "mangeur.blesse": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.blesse",
+    "sounds": [
+      "spacecraft_mobs:mangeur/blesse1",
+      "spacecraft_mobs:mangeur/blesse2",
+      "spacecraft_mobs:mangeur/blesse3"
+    ]
+  },
+  "mangeur.mort": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.mort",
+    "sounds": [
+      "spacecraft_mobs:mangeur/mort1",
+      "spacecraft_mobs:mangeur/mort2"
+    ]
+  },
+  "mangeur.rampe": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.rampe",
+    "sounds": [
+      "spacecraft_mobs:mangeur/rampe1",
+      "spacecraft_mobs:mangeur/rampe2",
+      "spacecraft_mobs:mangeur/rampe3",
+      "spacecraft_mobs:mangeur/rampe4"
+    ]
+  },
+  "mangeur.accroche": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.accroche",
+    "sounds": [
+      "spacecraft_mobs:mangeur/accroche1",
+      "spacecraft_mobs:mangeur/accroche2"
+    ]
+  },
+  "mangeur.evolue": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.evolue",
+    "sounds": [
+      "spacecraft_mobs:mangeur/evolue1"
+    ]
+  },
+  "mangeur.pond": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.pond",
+    "sounds": [
+      "spacecraft_mobs:mangeur/pond1"
+    ]
+  },
+  "mangeur.oeuf_coeur": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.oeuf_coeur",
+    "sounds": [
+      "spacecraft_mobs:mangeur/oeuf_coeur1",
+      "spacecraft_mobs:mangeur/oeuf_coeur2"
+    ]
+  },
+  "mangeur.oeuf_frappe": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.oeuf_frappe",
+    "sounds": [
+      "spacecraft_mobs:mangeur/oeuf_frappe1",
+      "spacecraft_mobs:mangeur/oeuf_frappe2"
+    ]
+  },
+  "mangeur.oeuf_eclot": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.oeuf_eclot",
+    "sounds": [
+      "spacecraft_mobs:mangeur/oeuf_eclot1"
+    ]
+  },
+  "mangeur.oeuf_creve": {
+    "subtitle": "subtitles.spacecraft_mobs.mangeur.oeuf_creve",
+    "sounds": [
+      "spacecraft_mobs:mangeur/oeuf_creve1"
+    ]
+  },
+  "pallastre.crache": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.crache",
+    "sounds": [
+      "spacecraft_mobs:pallastre/crache1",
+      "spacecraft_mobs:pallastre/crache2",
+      "spacecraft_mobs:pallastre/crache3"
+    ]
+  },
+  "pallastre.charge": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.charge",
+    "sounds": [
+      "spacecraft_mobs:pallastre/charge1"
+    ]
+  },
+  "pallastre.lance": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.lance",
+    "sounds": [
+      "spacecraft_mobs:pallastre/lance1"
+    ]
+  },
+  "pallastre.goutte": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.goutte",
+    "sounds": [
+      "spacecraft_mobs:pallastre/goutte1",
+      "spacecraft_mobs:pallastre/goutte2",
+      "spacecraft_mobs:pallastre/goutte3"
+    ]
+  },
+  "pallastre.eclate": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.eclate",
+    "sounds": [
+      "spacecraft_mobs:pallastre/eclate1",
+      "spacecraft_mobs:pallastre/eclate2"
+    ]
+  },
+  "pallastre.gresille": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.gresille",
+    "sounds": [
+      "spacecraft_mobs:pallastre/gresille1",
+      "spacecraft_mobs:pallastre/gresille2",
+      "spacecraft_mobs:pallastre/gresille3"
+    ]
+  },
+  "pallastre.blesse": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.blesse",
+    "sounds": [
+      "spacecraft_mobs:pallastre/blesse1",
+      "spacecraft_mobs:pallastre/blesse2",
+      "spacecraft_mobs:pallastre/blesse3"
+    ]
+  },
+  "pallastre.mort": {
+    "subtitle": "subtitles.spacecraft_mobs.pallastre.mort",
+    "sounds": [
+      "spacecraft_mobs:pallastre/mort1"
+    ]
+  },
+  "maxi.rugit": {
+    "subtitle": "subtitles.spacecraft_mobs.maxi.rugit",
+    "sounds": [
+      "spacecraft_mobs:maxi/rugit1",
+      "spacecraft_mobs:maxi/rugit2",
+      "spacecraft_mobs:maxi/rugit3"
+    ]
+  },
+  "maxi.creuse": {
+    "subtitle": "subtitles.spacecraft_mobs.maxi.creuse",
+    "sounds": [
+      "spacecraft_mobs:maxi/creuse1",
+      "spacecraft_mobs:maxi/creuse2",
+      "spacecraft_mobs:maxi/creuse3"
+    ]
+  },
+  "maxi.jaillit": {
+    "subtitle": "subtitles.spacecraft_mobs.maxi.jaillit",
+    "sounds": [
+      "spacecraft_mobs:maxi/jaillit1",
+      "spacecraft_mobs:maxi/jaillit2"
+    ]
+  },
+  "maxi.mord": {
+    "subtitle": "subtitles.spacecraft_mobs.maxi.mord",
+    "sounds": [
+      "spacecraft_mobs:maxi/mord1",
+      "spacecraft_mobs:maxi/mord2",
+      "spacecraft_mobs:maxi/mord3"
+    ]
+  },
+  "maxi.accelere": {
+    "subtitle": "subtitles.spacecraft_mobs.maxi.accelere",
+    "sounds": [
+      "spacecraft_mobs:maxi/accelere1"
+    ]
+  },
+  "maxi.blesse": {
+    "subtitle": "subtitles.spacecraft_mobs.maxi.blesse",
+    "sounds": [
+      "spacecraft_mobs:maxi/blesse1",
+      "spacecraft_mobs:maxi/blesse2",
+      "spacecraft_mobs:maxi/blesse3"
+    ]
+  },
+  "maxi.mort": {
+    "subtitle": "subtitles.spacecraft_mobs.maxi.mort",
+    "sounds": [
+      "spacecraft_mobs:maxi/mort1"
+    ]
+  },
+  "beant.trou_noir": {
+    "subtitle": "subtitles.spacecraft_mobs.beant.trou_noir",
+    "sounds": [
+      {
+        "name": "spacecraft_mobs:beant/trou_noir",
+        "stream": true
+      }
+    ]
+  },
+  "etabli.allume": {
+    "subtitle": "subtitles.spacecraft_mobs.etabli.allume",
+    "sounds": [
+      "spacecraft_mobs:etabli/allume1"
+    ]
+  },
+  "etabli.travail": {
+    "subtitle": "subtitles.spacecraft_mobs.etabli.travail",
+    "sounds": [
+      "spacecraft_mobs:etabli/travail1",
+      "spacecraft_mobs:etabli/travail2",
+      "spacecraft_mobs:etabli/travail3"
+    ]
+  },
+  "etabli.fini": {
+    "subtitle": "subtitles.spacecraft_mobs.etabli.fini",
+    "sounds": [
+      "spacecraft_mobs:etabli/fini1"
+    ]
+  },
+  "etabli.panne": {
+    "subtitle": "subtitles.spacecraft_mobs.etabli.panne",
+    "sounds": [
+      "spacecraft_mobs:etabli/panne1"
+    ]
+  }
+}

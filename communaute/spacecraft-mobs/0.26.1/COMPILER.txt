@@ -1,0 +1,12 @@
+COMPILER SPACECRAFT MOBS
+
+1. Installe un JDK 25 et verifie que JAVA_HOME pointe dessus.
+2. Copie spacecraft-0.3.0.jar dans le dossier libs.
+3. Ouvre un terminal dans ce dossier, puis :
+     Windows :      .\gradlew.bat build
+     Mac / Linux :  sh gradlew build
+   La premiere fois, Gradle se telecharge avec Minecraft, Fabric et GeckoLib : il faut Internet.
+4. Le jar est dans build/libs. Prends celui sans "-sources".
+
+Pour un IDE (IntelliJ IDEA) : Ouvrir, puis choisis ce dossier.
+La version du mod se change dans gradle.properties ET dans src/main/resources/fabric.mod.json.

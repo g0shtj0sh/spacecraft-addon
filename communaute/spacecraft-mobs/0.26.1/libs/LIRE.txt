@@ -1,0 +1,2 @@
+Copie ici spacecraft-0.3.0.jar (il est dans le dossier mods de ton instance).
+Il n'est pas fourni : SpaceCraft n'est pas a nous, ne le mets pas dans un zip que tu partages.

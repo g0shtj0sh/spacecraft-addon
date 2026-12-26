@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "build_stage=complete": {
+   "model": "spacecraft_mobs:block/inhibitor"
+  },
+  "build_stage=damaged": {
+   "model": "spacecraft_mobs:block/inhibitor"
+  },
+  "build_stage=partial": {
+   "model": "spacecraft_mobs:block/inhibitor_partial"
+  },
+  "build_stage=frame": {
+   "model": "spacecraft:block/construction_frame"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "spacecraft_mobs:block/ore_overlay",
+  "textures": {
+    "base": "minecraft:block/deepslate",
+    "overlay": "spacecraft_mobs:block/olivine_ore_overlay"
+  }
+}

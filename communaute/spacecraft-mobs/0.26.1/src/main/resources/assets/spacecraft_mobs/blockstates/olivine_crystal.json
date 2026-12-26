@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=up": [
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal"
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_2"
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_3"
+      }
+    ],
+    "facing=down": [
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal",
+        "x": 180
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_2",
+        "x": 180
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_3",
+        "x": 180
+      }
+    ],
+    "facing=north": [
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal",
+        "x": 90
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_2",
+        "x": 90
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_3",
+        "x": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_2",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_3",
+        "x": 90,
+        "y": 180
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_3",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_2",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "spacecraft_mobs:block/olivine_crystal_3",
+        "x": 90,
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "spacecraft_mobs:block/inhibitor_item",
+ "textures": {
+  "t": "spacecraft_mobs:block/inhibitor_partial",
+  "particle": "spacecraft_mobs:block/inhibitor_partial"
+ }
+}

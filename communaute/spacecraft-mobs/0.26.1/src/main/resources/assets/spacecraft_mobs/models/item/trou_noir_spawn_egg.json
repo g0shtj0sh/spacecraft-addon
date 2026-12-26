@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "spacecraft_mobs:item/trou_noir_spawn_egg"
+  }
+}

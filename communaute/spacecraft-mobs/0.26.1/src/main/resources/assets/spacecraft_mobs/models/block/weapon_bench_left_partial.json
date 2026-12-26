@@ -1,0 +1,11 @@
+{
+ "parent": "spacecraft_mobs:block/weapon_bench_left",
+ "textures": {
+  "particle": "spacecraft_mobs:block/weapon_bench_partial",
+  "t": "spacecraft_mobs:block/weapon_bench_partial",
+  "holo": {
+   "force_translucent": true,
+   "sprite": "spacecraft_mobs:block/weapon_bench_holo_off"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "package": "com.spacecraftmobs.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AsteroidOlivineMixin",
+    "ConstructionContentsMixin",
+    "ConstructionListMixin",
+    "ConstructionToolMixin",
+    "ShipBenchMixin",
+    "ShipRulesMixin"
+  ],
+  "client": [
+    "client.AbstractClientPlayerMixin",
+    "client.AvatarRendererMixin",
+    "client.HumanoidModelMixin",
+    "client.ItemInHandLayerMixin",
+    "client.ItemInHandRendererMixin",
+    "client.MachineLayoutMixin",
+    "client.MachineScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -1,0 +1,118 @@
+{
+ "variants": {
+  "build_stage=complete,facing=north,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left"
+  },
+  "build_stage=complete,facing=north,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right"
+  },
+  "build_stage=complete,facing=east,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left",
+   "y": 90
+  },
+  "build_stage=complete,facing=east,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right",
+   "y": 90
+  },
+  "build_stage=complete,facing=south,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left",
+   "y": 180
+  },
+  "build_stage=complete,facing=south,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right",
+   "y": 180
+  },
+  "build_stage=complete,facing=west,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left",
+   "y": 270
+  },
+  "build_stage=complete,facing=west,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right",
+   "y": 270
+  },
+  "build_stage=partial,facing=north,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_partial"
+  },
+  "build_stage=partial,facing=north,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_partial"
+  },
+  "build_stage=partial,facing=east,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_partial",
+   "y": 90
+  },
+  "build_stage=partial,facing=east,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_partial",
+   "y": 90
+  },
+  "build_stage=partial,facing=south,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_partial",
+   "y": 180
+  },
+  "build_stage=partial,facing=south,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_partial",
+   "y": 180
+  },
+  "build_stage=partial,facing=west,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_partial",
+   "y": 270
+  },
+  "build_stage=partial,facing=west,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_partial",
+   "y": 270
+  },
+  "build_stage=damaged,facing=north,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_damaged"
+  },
+  "build_stage=damaged,facing=north,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_damaged"
+  },
+  "build_stage=damaged,facing=east,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_damaged",
+   "y": 90
+  },
+  "build_stage=damaged,facing=east,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_damaged",
+   "y": 90
+  },
+  "build_stage=damaged,facing=south,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_damaged",
+   "y": 180
+  },
+  "build_stage=damaged,facing=south,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_damaged",
+   "y": 180
+  },
+  "build_stage=damaged,facing=west,part=left": {
+   "model": "spacecraft_mobs:block/weapon_bench_left_damaged",
+   "y": 270
+  },
+  "build_stage=damaged,facing=west,part=right": {
+   "model": "spacecraft_mobs:block/weapon_bench_right_damaged",
+   "y": 270
+  },
+  "build_stage=frame,facing=north,part=left": {
+   "model": "spacecraft:block/construction_frame"
+  },
+  "build_stage=frame,facing=north,part=right": {
+   "model": "spacecraft:block/construction_frame"
+  },
+  "build_stage=frame,facing=east,part=left": {
+   "model": "spacecraft:block/construction_frame"
+  },
+  "build_stage=frame,facing=east,part=right": {
+   "model": "spacecraft:block/construction_frame"
+  },
+  "build_stage=frame,facing=south,part=left": {
+   "model": "spacecraft:block/construction_frame"
+  },
+  "build_stage=frame,facing=south,part=right": {
+   "model": "spacecraft:block/construction_frame"
+  },
+  "build_stage=frame,facing=west,part=left": {
+   "model": "spacecraft:block/construction_frame"
+  },
+  "build_stage=frame,facing=west,part=right": {
+   "model": "spacecraft:block/construction_frame"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "spacecraft_mobs",
+  "version": "0.26.1",
+  "name": "SpaceCraft Mobs",
+  "description": "Addon de SpaceCraft : créatures de l'espace (Pallastre, Mangeur de coque, Béant) et minerai d'olivine.",
+  "license": "All-Rights-Reserved",
+  "icon": "assets/spacecraft_mobs/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.spacecraftmobs.SpaceCraftMobs"
+    ],
+    "client": [
+      "com.spacecraftmobs.client.SpaceCraftMobsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": ">=0.3.0",
+    "geckolib": ">=5.5.0"
+  },
+  "mixins": [
+    "spacecraft_mobs.mixins.json"
+  ]
+}

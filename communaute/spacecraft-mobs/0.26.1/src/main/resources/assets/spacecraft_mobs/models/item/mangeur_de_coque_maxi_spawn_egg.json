@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "spacecraft_mobs:item/mangeur_de_coque_maxi_spawn_egg"
+  }
+}
