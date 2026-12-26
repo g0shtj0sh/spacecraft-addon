@@ -13,8 +13,10 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | Titre | Catégorie | Auteur | Dernière version | Licence |
 |---|---|---|---|---|
 | [Medical Room \(modèle 3D\)](medical-room-modele-3d/) | Modèle 3D | ⟡ JOSH ⟡ | [1.0.0](medical-room-modele-3d/1.0.0/) | CC-BY-4.0 |
+| [Navette a Hydrogene](navette-a-hydrogene/) | Blueprint | Maxou | [1.0](navette-a-hydrogene/1.0/) | CC0-1.0 |
 | [SC Resizer](sc-resizer/) | Addon | ⟡ JOSH ⟡ | [0.1.0](sc-resizer/0.1.0/) | MIT |
 | [SCTOOL UI](sctool-ui/) | Addon | Maxou | [1.0.0](sctool-ui/1.0.0/) | MIT |
+| [Space and addition](spaceshield/) | Addon | Maxou | [2.0.0](spaceshield/2.0.0/) | MIT |
 | [SpaceBounty](spacebounty/) | Addon | Maxou | [0.2.4](spacebounty/0.2.4/) | MIT |
 | [SpaceBuild Ship](spacebuild-ship/) | Addon | Maxou | [0.1.2](spacebuild-ship/0.1.2/) | MIT |
 | [SpaceChat](spacechat/) | Addon | Maxou | [0.2.1](spacechat/0.2.1/) | MIT |
@@ -24,7 +26,6 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [SpaceDeco](spacedeco/) | Addon | Maxou | [1.1.0](spacedeco/1.1.0/) | MIT |
 | [SpaceGuide](spaceguide/) | Addon | Maxou | [0.2.1](spaceguide/0.2.1/) | MIT |
 | [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.1](spacemenu/0.4.1/) | MIT |
-| [SpaceShield](spaceshield/) | Addon | Maxou | [2.0.0](spaceshield/2.0.0/) | MIT |
 | [SpaceStorage](spacestorage/) | Addon | Maxou | [1.0.0](spacestorage/1.0.0/) | MIT |
 | [SpaceTractor](spacetractor/) | Addon | Maxou | [1.0.0](spacetractor/1.0.0/) | MIT |
 | [SpaceUI](spaceui/) | Texture pack | Maxou | [1.1](spaceui/1.1/) | CC-BY-4.0 |
