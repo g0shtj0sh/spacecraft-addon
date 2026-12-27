@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "fr.scaddons.resizer.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BruitMixin",
+    "FicheMixin",
+    "MasseMixin",
+    "PeintureMixin",
+    "PipetteMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

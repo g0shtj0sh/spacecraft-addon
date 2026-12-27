@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "fr.scaddons.resizer.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ApercuMixin",
+    "ChatAcces",
+    "ClavierMixin",
+    "ClicMixin",
+    "ContourMixin",
+    "EcranAcces",
+    "HudAcces",
+    "MoletteMixin",
+    "PanneauMixin",
+    "RaccordMixin",
+    "VaisseauMixin",
+    "VueAcces"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
