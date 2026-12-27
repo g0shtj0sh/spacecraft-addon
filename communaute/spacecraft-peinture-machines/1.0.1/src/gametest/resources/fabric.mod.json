@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_peinture_machines_essais",
+	"version": "1.0.0",
+	"name": "SpaceCraft Peinture Machines (essais)",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["com.spacecraftpeinture.essais.ServerTrials"],
+		"fabric-client-gametest": ["com.spacecraftpeinture.essais.ClientTrials"]
+	},
+	"depends": { "spacecraft_peinture_machines": "*" }
+}

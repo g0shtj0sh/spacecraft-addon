@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_peinture_machines",
+	"version": "${version}",
+	"name": "SpaceCraft Peinture Machines",
+	"description": "Le pistolet à peinture de SpaceCraft (par Oxilac) peint aussi les machines, les réacteurs et les propulseurs. Addon créé par Feroz.",
+	"authors": ["Feroz"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"client": ["com.spacecraftpeinture.client.PeintureClient"]
+	},
+	"mixins": [
+		"spacecraft_peinture_machines.mixins.json",
+		{ "config": "spacecraft_peinture_machines.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": ">=0.3.0"
+	}
+}

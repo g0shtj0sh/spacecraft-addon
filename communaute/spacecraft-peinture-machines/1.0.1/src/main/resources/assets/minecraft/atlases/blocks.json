@@ -1,0 +1,12 @@
+{
+	"sources": [
+		{
+			"type": "spacecraft_peinture_machines:coques",
+			"exclues": "(armor|window|wheel|.*_ore$|raw_|.*_partial$|construction_frame|hangar|sliding_door|cockpit|.*turret|missile).*",
+			"gardees": "(.*(_dark|_fan|_engine|_pipe|_chrome_in|_trim|_hearth|_copper|_hazard|small_reactor_console|refinery_console|_screen|_sign|_ports|_bay|solar_panel_top)|small_reactor_vessel|se_(dark|vent|grate|port|copper)|machine_parts)(_damaged)?",
+			"claires": ["block/hydrogen_thruster_nozzle_hot", "block/hydrogen_thruster_nozzle_hot_damaged", "block/large_hydrogen_thruster_nozzle_hot", "block/large_hydrogen_thruster_nozzle_hot_damaged"],
+			"mixtes": ["block/large_reactor_console", "block/large_reactor_console_damaged"],
+			"entieres": ["block/hydrogen_thruster_armor", "block/large_hydrogen_thruster_armor"]
+		}
+	]
+}
