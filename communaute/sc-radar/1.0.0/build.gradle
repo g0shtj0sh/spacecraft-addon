@@ -1,0 +1,47 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base { archivesName = 'sc-radar' }
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		"spaceradar" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// La partie d'essai : gradlew runEssai
+loom.runs.register('essai') {
+	client()
+	runDir 'run/essai'
+	programArgs '--username', 'Testeur', '--width', '1600', '--height', '900', '--quickPlaySingleplayer', providers.gradleProperty('monde').getOrElse('Essai')
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// SpaceCraft n'est jamais inclus dans l'addon : on compile seulement contre son jar.
+	compileOnly files('libs/spacecraft-0.4.0.jar')
+	clientCompileOnly files('libs/spacecraft-0.4.0.jar')
+	runtimeOnly files('libs/spacecraft-0.4.0.jar')
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
