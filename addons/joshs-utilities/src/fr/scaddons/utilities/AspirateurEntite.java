@@ -44,6 +44,8 @@ public class AspirateurEntite extends ModuleEntite implements ConveyorEndpoint {
     @Override public Container conveyorInventory() { return VIDE; }
     @Override public boolean canConveyorExtract(int i) { return false; }
     @Override public boolean canConveyorInsert(int i, ItemStack s) { return false; }
+    /** Aucune place ici : abîmé ou inachevé, il ne doit pas bloquer l'éjection du réseau (règle de la 0.4.0, comme les machines du jeu). */
+    @Override public boolean takesDeposits() { return false; }
     @Override protected void saveAdditional(ValueOutput o) { super.saveAdditional(o); o.putInt("tri", tri.ordinal()); o.putInt("portee", portee); o.putString("liste", String.join(" ", liste.stream().map(i -> BuiltInRegistries.ITEM.getKey(i).toString()).toList())); }
     @Override protected void loadAdditional(ValueInput i) {
         super.loadAdditional(i); tri = Tri.values()[Math.clamp(i.getIntOr("tri", 0), 0, 2)]; portee = Math.clamp(i.getIntOr("portee", 6), 1, 32); liste.clear();

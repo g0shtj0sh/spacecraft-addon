@@ -4,22 +4,14 @@
   "jar": "joshs-utilities",
   "categorie": "Vaisseaux",
   "cote": "client-serveur",
-  "resume": "Des machines pour ton vaisseau ou ta base : champ de force étanche, bouclier, camouflage, stockage central, aspirateur, sono avec micro, et jukebox avec enceintes.",
+  "resume": "Des machines pour ton vaisseau ou ta base : camouflage, stockage central, aspirateur, sono avec micro, et jukebox avec enceintes.",
   "dependances": [
-    "SpaceCraft 0.3.0",
+    "SpaceCraft 0.4.0",
     "Fabric API"
   ],
   "serveur_officiel": false,
   "elargir": "outils/Elargir.java",
   "captures": [
-    {
-      "fichier": "1-champ-de-force.webp",
-      "legende": "Le champ de force ferme le hangar : l'air reste, les vaisseaux passent"
-    },
-    {
-      "fichier": "2-bouclier-encaisse.webp",
-      "legende": "Le bouclier encaisse un choc (avec Photon)"
-    },
     {
       "fichier": "3-camouflage.webp",
       "legende": "Le même vaisseau camouflé"
