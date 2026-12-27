@@ -15,7 +15,6 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [Chasseur\-T \(T\-Fighter\)](chasseur-t-t-fighter/) | Blueprint | ⟡ JOSH ⟡ | [3](chasseur-t-t-fighter/3/) | CC-BY-4.0 |
 | [Medical Room \(modèle 3D\)](medical-room-modele-3d/) | Modèle 3D | ⟡ JOSH ⟡ | [1.0.0](medical-room-modele-3d/1.0.0/) | CC-BY-4.0 |
 | [Navette a Hydrogene](navette-a-hydrogene/) | Blueprint | Maxou | [1.0](navette-a-hydrogene/1.0/) | CC0-1.0 |
-| [Sanaéa](sanaea/) | Addon | 🩸Hericendre📜 🍫 | [V1](sanaea/V1/) | LGPL-3.0-only |
 | [SC Resizer](sc-resizer/) | Addon | ⟡ JOSH ⟡ | [0.1.0](sc-resizer/0.1.0/) | MIT |
 | [SCTOOL UI](sctool-ui/) | Addon | Maxou | [1.0.0](sctool-ui/1.0.0/) | MIT |
 | [Space and addition](spaceshield/) | Addon | Maxou | [2.0.0](spaceshield/2.0.0/) | MIT |

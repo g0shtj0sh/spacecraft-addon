@@ -1,1 +1,0 @@
-{"schemaVersion": 1, "id": "kepla_arene", "version": "1.0.0", "name": "Ar\u00e8ne des Mangari", "environment": "*", "depends": {"minecraft": "~26.2", "fabric-api": "*", "kepla": "*"}}
