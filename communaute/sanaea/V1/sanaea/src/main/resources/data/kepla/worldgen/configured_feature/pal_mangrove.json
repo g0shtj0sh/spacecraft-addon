@@ -1,0 +1,28 @@
+{
+  "type": "kepla:paletuvier",
+  "config": {
+    "stilt": {
+      "min": 2,
+      "max": 3
+    },
+    "height": {
+      "min": 5,
+      "max": 7
+    },
+    "limbs": {
+      "min": 3,
+      "max": 5
+    },
+    "limb_length": 4,
+    "roots": {
+      "min": 4,
+      "max": 5
+    },
+    "root_spread": {
+      "min": 3,
+      "max": 5
+    },
+    "lean": 0.25,
+    "thick": false
+  }
+}

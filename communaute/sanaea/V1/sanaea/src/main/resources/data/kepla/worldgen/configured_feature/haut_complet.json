@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:sequence",
+  "config": {
+    "features": [
+      {
+        "feature": "kepla:haut_jungle",
+        "placement": []
+      },
+      {
+        "feature": "kepla:racines",
+        "placement": []
+      }
+    ]
+  }
+}

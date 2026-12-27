@@ -1,0 +1,11 @@
+{
+  "type": "kepla:minerais",
+  "config": {
+    "excluded": [
+      "redstone"
+    ],
+    "multipliers": {
+      "uranium": 1
+    }
+  }
+}

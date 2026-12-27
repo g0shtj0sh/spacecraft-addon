@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:sequence",
+  "config": {
+    "features": [
+      {
+        "feature": "kepla:mega_jungle_tree",
+        "placement": []
+      },
+      {
+        "feature": "kepla:racines",
+        "placement": []
+      }
+    ]
+  }
+}

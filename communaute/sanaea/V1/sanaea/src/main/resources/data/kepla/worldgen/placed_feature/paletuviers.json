@@ -1,0 +1,51 @@
+{
+  "feature": "kepla:paletuviers",
+  "placement": [
+    {
+      "type": "kepla:spaced",
+      "spacing": 16,
+      "separation": 9
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 7
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -1,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
