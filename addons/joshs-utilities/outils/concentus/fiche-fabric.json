@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "id": "io_github_jaredmdobson_concentus", "version": "1.0.2", "name": "concentus", "description": "Décodeur Opus en Java, non modifié (https://github.com/lostromb/concentus)", "license": "BSD-3-Clause", "environment": "*", "custom": {"fabric-loom:generated": true}}

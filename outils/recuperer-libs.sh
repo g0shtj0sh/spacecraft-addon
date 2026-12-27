@@ -64,6 +64,16 @@ done
 echo "Distant Horizons (SpaceCraft Horizon s'en sert s'il est installé) :"
 telecharger "https://cdn.modrinth.com/data/uCdwusMi/versions/P7LAZZ88/DistantHorizons-3.4.1-26.2-fabric-neoforge.jar" "DistantHorizons-3.4.1-26.2-fabric-neoforge.jar"
 
+echo "Josh's Utilities (Simple Voice Chat, OpenAL, et Concentus, embarqué dans son jar) :"
+MAXHENKEL="https://maven.maxhenkel.de/repository/public/de/maxhenkel"
+telecharger "$MAXHENKEL/voicechat/voicechat-api/2.6.0/voicechat-api-2.6.0.jar" "voicechat-api-2.6.0.jar"
+telecharger "$MAXHENKEL/lame4j/lame4j/2.1.5/lame4j-2.1.5.jar" "lame4j-2.1.5.jar"
+for nom in lwjgl lwjgl-openal; do
+    telecharger "https://repo1.maven.org/maven2/org/lwjgl/$nom/3.4.1/$nom-3.4.1.jar" "$nom-3.4.1.jar"
+done
+# Aucun binaire dans le dépôt : ce script vérifie l'empreinte du jar public et le pose dans l'addon et dans libs/
+python3 addons/joshs-utilities/outils/concentus.py libs
+
 if ! ls libs/spacecraft-0.*.jar >/dev/null 2>&1; then
     echo
     echo "Il manque le jar de SpaceCraft (0.2.0 ou 0.3.0 selon l'addon, un seul à la fois) : copie-le dans libs/ depuis le dossier mods/ de ton instance SpaceCraft."

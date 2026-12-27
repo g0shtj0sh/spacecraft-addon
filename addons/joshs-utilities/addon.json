@@ -1,0 +1,51 @@
+{
+  "slug": "joshs-utilities",
+  "nom": "Josh's Utilities",
+  "jar": "joshs-utilities",
+  "categorie": "Vaisseaux",
+  "cote": "client-serveur",
+  "resume": "Des machines pour ton vaisseau ou ta base : champ de force étanche, bouclier, camouflage, stockage central, aspirateur, sono avec micro, et jukebox avec enceintes.",
+  "dependances": [
+    "SpaceCraft 0.3.0",
+    "Fabric API"
+  ],
+  "serveur_officiel": false,
+  "elargir": "outils/Elargir.java",
+  "captures": [
+    {
+      "fichier": "1-champ-de-force.webp",
+      "legende": "Le champ de force ferme le hangar : l'air reste, les vaisseaux passent"
+    },
+    {
+      "fichier": "2-bouclier-encaisse.webp",
+      "legende": "Le bouclier encaisse un choc (avec Photon)"
+    },
+    {
+      "fichier": "3-camouflage.webp",
+      "legende": "Le même vaisseau camouflé"
+    },
+    {
+      "fichier": "4-stockage-central.webp",
+      "legende": "Le stockage central : tous les conteneurs reliés dans un seul écran"
+    },
+    {
+      "fichier": "5-aspirateur.webp",
+      "legende": "L'aspirateur : quoi ramasser, jusqu'où, et ses bouches"
+    },
+    {
+      "fichier": "6-sono.webp",
+      "legende": "La station Sono et ses haut-parleurs"
+    },
+    {
+      "fichier": "7-jukebox.webp",
+      "legende": "Le jukebox dans un salon, avec une enceinte au mur"
+    },
+    {
+      "fichier": "8-ecran-jukebox.webp",
+      "legende": "L'écran du jukebox : la musique en cours, la file et qui peut changer"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "sous_titre": "addon non officiel pour SpaceCraft"
+}

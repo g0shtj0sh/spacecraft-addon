@@ -1,0 +1,1 @@
+{"required": true, "package": "fr.scaddons.utilities.client.mixin", "compatibilityLevel": "JAVA_25", "client": ["ApresMonde", "Copie", "LumiereVaisseau", "LumiereSuivi", "LumiereFil", "MainMoi", "MainAutres", "EtatRendu", "Maille", "Mailleur", "PaletteServeur", "VueVaisseau", "RenduVaisseau"], "injectors": {"defaultRequire": 1}}

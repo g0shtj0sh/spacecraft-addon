@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "joshs_utilities",
+  "version": "0.2.0",
+  "name": "Josh's Utilities",
+  "description": "Des modules pratiques pour SpaceCraft.",
+  "authors": [
+    "Josh"
+  ],
+  "icon": "assets/joshs_utilities/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "fr.scaddons.utilities.Utilities"
+    ],
+    "client": [
+      "fr.scaddons.utilities.client.Effets",
+      "fr.scaddons.utilities.client.JukeboxClient"
+    ],
+    "voicechat": [
+      "fr.scaddons.utilities.Vocal",
+      "fr.scaddons.utilities.VocalJukebox"
+    ]
+  },
+  "mixins": [
+    "joshs_utilities.mixins.json",
+    {
+      "config": "joshs_utilities.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": ">=0.3.0"
+  },
+  "suggests": {
+    "voicechat": ">=2.6.0"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/concentus-1.0.2.jar"
+    }
+  ]
+}

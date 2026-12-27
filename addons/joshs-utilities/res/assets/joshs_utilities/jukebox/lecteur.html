@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#y{width:100%;height:100%;display:block;border:0}</style><div id="y"></div>
+<script>
+// Le lecteur YouTube officiel, tel quel : rien devant, publicités intactes. Il parle au jeu par la console (« JU {json} »), le jeu l'appelle par JU.
+let p, liste = false, vol = -1;
+// Tout en ASCII : un emoji ou un accent dans le titre fait arriver la ligne coupée dans le jeu.
+const dire = o => console.log('JU ' + JSON.stringify(o).replace(/[^\x20-\x7e]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+const JU = {
+  video(id, s) { liste = false; p.loadVideoById(id, s); },
+  // Une playlist sert seulement à lire ses identifiants : le serveur en fait une file, commune à tous.
+  liste(id) { liste = true; p.cuePlaylist({listType: 'playlist', list: id, index: 0}); },
+  pause() { p.pauseVideo(); }, joue() { p.playVideo(); }, cale(s) { p.seekTo(s, true); },
+  volume(v) { if (v === vol) return; vol = v; if (v > 0) { p.setVolume(v); p.unMute(); } else p.mute(); }
+};
+function etat() {
+  if (!p || !p.getPlayerState) return;
+  if (liste) { const l = p.getPlaylist(); if (l && l.length) dire({liste: l.slice(0, 20)}); return; }
+  const d = p.getVideoData() || {};
+  dire({etat: p.getPlayerState(), temps: p.getCurrentTime() || 0, duree: p.getDuration() || 0, titre: d.title || '', id: d.video_id || ''});
+}
+function onYouTubeIframeAPIReady() {
+  p = new YT.Player('y', {width: '100%', height: '100%', playerVars: {origin: location.origin, playsinline: 1}, events: {
+    onReady: () => { p.mute(); dire({pret: true}); }, onStateChange: etat, onError: e => dire({erreur: e.data}), onAutoplayBlocked: () => dire({bloque: true})}});
+}
+setInterval(etat, 1000);
+const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => dire({injoignable: true}); document.head.append(s);
+</script>
