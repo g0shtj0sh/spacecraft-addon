@@ -27,6 +27,10 @@ public final class Recorder {
     private static boolean active;
     private static final List<Op> OPS = new ArrayList<>();
     private static PanelCap panel;
+    /** Second cadre dessiné par le même élément (bouclier, sous VAISSEAU) : gardé à part. */
+    private static boolean inSub;
+    private static final List<Op> SUB_OPS = new ArrayList<>();
+    private static PanelCap subPanel;
 
     private Recorder() {
     }
@@ -35,10 +39,25 @@ public final class Recorder {
         active = true;
         OPS.clear();
         panel = null;
+        inSub = false;
+        SUB_OPS.clear();
+        subPanel = null;
     }
 
     public static void stop() {
         active = false;
+    }
+
+    public static void sub(boolean on) {
+        inSub = active && on;
+    }
+
+    public static List<Op> subOps() {
+        return SUB_OPS;
+    }
+
+    public static PanelCap subPanel() {
+        return subPanel;
     }
 
     public static List<Op> ops() {
@@ -51,19 +70,21 @@ public final class Recorder {
 
     public static boolean fill(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int color) {
         if (!active) return false;
-        OPS.add(new Op(FILL, x0, y0, x1, y1, color, null, null, false, new Matrix3x2f(g.pose())));
+        (inSub ? SUB_OPS : OPS).add(new Op(FILL, x0, y0, x1, y1, color, null, null, false, new Matrix3x2f(g.pose())));
         return true;
     }
 
     public static boolean text(GuiGraphicsExtractor g, int type, Font font, Object content, int x, int y, int color, boolean shadow) {
         if (!active) return false;
-        OPS.add(new Op(type, x, y, x, y, color, font, content, shadow, new Matrix3x2f(g.pose())));
+        (inSub ? SUB_OPS : OPS).add(new Op(type, x, y, x, y, color, font, content, shadow, new Matrix3x2f(g.pose())));
         return true;
     }
 
     public static boolean panel(GuiGraphicsExtractor g, int x0, int y0, int height, Component title) {
         if (!active) return false;
-        if (panel == null) panel = new PanelCap(x0, y0, height, title, new Matrix3x2f(g.pose()), OPS.size());
+        if (inSub) {
+            if (subPanel == null) subPanel = new PanelCap(x0, y0, height, title, new Matrix3x2f(g.pose()), 0);
+        } else if (panel == null) panel = new PanelCap(x0, y0, height, title, new Matrix3x2f(g.pose()), OPS.size());
         return true;
     }
 

@@ -6,7 +6,7 @@ Règle l'interface de SpaceCraft comme tu veux : chaque panneau du HUD se dépla
 ligne par ligne, et un thème change les couleurs de toutes les interfaces du mod.
 
 - **Côté** : client seulement (rien à installer sur le serveur).
-- **Dépend de** : SpaceCraft 0.3.0 exactement, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.2.0, garde la version 0.3.1.
+- **Dépend de** : SpaceCraft 0.4.0 ou 0.4.1, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.3.0, garde la version 0.4.1 ; avec la 0.2.0, la 0.3.1.
 
 ## Ce que ça fait
 - **Mode édition** (touche **F6**, ou `/hud`) : glisser un panneau = le déplacer, molette = changer sa taille,
@@ -16,6 +16,7 @@ ligne par ligne, et un thème change les couleurs de toutes les interfaces du mo
   soudeuse et meuleuse, projection, panneau de boutons, barre du siège, messages d'action, GPS, réticule d'orbite,
   pilotage à distance et vue de la caméra (son viseur reste au centre).
 - La taille du HUD de SpaceCraft (Options > SpaceCraft) est prise en compte.
+- **Bouclier** (SpaceCraft 0.4) : son panneau suit le panneau Vaisseau, à la même taille, et se masque avec lui. Il ne se règle pas à part.
 - Lignes à cocher dans les panneaux SUIT, vaisseau et siège (les suivantes remontent).
 - Infos à ajouter : position XYZ, chunk, direction, vitesse, altitude, dimension, biome, heure, FPS ;
   et des panneaux « INFOS » en plus, du même style.
@@ -31,4 +32,4 @@ et rejoue leurs ordres de dessin à la position, à l'échelle et avec les coule
 Toute la logique (valeurs, alertes, clignotements) reste celle de SpaceCraft.
 
 ## Compiler
-Cette version se compile avec `spacecraft-0.3.0.jar` à la place de `spacecraft-0.2.0.jar` dans `libs/` (un seul des deux à la fois).
+Cette version se compile avec `spacecraft-0.4.0.jar` à la place de `spacecraft-0.3.0.jar` dans `libs/` (un seul des deux à la fois).

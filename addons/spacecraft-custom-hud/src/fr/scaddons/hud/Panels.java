@@ -79,7 +79,7 @@ public final class Panels {
         "alerts", new float[] {0.5F, -164, 0.5F, 22, 150, 32},
         "navigation", new float[] {1F, -156, 1F, -38, 150, 32},
         "messages", new float[] {0.5F, -75, 1F, -72, 150, 32},
-        "toolbar", new float[] {0.5F, -92, 1F, -23, 184, 23},
+        "toolbar", new float[] {0.5F, -113, 1F, -23, 226, 23},
         "remote", new float[] {0.5F, -75, 0, 6, 150, 52},
         "camera", new float[] {1F, -156, 0, 6, 150, 82});
 

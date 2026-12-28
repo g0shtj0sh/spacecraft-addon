@@ -162,6 +162,8 @@ public final class HudWrap {
         }
         Recorder.PanelCap cap = Recorder.panel();
         List<Recorder.Op> ops = new ArrayList<>(Recorder.ops());
+        Recorder.PanelCap sub = Recorder.subPanel();
+        List<Recorder.Op> subOps = new ArrayList<>(Recorder.subOps());
         if (cap == null) {
             for (Recorder.Op op : ops) replayAt(g, op, op.pose());
             return;
@@ -247,6 +249,45 @@ public final class HudWrap {
             g.pose().popMatrix();
         }
         Layout.drawn(def.id(), x, y, WIDTH * s, height * s);
+        if (sub != null) drawSub(g, font, p0, capInv, sub, subOps, cfg.deplace, x, y, height, s, k0);
+    }
+
+    /** Panneau du bouclier : même échelle que VAISSEAU, à côté de lui où qu'il soit posé. */
+    private static void drawSub(GuiGraphicsExtractor g, Font font, Matrix3x2f p0, Matrix3x2f capInv, Recorder.PanelCap sub,
+                                List<Recorder.Op> ops, boolean moved, float x, float y, int height, float s, float k) {
+        float top = (com.spacecraft.client.remote.ClientRemoteView.hasSession() ? com.spacecraft.client.remote.RemoteHud.bottom() + SUB_GAP
+            : HudPalette.MARGIN) * k;
+        float[] at = subPlace(moved, x, y, height, sub.height(), s, k, top, g.guiWidth(), g.guiHeight());
+        Matrix3x2f w = new Matrix3x2f(p0).translate(at[0], at[1]).scale(s).translate(-sub.x0(), -sub.y0());
+        g.pose().pushMatrix();
+        try {
+            g.pose().set(new Matrix3x2f(w).mul(new Matrix3x2f(capInv).mul(sub.pose())));
+            HudPalette.panel(g, font, sub.x0(), sub.y0(), sub.height(), sub.title());
+            for (Recorder.Op op : ops) {
+                g.pose().set(new Matrix3x2f(w).mul(new Matrix3x2f(capInv).mul(op.pose())));
+                Recorder.replay(g, op);
+            }
+        } finally {
+            g.pose().popMatrix();
+        }
+    }
+
+    private static final int SUB_GAP = 4;
+    /** Bas de l'écran laissé libre par SpaceCraft (barre d'objets, cœurs, bulles). */
+    private static final int VITALS = 50;
+
+    /**
+     * Coin haut-gauche du panneau du bouclier. Comme SpaceCraft : sous VAISSEAU, sinon à sa droite en haut de l'écran (top).
+     * VAISSEAU déplacé par le joueur : dessous, sinon dessus, sinon à côté.
+     */
+    public static float[] subPlace(boolean moved, float x, float y, int height, int subHeight, float s, float k, float top, int sw, int sh) {
+        float w = WIDTH * s, h = subHeight * s, gap = SUB_GAP * s;
+        float below = y + height * s + gap;
+        if (below + h <= sh - VITALS * k) return new float[] {x, below};
+        if (moved && y - gap - h >= 0) return new float[] {x, y - gap - h};
+        float side = x + w + gap;
+        if (side + w > sw && x - gap - w >= 0) side = x - gap - w;
+        return new float[] {clamp(side, 0, sw - w), clamp(moved ? y : top, 0, sh - h)};
     }
 
     /** SpaceCraft empile VAISSEAU/SIÈGE sous SUIT : on suit la vraie hauteur de SUIT (lignes masquées, échelle). */
@@ -312,9 +353,9 @@ public final class HudWrap {
                 any = Bounds.stop();
             }
             if (any) {
-                float w = Bounds.maxX() - Bounds.minX(), h = Bounds.maxY() - Bounds.minY();
-                Layout.base(def.id(), Bounds.minX(), Bounds.minY(), w, h);
-                Layout.drawn(def.id(), Bounds.minX(), Bounds.minY(), w, h);
+                float bx = left(def, g), w = right(def, g) - bx, h = Bounds.maxY() - Bounds.minY();
+                Layout.base(def.id(), bx, Bounds.minY(), w, h);
+                Layout.drawn(def.id(), bx, Bounds.minY(), w, h);
             }
             return;
         }
@@ -328,7 +369,7 @@ public final class HudWrap {
             any = Bounds.stop();
         }
         if (!any) return;
-        float bx = Bounds.minX(), by = Bounds.minY(), w = Bounds.maxX() - bx, h = Bounds.maxY() - by;
+        float bx = left(def, g), by = Bounds.minY(), w = right(def, g) - bx, h = Bounds.maxY() - by;
         Layout.base(def.id(), bx, by, w, h);
         Layout.Rect r = place(def, cfg, bx, by, w * s, h * s, g.guiWidth(), g.guiHeight());
         g.pose().pushMatrix();
@@ -341,6 +382,16 @@ public final class HudWrap {
             g.pose().popMatrix();
         }
         Layout.drawn(def.id(), r.x(), r.y(), r.w(), r.h());
+    }
+
+    /** Barre du siège : son numéro (« 2/6 », 0.4.0) dépasse à gauche seulement. Boîte rendue symétrique autour du centre de l'écran,
+     *  pour que les places déjà réglées ne bougent pas et que la barre ne saute pas quand un long libellé s'affiche. */
+    private static float left(Panels.Def def, GuiGraphicsExtractor g) {
+        return def == Panels.TOOLBAR ? Math.min(Bounds.minX(), g.guiWidth() - Bounds.maxX()) : Bounds.minX();
+    }
+
+    private static float right(Panels.Def def, GuiGraphicsExtractor g) {
+        return def == Panels.TOOLBAR ? Math.max(Bounds.maxX(), g.guiWidth() - Bounds.minX()) : Bounds.maxX();
     }
 
     /** Vue d'une caméra : un seul élément SpaceCraft dessine le viseur (au centre, jamais déplacé) puis le panneau (réglable). */
@@ -377,6 +428,14 @@ public final class HudWrap {
 
     // ---------- place d'un panneau (jeu et éditeur : même calcul) ----------
 
+    /** Hauteur des cases de la barre du siège, sans le libellé qui apparaît 2 s au-dessus d'elles. */
+    private static final int BAR = 23;
+
+    /** Point fixe d'un élément, depuis le haut de sa boîte. Barre du siège : le haut des cases, pour que le libellé ne la pousse pas. */
+    private static float anchorY(Panels.Def d, HudConfig.PanelCfg c, float part, float h) {
+        return d == Panels.TOOLBAR ? Math.max(0, h - BAR * scale(c)) : part * h;
+    }
+
     /** Boîte à l'écran d'un panneau de taille w x h (échelle comprise) dont la place d'origine est (bx, by). */
     public static Layout.Rect place(Panels.Def d, HudConfig.PanelCfg c, float bx, float by, float w, float h, int sw, int sh) {
         float x = bx, y = by;
@@ -390,7 +449,7 @@ public final class HudWrap {
             if (d.kind() == Panels.Kind.MOVABLE) {
                 float[] a = Panels.anchor(d.id()), ref = Panels.screenRef(d.id(), sw, sh);
                 x = Math.round(ref[0] + c.x - a[0] * w);
-                y = Math.round(ref[1] + c.y - a[1] * h);
+                y = Math.round(ref[1] + c.y - anchorY(d, c, a[1], h));
             }
             x = clamp(x, 0, sw - w);
             y = clamp(y, 0, sh - h);
@@ -407,7 +466,7 @@ public final class HudWrap {
             float[] a = Panels.anchor(d.id()), ref = Panels.screenRef(d.id(), sw, sh);
             c.absolu = true;
             c.x += a[0] * w - ref[0];
-            c.y += a[1] * h - ref[1];
+            c.y += anchorY(d, c, a[1], h) - ref[1];
         }
     }
 
