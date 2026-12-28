@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc_resizer",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "name": "SC Resizer",
   "description": "Pentes, coins et escaliers à la taille voulue, réglés directement dans l'outil de construction de SpaceCraft. Addon non officiel pour SpaceCraft.",
   "authors": [
@@ -30,6 +30,11 @@
     {
       "config": "sc_resizer.client.mixins.json",
       "environment": "client"
+    }
+  ],
+  "jars": [
+    {
+      "file": "META-INF/jars/sc-addons-sections-0.1.0.jar"
     }
   ]
 }

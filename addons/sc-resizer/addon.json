@@ -6,7 +6,7 @@
   "cote": "client-serveur",
   "resume": "Pentes, coins et escaliers à la taille voulue : appuie sur O, tire les flèches, pose la pièce entière. En survie comme en créatif, au sol et sur les vaisseaux.",
   "dependances": [
-    "SpaceCraft 0.4.0",
+    "SpaceCraft 0.4.0 ou 0.4.1",
     "Fabric API"
   ],
   "serveur_officiel": false,

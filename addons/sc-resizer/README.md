@@ -43,7 +43,7 @@ L'escalier a des marches de 25 cm, sans exception : tu le montes à pied, sans s
 
 ## À savoir avant d'installer
 - **Client et serveur** : il faut l'addon des deux côtés. Un serveur qui l'a refuse un joueur qui ne l'a pas.
-- **Déjà un très gros pack d'addons à blocs ?** N'y ajoute pas celui-ci : si le total dépasse 131 072 états de blocs, tu peux être déconnecté (« Erreur de protocole réseau ») d'un serveur qui n'a pas le Resizer. Avec les seuls addons à blocs de ce site, le total reste sous cette limite.
+- **Avec un très gros pack d'addons à blocs** (plus de 131 072 états de blocs au total), prends la 0.1.3 ou plus récent. Avec la 0.1.2, tu pouvais être déconnecté (« Erreur de protocole réseau ») d'un serveur qui n'a pas le Resizer. La correction agit chez celui qui l'installe : un joueur qui n'a pas le Resizer reste refusé par un serveur qui l'a.
 - **Si tu retires l'addon**, les pièces réglées disparaissent de ton monde. Retire-les d'abord.
 - Une grande pièce est faite de plusieurs blocs : pour enlever une pente de 8, il faut meuler 8 blocs.
 - Les tailles avancent bloc par bloc, pas au centimètre.
@@ -55,8 +55,14 @@ L'escalier a des marches de 25 cm, sans exception : tu le montes à pied, sans s
 - Dans l'aperçu 3D d'un plan, les pentes et coins réglés apparaissent sans leur peinture.
 
 ## Ce qui est essayé, et ce qui ne l'est pas
-- **Essayé** : en créatif et en survie, au sol et sur un vaisseau, avec BSL et Photon ; pose, refus, soudure, meulage, peinture, assemblage et désassemblage. Par essai automatique sur serveur : dégâts, réparation, plans enregistrés puis imprimés, projecteur de blocs, étanchéité à l'air. Un joueur qui a le mod peut entrer sur un serveur qui ne l'a pas : il y joue normalement, sans les pièces réglées (sauf très gros pack, voir plus haut). Avec 160 blocs d'escalier à l'écran, les images par seconde sont les mêmes qu'avec 160 pentes de SpaceCraft.
+- **Essayé** : en créatif et en survie, au sol et sur un vaisseau, avec BSL et Photon ; pose, refus, soudure, meulage, peinture, assemblage et désassemblage. Par essai automatique sur serveur : dégâts, réparation, plans enregistrés puis imprimés, projecteur de blocs, étanchéité à l'air. Un joueur qui a le mod peut entrer sur un serveur qui ne l'a pas : il y joue normalement, sans les pièces réglées. Avec 160 blocs d'escalier à l'écran, les images par seconde sont les mêmes qu'avec 160 pentes de SpaceCraft.
+- **Essayé pour la 0.1.3**, avec SpaceCraft 0.4.1 et 145 463 états de blocs : zones très variées et vaisseau relus bloc par bloc, sans une erreur, sur un serveur sans le Resizer puis sur un serveur qui l'a, avant et après redémarrage.
 - **À savoir** : l'escalier et un coin seul ne ferment pas l'air d'une pièce ; dans un projecteur, l'escalier ne marche que debout.
+- **Pas rejoué avec SpaceCraft 0.4.1** : le réglage, la pose et la soudure à la main, essayés en 0.4.0 ; ce code n'a pas changé.
+- **Pas mesuré** : les images par seconde et la mémoire dans un très gros pack.
 - **Pas essayé** : deux vrais joueurs ensemble, le serveur officiel, un très grand nombre de pièces dans le même monde, le pilotage d'un vaisseau qui en contient, une petite fenêtre de jeu, une barre d'objets déplacée par Custom HUD.
 
-**Il faut** : Minecraft 26.2, Fabric, Fabric API et SpaceCraft 0.4.0 (la version 0.1.0 reste là pour SpaceCraft 0.3.0). Rien d'autre.
+**Il faut** : Minecraft 26.2, Fabric, Fabric API et SpaceCraft 0.4.0 ou 0.4.1 (la version 0.1.0 reste là pour SpaceCraft 0.3.0). Rien d'autre.
+
+## Construire le jar
+`python3 construire.py <dossier des bibliothèques> <dossier de sortie>` refait le jar publié, à l'octet près (JDK 25, SpaceCraft 0.4.0 ; détails en tête du fichier). `sections/` est le petit mod embarqué qui corrige la lecture des zones variées.
