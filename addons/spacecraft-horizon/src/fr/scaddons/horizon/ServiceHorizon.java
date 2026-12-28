@@ -1,5 +1,6 @@
 package fr.scaddons.horizon;
 
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.math.ShipTransform;
@@ -15,6 +16,7 @@ import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -238,7 +240,10 @@ public final class ServiceHorizon {
         f.peintureCodee = Peintures.version(s);
         Peintures.Lecteur peinture = Peintures.lecteur(s);
         Forme.Photo photo = new Forme.Photo();
-        s.forEachBlock((x, y, z, etat) -> photo.ajouter(x, y, z, Block.getId(etat), peinture.marque(BlockPos.asLong(x, y, z))));
+        s.forEachBlock((x, y, z, etat) -> {
+            // le voile d'un champ de force est transparent : de loin il ferait un mur plein
+            if (!ForceFieldBlock.is(etat)) photo.ajouter(x, y, z, Block.getId(etat), peinture.marque(BlockPos.asLong(x, y, z)));
+        });
         CompletableFuture.supplyAsync(() -> {
             Forme forme = Forme.de(photo);
             return forme == null ? null : Map.entry(forme, forme.coder());
@@ -249,6 +254,8 @@ public final class ServiceHorizon {
             f.prochainCodage = tick + 100;
             if (err != null) Horizon.LOG.warn("Forme du vaisseau {} non calculée", f.id, err);
             if (res == null || res.getValue().length > Paquets.MAX_FORME) return;
+            // un voile allumé ou éteint, une cloison intérieure : la coque est la même, rien à renvoyer
+            if (f.version > 0 && Arrays.equals(f.octets, res.getValue())) return;
             f.forme = res.getKey();
             f.octets = res.getValue();
             f.version++;

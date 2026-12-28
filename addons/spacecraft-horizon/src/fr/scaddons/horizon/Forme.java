@@ -87,7 +87,20 @@ public record Forme(int minX, int minY, int minZ, int tailleX, int tailleY, int 
             cases[i] = (int) (tri[i] >> 16);
             pal[i] = (short) tri[i];
         }
-        return new Forme(x0, y0, z0, sx, sy, sz, pe.toIntArray(), pm.toIntArray(), cases, pal);
+        // palette dans l'ordre des cases : la même coque donne toujours les mêmes octets
+        int[] rang = new int[pe.size()], e = new int[rang.length], m = new int[rang.length];
+        java.util.Arrays.fill(rang, -1);
+        int vus = 0;
+        for (int i = 0; i < gardes; i++) {
+            int q = pal[i];
+            if (rang[q] < 0) {
+                e[vus] = pe.getInt(q);
+                m[vus] = pm.getInt(q);
+                rang[q] = vus++;
+            }
+            pal[i] = (short) rang[q];
+        }
+        return new Forme(x0, y0, z0, sx, sy, sz, java.util.Arrays.copyOf(e, vus), java.util.Arrays.copyOf(m, vus), cases, pal);
     }
 
     private static BitSet remplir(BitSet plein, int gx, int gy, int gz) {

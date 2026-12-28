@@ -24,6 +24,14 @@ public final class ReglagesServeur {
     public int vaisseauxParJoueur = 64;
     /** Débit maximal des formes de vaisseaux, par joueur. */
     public int kiloOctetsParSeconde = 128;
+    /** Fabriquer le terrain jamais visité pour Distant Horizons, Terre et espace. */
+    public boolean lointain = true;
+    /** Durée moyenne des ticks (ms) au-dessus de laquelle la fabrication attend ; un tick dispose de 50 ms. */
+    public int lointainSeuilMs = 30;
+    /** Sections de 4 x 4 chunks fabriquées à la fois (au plus le nombre de fils de Distant Horizons). */
+    public int lointainFils = 1;
+    /** Distance maximale en chunks autour de chaque joueur (au plus celle réglée dans Distant Horizons). */
+    public int lointainRayon = 512;
 
     public static ReglagesServeur get() {
         return courant;
@@ -46,6 +54,9 @@ public final class ReglagesServeur {
         courant.distanceJoueurs = Math.clamp(courant.distanceJoueurs, 0, MAX);
         courant.vaisseauxParJoueur = Math.clamp(courant.vaisseauxParJoueur, 1, 256);
         courant.kiloOctetsParSeconde = Math.clamp(courant.kiloOctetsParSeconde, 8, 4096);
+        courant.lointainSeuilMs = Math.clamp(courant.lointainSeuilMs, 5, 50);
+        courant.lointainFils = Math.clamp(courant.lointainFils, 1, 16);
+        courant.lointainRayon = Math.clamp(courant.lointainRayon, 32, 4096);
         enregistrer();
     }
 

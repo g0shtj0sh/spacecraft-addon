@@ -6,7 +6,7 @@
   "cote": "client-serveur",
   "resume": "Vois les vaisseaux et les joueurs de très loin, avec leur forme et leur peinture, et garde ton vaisseau à l'écran en vol rapide.",
   "dependances": [
-    "SpaceCraft 0.3.0",
+    "SpaceCraft 0.4.0 ou 0.4.1",
     "Fabric API"
   ],
   "serveur_officiel": false,
