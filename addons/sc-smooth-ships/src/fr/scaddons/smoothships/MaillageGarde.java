@@ -6,4 +6,7 @@ public interface MaillageGarde {
 	void smoothships$tampon(Memoire.Tampon t);
 	/** Rang d'ombrage de chaque face. */
 	byte[] smoothships$rangs();
+	/** Couleur et lumière de chaque sommet, telles que SpaceCraft les a cuites. */
+	int[] smoothships$couleurs();
+	int[] smoothships$lumieres();
 }

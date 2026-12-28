@@ -4,5 +4,7 @@
   "sc_smooth_ships.off": "Vaisseaux fluides : coupés",
   "sc_smooth_ships.page": "Vaisseaux",
   "sc_smooth_ships.enabled": "Vaisseaux fluides",
-  "sc_smooth_ships.enabled.tip": "Les vaisseaux sont dessinés depuis la mémoire de la carte graphique au lieu d'être recalculés à chaque image. Même image, bien plus d'images par seconde près des gros vaisseaux. Pas encore actif avec un shader."
+  "sc_smooth_ships.enabled.tip": "Les vaisseaux sont dessinés depuis la mémoire de la carte graphique au lieu d'être recalculés à chaque image. Même image, bien plus d'images par seconde près des gros vaisseaux. Avec un shader, actif sous BSL et Photon.",
+  "sc_smooth_ships.any_shader_pack": "Tous les shaders",
+  "sc_smooth_ships.any_shader_pack.tip": "S'en servir aussi avec les shaders dont l'image n'a pas été comparée à celle d'origine. À couper si les vaisseaux s'affichent mal."
 }

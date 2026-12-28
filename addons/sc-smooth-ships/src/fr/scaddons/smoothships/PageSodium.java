@@ -12,7 +12,10 @@ public final class PageSodium implements ConfigEntryPoint {
 		c.registerOwnModOptions().addPage(c.createOptionPage().setName(texte("page"))
 			.addOption(c.createBooleanOption(id("enabled")).setName(texte("enabled")).setTooltip(texte("enabled.tip"))
 				.setStorageHandler(Reglages::ecrire).setDefaultValue(true)
-				.setBinding(v -> Reglages.actif = v, () -> Reglages.actif)));
+				.setBinding(v -> Reglages.actif = v, () -> Reglages.actif))
+			.addOption(c.createBooleanOption(id("any_shader_pack")).setName(texte("any_shader_pack")).setTooltip(texte("any_shader_pack.tip"))
+				.setStorageHandler(Reglages::ecrire).setDefaultValue(false)
+				.setBinding(v -> Reglages.tousPacks = v, () -> Reglages.tousPacks)));
 	}
 
 	private static Component texte(String cle) { return Component.translatable(SmoothShips.ID + "." + cle); }

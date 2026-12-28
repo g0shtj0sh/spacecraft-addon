@@ -2,6 +2,8 @@ package fr.scaddons.smoothships;
 
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.spacecraft.client.render.ship.ShipLayerMesh;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -34,23 +36,37 @@ public final class Memoire {
 		int quads;
 		private long vu, premier;
 		private int image, images;
+		/** Sous un pack de shaders : couleur et lumière à part ; null sinon. */
+		Habit habit;
 
 		private Tampon(ShipLayerMesh maillage) { this.maillage = new WeakReference<>(maillage); }
 
 		GpuBuffer carte() { return carte; }
+
+		private long rendre() {
+			long n = carte.size();
+			carte.close();
+			carte = null; // le compte d'images reste : au retour, il est repris tout de suite
+			if (habit != null) {
+				n += habit.octets();
+				habit.rendre();
+				habit = null;
+			}
+			return n;
+		}
 	}
 
 	/** Les tampons seulement : un vaisseau détruit ou un morceau remplacé n'est pas retenu dans la mémoire du jeu. */
 	private static final List<Tampon> gardes = new ArrayList<>();
 	private static long octets, balai, plafond, attente;
 	private static int image, faces = FACES_MIN, reste = FACES_MIN;
-	private static boolean controle;
+	private static boolean controle, controlePack;
 	static int crees;
 
 	private Memoire() {}
 
-	/** Le tampon de ce maillage, créé au besoin ; null tant que SpaceCraft doit encore l'écrire lui-même. */
-	static Tampon tampon(ShipLayerMesh maillage, long maintenant) {
+	/** Le tampon de ce maillage, créé au besoin et mis à cet état du monde ; null tant que SpaceCraft doit encore l'écrire lui-même. */
+	static Tampon tampon(ShipLayerMesh maillage, long maintenant, Disposition pack, int lumiere, float[] ombrages) {
 		MaillageGarde porte = (MaillageGarde) (Object) maillage;
 		Tampon t = porte.smoothships$tampon();
 		if (t == null) porte.smoothships$tampon(t = new Tampon(maillage));
@@ -59,9 +75,12 @@ public final class Memoire {
 			if (t.images < IMAGES_AVANT) t.images++;
 		}
 		t.vu = maintenant;
-		if (t.carte != null) return t;
+		if (t.carte != null) {
+			if (pack == null) return t.habit == null ? t : null; // un shader vient d'être allumé ou coupé : tout est rendu en fin d'image
+			return t.habit != null && t.habit.mettre(maillage, lumiere, ombrages, maintenant, image) ? t : null;
+		}
 		int quads = maillage.quadCount();
-		long poids = quads * 4L * Capture.SOMMET;
+		long poids = quads * 4L * (pack == null ? Capture.SOMMET : pack.sommet());
 		if (t.images < IMAGES_AVANT || poids > Integer.MAX_VALUE) return null;
 		// un maillage plus gros que le budget passe seul, en premier de son image
 		if (quads > reste && reste < faces) {
@@ -69,7 +88,8 @@ public final class Memoire {
 			return null;
 		}
 		reste -= quads;
-		t.carte = creer(maillage, (int) poids);
+		if (pack == null) t.carte = creer(maillage, (int) poids);
+		else creer(t, maillage, pack, lumiere, ombrages);
 		t.quads = quads;
 		t.premier = maintenant;
 		gardes.add(t);
@@ -78,11 +98,37 @@ public final class Memoire {
 		return t;
 	}
 
-	private static GpuBuffer creer(ShipLayerMesh maillage, int poids) {
-		if (plafond == 0) {
-			plafond = plafond(Carte.memoire());
-			SmoothShips.LOG.info("Keeps up to {} MB of ships out of sight on the graphics card", plafond >> 20);
+	private static void compter() {
+		if (plafond != 0) return;
+		plafond = plafond(Carte.memoire());
+		SmoothShips.LOG.info("Keeps up to {} MB of ships out of sight on the graphics card", plafond >> 20);
+	}
+
+	/** Sous un pack de shaders : les sommets tels qu'Iris les complète, rangés par direction, sans ce qui dépend du monde. */
+	private static void creer(Tampon t, ShipLayerMesh maillage, Disposition pack, int lumiere, float[] ombrages) {
+		compter();
+		int[] ordre = Habit.ranger(((MaillageGarde) (Object) maillage).smoothships$rangs());
+		int poids = ordre.length * 4 * pack.fixe();
+		long m = MemoryUtil.nmemAllocChecked(poids);
+		try (ByteBufferBuilder memoire = new ByteBufferBuilder(ordre.length * 4 * pack.sommet())) {
+			try (MeshData d = Capture.parIris(maillage, memoire)) {
+				if (!pack.pour(d.drawState().format()) || d.drawState().vertexCount() != ordre.length * 4) throw new IllegalStateException("unexpected vertices " + d.drawState());
+				long de = MemoryUtil.memAddress(d.vertexBuffer());
+				for (int i = 0; i < ordre.length; i++) for (int s = 0; s < 4; s++) pack.copier(de + (ordre[i] * 4L + s) * pack.sommet(), m + (i * 4L + s) * pack.fixe());
+			}
+			if (!controlePack) {
+				Controle.verifier(maillage, pack, memoire, m, ordre);
+				controlePack = true;
+			}
+			t.carte = RenderSystem.getDevice().createBuffer(() -> "Ship section", GpuBuffer.USAGE_VERTEX, MemoryUtil.memByteBuffer(m, poids));
+			t.habit = new Habit(maillage, ordre, lumiere, ombrages);
+		} finally {
+			MemoryUtil.nmemFree(m);
 		}
+	}
+
+	private static GpuBuffer creer(ShipLayerMesh maillage, int poids) {
+		compter();
 		long m = MemoryUtil.nmemAllocChecked(poids);
 		try {
 			Capture.prendre(maillage, m);
@@ -119,9 +165,7 @@ public final class Memoire {
 			gardes.removeIf(v -> {
 				boolean enVue = v.image == image;
 				if (!toutRendre && !v.maillage.refersTo(null) && (enVue || !perime(t - v.vu, v.vu - v.premier, octets > plafond))) return false;
-				octets -= v.carte.size();
-				v.carte.close();
-				v.carte = null; // le compte d'images reste : au retour, il est repris tout de suite
+				octets -= v.rendre();
 				return true;
 			});
 		}

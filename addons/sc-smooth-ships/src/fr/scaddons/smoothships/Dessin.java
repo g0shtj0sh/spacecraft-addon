@@ -14,6 +14,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.spacecraft.client.render.ship.ShipLayerMesh;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -24,8 +25,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalDouble;
-import net.fabricmc.loader.api.FabricLoader;
-import net.irisshaders.iris.api.v0.IrisApi;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BindGroupLayouts;
@@ -40,7 +39,8 @@ import org.joml.Matrix4f;
 /**
  * Pendant la préparation de l'image, SpaceCraft demande d'écrire ses maillages un par un dans le tampon du jeu : on les note à la
  * place, avec leur pose, leur lumière et leurs ombrages. Quand le jeu exécute ce dessin-là, on dessine nos tampons au même
- * endroit. Le verre, le contour de la caméra et tout ce qu'on ne reconnaît pas restent au rendu d'origine.
+ * endroit, avec notre programme ou, sous un pack de shaders essayé, avec celui du pack (vue et ombres). Le verre, le contour de la
+ * caméra et tout ce qu'on ne reconnaît pas restent au rendu d'origine.
  */
 public final class Dessin {
 	private static final int RANGS = 128, TAILLE = 64 + 16 + RANGS * 4;
@@ -58,19 +58,22 @@ public final class Dessin {
 		private float ombrage(int i) { return i < ombrages.length ? ombrages[i] : 1; }
 	}
 
-	private record Piece(Memoire.Tampon tampon, int etat) {}
+	private record Piece(Memoire.Tampon tampon, int etat, Matrix4f pose) {}
 
 	/** Tout ce que nous dessinons à la place d'un dessin du jeu. */
 	private static final class Lot {
 		final PreparedRenderType type;
 		final RenderPipeline programme;
+		/** Sous un pack de shaders ; null sinon. */
+		final Disposition pack;
 		final List<Piece> pieces = new ArrayList<>();
 		final Map<Etat, Integer> rangs = new HashMap<>();
 		final List<Etat> etats = new ArrayList<>();
 		int plusGrand;
 
-		Lot(PreparedRenderType type, RenderPipeline programme) {
+		Lot(PreparedRenderType type, RenderPipeline programme, Disposition pack) {
 			this.type = type;
+			this.pack = pack;
 			this.programme = programme;
 		}
 	}
@@ -84,7 +87,10 @@ public final class Dessin {
 	private static Matrix4f pose = new Matrix4f();
 	private static float[] ombrages = new float[0];
 	private static ClientLevel monde;
-	private static boolean panne, essaye, etaitActif = true;
+	private static boolean panne, pannePack, essaye;
+	private static Disposition disposition;
+	/** Ce qui dessinait à l'image d'avant : "" (rien), "game" ou le nom du pack de shaders. */
+	private static String etait = "game";
 	private static int images, faces;
 	private static long temps, depuis;
 
@@ -114,28 +120,37 @@ public final class Dessin {
 
 	/** Vrai si ce maillage sera dessiné par nous ; faux, SpaceCraft l'écrit comme d'habitude. */
 	public static boolean prendre(ShipLayerMesh maillage, Matrix4f p, VertexConsumer tampon, int lumiere, float[] o) {
-		if (Capture.enCours || panne || !Reglages.actif || attendu == null || tampon != attendu || Shaders.actif()) return false;
+		if (Capture.vers != null || panne || !Reglages.actif || attendu == null || tampon != attendu) return false;
+		boolean pack = Packs.actif();
+		if (pack && pannePack) return false;
 		if (maillage.quadCount() == 0) return true;
 		long debut = System.nanoTime();
 		try {
-			if (!essaye) essayer();
-			Memoire.Tampon t = Memoire.tampon(maillage, debut);
-			if (t == null) return false;
+			Disposition d = pack ? disposition() : null;
+			if (pack && d == null) return false;
+			if (!pack && !essaye) essayer();
 			// Copies : SpaceCraft réutilise ses objets d'une image à l'autre. Une par vaisseau, partagée par toutes ses sections.
 			if (!pose.equals(p)) pose = new Matrix4f(p);
 			if (!Arrays.equals(ombrages, o)) ombrages = o.clone();
-			Lot l = lots.computeIfAbsent(dessin, d -> new Lot(type, programme));
+			Memoire.Tampon t = Memoire.tampon(maillage, debut, d, lumiere, ombrages);
+			if (t == null) return false;
+			Lot l = lots.computeIfAbsent(dessin, x -> new Lot(type, d == null ? programme : d.programme(programme == DECOUPE), d));
+			l.plusGrand = Math.max(l.plusGrand, t.quads);
+			if (d != null) {
+				t.habit.engage = true;
+				l.pieces.add(new Piece(t, 0, pose));
+				return true;
+			}
 			Etat e = new Etat(pose, lumiere, ombrages);
 			Integer rang = l.rangs.get(e);
 			if (rang == null) {
 				l.rangs.put(e, rang = l.etats.size());
 				l.etats.add(e);
 			}
-			l.pieces.add(new Piece(t, rang));
-			l.plusGrand = Math.max(l.plusGrand, t.quads);
+			l.pieces.add(new Piece(t, rang, pose));
 			return true;
 		} catch (RuntimeException | LinkageError | OutOfMemoryError e) {
-			tomber(e);
+			tomber(e, pack);
 			return false;
 		} finally {
 			temps += System.nanoTime() - debut;
@@ -150,9 +165,20 @@ public final class Dessin {
 		essaye = true;
 	}
 
-	private static void tomber(Throwable e) {
-		panne = true;
-		SmoothShips.LOG.error("Ships go back to SpaceCraft's own rendering until the game restarts", e);
+	/** Le rangement des sommets sous ce pack, ou null si ce dessin-là doit rester à SpaceCraft. */
+	private static Disposition disposition() {
+		if (!Packs.accepte()) return null;
+		VertexFormat f = type.pipeline().getVertexFormatBinding(0);
+		if (f == null || f.equals(DefaultVertexFormat.BLOCK)) return null; // hors du monde (menus), Iris n'est pas dans le dessin
+		if (disposition == null || !disposition.pour(f)) disposition = new Disposition(f);
+		return disposition.pret(programme == DECOUPE) ? disposition : null;
+	}
+
+	/** Une panne sous un pack de shaders ne coupe que cette partie. */
+	private static void tomber(Throwable e, boolean pack) {
+		if (pack) pannePack = true;
+		else panne = true;
+		SmoothShips.LOG.error("Ships go back to SpaceCraft's own rendering{} until the game restarts", pack ? " with shader packs" : "", e);
 	}
 
 	public static void executer(StagedVertexBuffer.Draw d) {
@@ -160,9 +186,10 @@ public final class Dessin {
 		if (l == null) return;
 		long debut = System.nanoTime();
 		try {
-			dessiner(l);
-		} catch (RuntimeException e) {
-			tomber(e);
+			if (l.pack == null) dessiner(l);
+			else dessinerPack(l);
+		} catch (RuntimeException | LinkageError e) {
+			tomber(e, l.pack != null);
 		}
 		temps += System.nanoTime() - debut;
 	}
@@ -172,18 +199,7 @@ public final class Dessin {
 		GpuBufferSlice[] tranches = etats.writeUniforms(l.etats.toArray(Etat[]::new));
 		RenderSystem.AutoStorageIndexBuffer suite = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
 		GpuBuffer index = suite.getBuffer(l.plusGrand * 6);
-		RenderTarget cible = l.type.outputTarget().getRenderTarget();
-		GpuTextureView couleur = RenderSystem.outputColorTextureOverride, profondeur = RenderSystem.outputDepthTextureOverride;
-		if (couleur == null) couleur = cible.getColorTextureView();
-		if (!cible.useDepth) profondeur = null;
-		else if (profondeur == null) profondeur = cible.getDepthTextureView();
-		try (RenderPass r = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Smooth ships", couleur, Optional.empty(), profondeur, OptionalDouble.empty())) {
-			r.setPipeline(l.programme);
-			var cadre = l.type.scissorState();
-			if (cadre.enabled()) r.enableScissor(cadre.x(), cadre.y(), cadre.width(), cadre.height());
-			RenderSystem.bindDefaultUniforms(r);
-			r.setUniform("DynamicTransforms", l.type.dynamicTransforms());
-			for (PreparedRenderType.Texture t : l.type.textures()) r.bindTexture(t.name(), t.textureView(), t.sampler());
+		try (RenderPass r = passe(l, l.type.dynamicTransforms())) {
 			r.setIndexBuffer(index, suite.type());
 			int etat = -1;
 			for (Piece p : l.pieces) {
@@ -195,17 +211,59 @@ public final class Dessin {
 		}
 	}
 
+	/**
+	 * Sous un pack de shaders : une passe par vaisseau, sa pose dans la matrice du modèle. Iris lit celle de la pile au début de
+	 * chaque passe (normales), le programme du pack lit celle de l'uniforme (positions) : il faut les deux.
+	 */
+	private static void dessinerPack(Lot l) {
+		RenderSystem.AutoStorageIndexBuffer suite = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
+		GpuBuffer index = suite.getBuffer(l.plusGrand * 6);
+		for (int a, de = 0; de < l.pieces.size(); de = a) {
+			Matrix4f place = l.pieces.get(de).pose;
+			for (a = de + 1; a < l.pieces.size() && l.pieces.get(a).pose == place; a++) {}
+			RenderSystem.getModelViewStack().pushMatrix().mul(place);
+			try (RenderPass r = passe(l, RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrixCopy()))) {
+				r.setIndexBuffer(index, suite.type());
+				for (Piece p : l.pieces.subList(de, a)) {
+					l.pack.lier(r, p.tampon.carte(), p.tampon.habit.couleurs, p.tampon.habit.lumieres);
+					r.drawIndexed(p.tampon.quads * 6, 1, 0, 0, 0);
+					p.tampon.habit.engage = false;
+					faces += p.tampon.quads;
+				}
+			} finally {
+				RenderSystem.getModelViewStack().popMatrix();
+			}
+		}
+	}
+
+	private static RenderPass passe(Lot l, GpuBufferSlice matrices) {
+		RenderTarget cible = l.type.outputTarget().getRenderTarget();
+		GpuTextureView couleur = RenderSystem.outputColorTextureOverride, profondeur = RenderSystem.outputDepthTextureOverride;
+		if (couleur == null) couleur = cible.getColorTextureView();
+		if (!cible.useDepth) profondeur = null;
+		else if (profondeur == null) profondeur = cible.getDepthTextureView();
+		RenderPass r = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Smooth ships", couleur, Optional.empty(), profondeur, OptionalDouble.empty());
+		r.setPipeline(l.programme);
+		var cadre = l.type.scissorState();
+		if (cadre.enabled()) r.enableScissor(cadre.x(), cadre.y(), cadre.width(), cadre.height());
+		RenderSystem.bindDefaultUniforms(r);
+		r.setUniform("DynamicTransforms", matrices);
+		for (PreparedRenderType.Texture t : l.type.textures()) r.bindTexture(t.name(), t.textureView(), t.sampler());
+		return r;
+	}
+
 	public static void finImage() {
+		for (Lot l : lots.values()) if (l.pack != null) for (Piece p : l.pieces) p.tampon.habit.engage = false;
 		lots.clear();
 		attendu = null;
 		dessin = null;
 		type = null;
 		if (etats != null) etats.endFrame();
-		boolean actif = Reglages.actif && !panne && !Shaders.actif();
+		String qui = !Reglages.actif || panne ? "" : !Packs.actif() ? "game" : pannePack || !Packs.accepte() ? "" : Packs.nom();
 		ClientLevel ici = Minecraft.getInstance().level;
-		Memoire.finImage(etaitActif && !actif || ici != monde); // autre monde ou retour au menu : rien de l'ancien ne resservira
+		Memoire.finImage(!qui.equals(etait) || ici != monde); // autre shader, autre monde ou retour au menu : rien de l'ancien ne resservira
 		monde = ici;
-		etaitActif = actif;
+		etait = qui;
 		if (JOURNAL) journal();
 	}
 
@@ -213,21 +271,11 @@ public final class Dessin {
 		images++;
 		long t = System.nanoTime();
 		if (t - depuis < 1_000_000_000L) return;
-		SmoothShips.LOG.info(String.format(java.util.Locale.ROOT, "SHIPS active=%b failed=%b | %d frames, %.2f ms/frame here, %d faces/frame, %d buffers, %.1f MB, %d created",
-			etaitActif, panne, images, temps / 1e6 / images, faces / images, Memoire.nombre(), Memoire.octets() / 1048576.0, Memoire.crees));
+		SmoothShips.LOG.info(String.format(java.util.Locale.ROOT, "SHIPS by=%s failed=%b/%b | %d frames, %.2f ms/frame here, %d faces/frame, %d buffers, %.1f MB, %d created, %d vertices recoloured/frame (%d twice)",
+			etait.isEmpty() ? "none" : etait, panne, pannePack, images, temps / 1e6 / images, faces / images, Memoire.nombre(), Memoire.octets() / 1048576.0, Memoire.crees, Habit.recrits / images, Habit.doubles));
 		depuis = t;
 		images = faces = Memoire.crees = 0;
+		Habit.recrits = Habit.doubles = 0;
 		temps = 0;
-	}
-
-	/** Avec un pack de shaders, cette version laisse SpaceCraft dessiner. */
-	private static final class Shaders {
-		private static final boolean IRIS = FabricLoader.getInstance().isModLoaded("iris");
-
-		static boolean actif() { return IRIS && Appel.actif(); }
-
-		private static final class Appel {
-			static boolean actif() { return IrisApi.getInstance().isShaderPackInUse(); }
-		}
 	}
 }

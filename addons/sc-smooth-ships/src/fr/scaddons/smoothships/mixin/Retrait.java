@@ -18,12 +18,16 @@ public final class Retrait implements IMixinConfigPlugin {
 	public void onLoad(String paquet) {
 		try {
 			ClassNode c = MixinService.getService().getBytecodeProvider().getClassNode(MAILLAGE);
-			reconnu = c.fields.stream().anyMatch(f -> f.name.equals("quadShades") && f.desc.equals("[B") && (f.access & Opcodes.ACC_STATIC) == 0)
+			reconnu = champ(c, "quadShades", "[B") && champ(c, "colors", "[I") && champ(c, "lights", "[I")
 				&& c.methods.stream().anyMatch(m -> m.name.equals("emit") && m.desc.equals("(Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/vertex/VertexConsumer;I[F)V"));
 		} catch (IOException | ClassNotFoundException | RuntimeException e) {
 			reconnu = false;
 		}
 		if (!reconnu) System.err.println("[sc_smooth_ships] SpaceCraft has changed: its own ship rendering is kept.");
+	}
+
+	private static boolean champ(ClassNode c, String nom, String type) {
+		return c.fields.stream().anyMatch(f -> f.name.equals(nom) && f.desc.equals(type) && (f.access & Opcodes.ACC_STATIC) == 0);
 	}
 
 	@Override public boolean shouldApplyMixin(String cible, String mixin) { return reconnu; }

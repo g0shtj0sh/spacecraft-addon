@@ -4,5 +4,7 @@
   "sc_smooth_ships.off": "Smooth ships: off",
   "sc_smooth_ships.page": "Ships",
   "sc_smooth_ships.enabled": "Smooth ships",
-  "sc_smooth_ships.enabled.tip": "Ships are drawn from the graphics card's memory instead of being rebuilt every frame. Same image, many more frames per second near big ships. Not active yet with a shader pack."
+  "sc_smooth_ships.enabled.tip": "Ships are drawn from the graphics card's memory instead of being rebuilt every frame. Same image, many more frames per second near big ships. With a shader pack, active with BSL and Photon.",
+  "sc_smooth_ships.any_shader_pack": "Every shader pack",
+  "sc_smooth_ships.any_shader_pack.tip": "Also use it with shader packs that were not compared with the original image. Turn it off if ships look wrong."
 }

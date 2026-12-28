@@ -4,7 +4,7 @@
   "jar": "sc-smooth-ships",
   "categorie": "Interface",
   "cote": "client",
-  "resume": "Plus d'images par seconde près des gros vaisseaux, avec la même image : ils sont gardés dans la carte graphique. Sans shader seulement.",
+  "resume": "Plus d'images par seconde près des gros vaisseaux, avec la même image : ils sont gardés dans la carte graphique. Sans shader, ou avec BSL et Photon.",
   "dependances": [
     "Fabric API",
     "SpaceCraft"
@@ -29,7 +29,15 @@
     },
     {
       "fichier": "5-reglage-sodium.webp",
-      "legende": "L'interrupteur « Vaisseaux fluides », en bas des options vidéo de Sodium"
+      "legende": "Les deux réglages, « Vaisseaux fluides » et « Tous les shaders », en bas des options vidéo de Sodium"
+    },
+    {
+      "fichier": "6-bsl-sans-avec.webp",
+      "legende": "Avec le shader BSL : à gauche sans le mod, à droite avec, la même image"
+    },
+    {
+      "fichier": "7-photon-sans-avec.webp",
+      "legende": "Avec le shader Photon : à gauche sans le mod, à droite avec, la même image"
     }
   ],
   "minecraft": "26.2",
