@@ -1,0 +1,33 @@
+{
+  "slug": "sc-upscaler",
+  "nom": "SC Upscaler",
+  "jar": "sc-upscaler",
+  "categorie": "Interface",
+  "cote": "client",
+  "resume": "Bêta. Plus d'images par seconde avec un shader sur un grand écran, quand ta carte graphique est à la limite : le monde est dessiné plus petit, puis agrandi.",
+  "dependances": [
+    "Fabric API"
+  ],
+  "serveur_officiel": false,
+  "captures": [
+    {
+      "fichier": "1-gain-f3.webp",
+      "legende": "À bord avec Photon, en 1440p : la ligne de F3 donne 89 images par seconde avec le mod, 73 sans"
+    },
+    {
+      "fichier": "2-menu.webp",
+      "legende": "Le menu des réglages"
+    },
+    {
+      "fichier": "3-sans-avec.webp",
+      "legende": "La même pièce sous Photon, en 1440p : à gauche sans le mod, à droite avec"
+    },
+    {
+      "fichier": "4-xwing-photon.webp",
+      "legende": "Dehors sous Photon, avec le mod"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "sous_titre": "addon non officiel pour SpaceCraft"
+}

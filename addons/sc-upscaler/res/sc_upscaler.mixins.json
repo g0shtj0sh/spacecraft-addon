@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "fr.scaddons.upscaler.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["GameRendererMixin", "MinecraftMixin", "TerrainSamplerMixin", "GlSurfaceMixin", "MesureMixin", "F3Mixin", "IrisLointainMixin", "SkyRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

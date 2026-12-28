@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_upscaler",
+  "version": "0.3.6",
+  "name": "SC Upscaler",
+  "description": "Agrandissement d'image (intégré, FSR, DLSS) qui suit les vaisseaux de SpaceCraft en mouvement. Désactivé au départ, aucun téléchargement sans clic. Repris de PureScale 1.4.0 de XsoraS (CC0). Addon non officiel, chez le joueur seulement.",
+  "authors": ["g0shtj0sh"],
+  "contributors": ["XsoraS (PureScale)"],
+  "license": ["MIT", "CC0-1.0"],
+  "icon": "assets/sc_upscaler/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["fr.scaddons.upscaler.ScUpscaler"] },
+  "mixins": [ { "config": "sc_upscaler.mixins.json", "environment": "client" } ],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" },
+  "suggests": { "spacecraft": ">=0.3.0" },
+  "breaks": { "purescale": "*" }
+}
