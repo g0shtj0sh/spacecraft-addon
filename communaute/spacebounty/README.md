@@ -8,4 +8,5 @@ Pose une prime sur un joueur, accepte une traque, et rapporte sa plaque pour êt
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [0.2.5](0.2.5/) | MIT | 2026-12-28 |
 | [0.2.4](0.2.4/) | MIT | 2026-12-24 |

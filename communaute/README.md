@@ -19,7 +19,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [SC Resizer](sc-resizer/) | Addon | ⟡ JOSH ⟡ | [0.1.0](sc-resizer/0.1.0/) | MIT |
 | [SCTOOL UI](sctool-ui/) | Addon | Maxou | [1.0.0](sctool-ui/1.0.0/) | MIT |
 | [Space and addition](spaceshield/) | Addon | Maxou | [2.0.1](spaceshield/2.0.1/) | MIT |
-| [SpaceBounty](spacebounty/) | Addon | Maxou | [0.2.4](spacebounty/0.2.4/) | MIT |
+| [SpaceBounty](spacebounty/) | Addon | Maxou | [0.2.5](spacebounty/0.2.5/) | MIT |
 | [SpaceBuild Ship](spacebuild-ship/) | Addon | Maxou | [0.1.2](spacebuild-ship/0.1.2/) | MIT |
 | [SpaceChat](spacechat/) | Addon | Maxou | [0.2.1](spacechat/0.2.1/) | MIT |
 | [SpaceCraft Interfaces](spacecraft-interfaces/) | Texture pack | ⟡ JOSH ⟡ | [1.0.0](spacecraft-interfaces/1.0.0/) | CC-BY-4.0 |
