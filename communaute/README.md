@@ -28,7 +28,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid√
 | [SpaceCraft Suit](spacecraft-suit/) | Addon | Maxou | [0.6.1](spacecraft-suit/0.6.1/) | MIT |
 | [SpaceCraft Transfert](spacecraft-transfert/) | Addon | Feroz | [1.0.0](spacecraft-transfert/1.0.0/) | MIT |
 | [SpaceCrash](spacecrash/) | Addon | Maxou | [0.3.1](spacecrash/0.3.1/) | MIT |
-| [SpaceDeco](spacedeco/) | Addon | Maxou | [1.1.0](spacedeco/1.1.0/) | MIT |
+| [SpaceDeco](spacedeco/) | Addon | Maxou | [1.1.1](spacedeco/1.1.1/) | MIT |
 | [SpaceGuide](spaceguide/) | Addon | Maxou | [0.2.1](spaceguide/0.2.1/) | MIT |
 | [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.1](spacemenu/0.4.1/) | MIT |
 | [SpaceStorage](spacestorage/) | Addon | Maxou | [1.0.0](spacestorage/1.0.0/) | MIT |

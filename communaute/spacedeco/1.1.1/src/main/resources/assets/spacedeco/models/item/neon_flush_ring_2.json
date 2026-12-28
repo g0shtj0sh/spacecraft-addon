@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "spacedeco:item/neon/flush_ring_2"
+ }
+}
