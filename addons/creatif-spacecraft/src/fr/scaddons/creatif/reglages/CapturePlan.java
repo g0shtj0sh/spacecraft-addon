@@ -2,76 +2,59 @@ package fr.scaddons.creatif.reglages;
 
 import com.spacecraft.blueprint.BlueprintData;
 import com.spacecraft.blueprint.BlueprintFiles;
-import com.spacecraft.blueprint.BlueprintSettings;
+import com.spacecraft.blueprint.BlueprintPart;
 import com.spacecraft.content.block.FacingRollBlock;
 import com.spacecraft.content.block.SEBlock;
-import com.spacecraft.content.block.mech.JointBaseBlock;
+import com.spacecraft.content.block.mech.JointBase;
 import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.ship.ShipEntity;
-import com.spacecraft.ship.ShipOwnership;
 import com.spacecraft.ship.dock.DockLink;
-import com.spacecraft.ship.dock.LocalTransform;
 import com.spacecraft.ship.joint.JointAxis;
+import com.spacecraft.ship.joint.JointKind;
+import com.spacecraft.ship.math.AxisRotation;
+import com.spacecraft.ship.storage.ShipBlockStorage;
 import fr.scaddons.creatif.Creatif;
-import fr.scaddons.creatif.mixin.BlueprintDataAccess;
+import fr.scaddons.creatif.marque.Marques;
+import fr.scaddons.creatif.marque.MarquesVaisseau;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import org.joml.Quaterniond;
-import org.joml.Vector3d;
-import org.joml.Vector3dc;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Vaisseau enregistré en plan : ce que SpaceCraft n'y met pas (parties mobiles, réglages, contenus) est ajouté, puis scellé.
- * Un plan trop lourd pour l'envoi perd d'abord ses contenus, ensuite ses parties mobiles, et le joueur le lit.
+ * Vaisseau enregistré en plan : SpaceCraft met les blocs, parties mobiles comprises ; on ajoute réglages, contenus et violet, puis on scelle.
+ * Un plan trop lourd pour l'envoi perd d'abord ses contenus, ensuite ses réglages, et le joueur le lit.
  */
 public final class CapturePlan {
     private CapturePlan() {}
 
     public static void completer(ServerPlayer p, ShipEntity ship, BlueprintData plan) {
-        List<Reglages.Grille> grilles = new ArrayList<>();
-        List<Tetes.Tete> tetes = new ArrayList<>();
-        grilles.add(new Reglages.Grille(ship, plan, BlueprintDataAccess.sca$bornes(ship.getStorage()), p.getUUID().equals(ship.owner())));
-        int perdues = suivre(p, grilles, tetes);
-
-        BlueprintSettings.Limits limites = BlueprintSettings.Limits.current();
-        int blocs = grilles.stream().mapToInt(g -> g.plan().blockCount()).sum(), sections = grilles.stream().mapToInt(g -> g.plan().sectionCount()).sum();
-        boolean avecTetes = blocs <= limites.maxBlocks() && sections <= limites.maxSections();
-        Reglages.Copie copie = remplir(p, plan, grilles, avecTetes ? tetes : List.of(), true);
-        boolean contenus = true;
+        List<Reglages.Grille> grilles = grilles(p, ship, plan);
+        Reglages.Copie copie = remplir(p, plan, grilles, true);
+        boolean contenus = true, trop = false;
         if (tropLourd(plan)) {
             contenus = false;
-            copie = remplir(p, plan, grilles, avecTetes ? tetes : List.of(), false);
-        }
-        if (avecTetes && !tetes.isEmpty() && tropLourd(plan)) {
-            avecTetes = false;
-            copie = remplir(p, plan, grilles, List.of(), false);
+            copie = remplir(p, plan, grilles, false);
+            if (tropLourd(plan)) { // les blocs, eux, sont à SpaceCraft : on ne retire que nos ajouts
+                trop = true;
+                for (BlueprintData g : Plans.vues(plan)) Reglages.ranger(g, null);
+                Signature.signer(plan, p.getUUID());
+            }
         }
 
-        if (avecTetes && !tetes.isEmpty()) {
-            dire(p, "heads", "Plan : %s partie(s) mobile(s) gardée(s) avec le vaisseau (%s blocs). Seul le Blueprint créatif les repose.",
-                tetes.size(), Tetes.de(plan).blocs());
-        }
-        if (!avecTetes && !tetes.isEmpty()) {
-            dire(p, "heads_too_big", "Plan : trop gros avec ses %s partie(s) mobile(s), elles ne sont PAS dans le plan.", tetes.size());
-        }
-        if (perdues > 0) dire(p, "heads_lost", "Plan : %s partie(s) mobile(s) pas gardée(s) (pas à toi, trop loin ou mal montée(s)).", perdues);
         if (estPartieMobile(ship)) dire(p, "head_target", "Plan : tu as visé une partie mobile. Pour garder tout le vaisseau, vise sa coque.");
         int amarres = (int) grilles.stream().flatMap(g -> g.ship().dock().links().stream()).filter(l -> l.kind() != DockLink.Kind.JOINT).count();
         if (amarres > 0) dire(p, "docked", "Plan : %s liaison(s) d'amarrage pas gardée(s) : un vaisseau amarré n'est pas dans le plan.", amarres);
-        if (copie.perdues() > 0) dire(p, "lost_targets", "Plan : %s action(s) visaient un bloc hors de ce vaisseau, elles ne sont pas gardées.", copie.perdues());
-        if (copie.perdues() < 0) dire(p, "too_big", "Plan : trop de réglages pour un seul plan. Les blocs sont enregistrés, pas leurs réglages.");
+        if (trop || copie.perdues() < 0) dire(p, "too_big", "Plan : trop de réglages pour un seul plan. Les blocs sont enregistrés, pas leurs réglages.");
+        else if (copie.perdues() > 0) dire(p, "lost_targets", "Plan : %s action(s) visaient un bloc hors de ce vaisseau, elles ne sont pas gardées.", copie.perdues());
         if (!contenus) dire(p, "contents_too_big", "Plan : trop lourd avec ce que contiennent les blocs, les contenus n'y sont pas.");
-        if (copie.prive()) dire(p, "private", "Plan : il garde aussi contenus, mémoires de programmes et points de route. Eux ne reviennent que "
+        if (copie.prive() && !trop) dire(p, "private", "Plan : il garde aussi contenus, mémoires de programmes et points de route. Eux ne reviennent que "
             + "pour toi, mais ils sont écrits dans le fichier : penses-y avant de le partager.");
     }
 
@@ -79,9 +62,8 @@ public final class CapturePlan {
         p.sendSystemMessage(Component.translatableWithFallback("message.sc_creatif.plan." + cle, texte, args));
     }
 
-    private static Reglages.Copie remplir(ServerPlayer p, BlueprintData plan, List<Reglages.Grille> grilles, List<Tetes.Tete> tetes, boolean contenus) {
-        Tetes.ranger(plan, tetes.isEmpty() ? null : new Tetes(tetes, null));
-        Reglages.Copie c = Reglages.capturer(tetes.isEmpty() ? grilles.subList(0, 1) : grilles, contenus);
+    private static Reglages.Copie remplir(ServerPlayer p, BlueprintData plan, List<Reglages.Grille> grilles, boolean contenus) {
+        Reglages.Copie c = Reglages.capturer(grilles, contenus);
         Signature.signer(plan, p.getUUID());
         return c;
     }
@@ -99,63 +81,69 @@ public final class CapturePlan {
         return ship.dock().links().stream().anyMatch(l -> l.kind() == DockLink.Kind.JOINT && l.joint() != null && !l.joint().base());
     }
 
-    /** Les têtes montées sur les bases du vaisseau, puis sur celles de ces têtes. Renvoie combien n'ont pas pu être gardées. */
-    private static int suivre(ServerPlayer p, List<Reglages.Grille> grilles, List<Tetes.Tete> tetes) {
-        Set<UUID> vus = new HashSet<>(Set.of(grilles.getFirst().ship().getUUID()));
-        BlueprintData coque = grilles.getFirst().plan();
-        int perdues = 0;
-        for (int g = 0; g < grilles.size(); g++) {
-            Reglages.Grille porteur = grilles.get(g);
-            for (DockLink lien : List.copyOf(porteur.ship().dock().links())) {
-                if (lien.kind() != DockLink.Kind.JOINT || lien.joint() == null || !lien.joint().base()) continue;
-                UUID id = lien.other().shipOrNull();
-                if (id == null || !vus.add(id)) continue;
-                try {
-                    Reglages.Grille neuve = null;
-                    Tetes.Tete tete = null;
-                    if (tetes.size() < Tetes.MAX && p.level().getEntity(id) instanceof ShipEntity s && !s.isRemoved() && !s.isUnreadable()
-                        && !s.getStorage().isEmpty() && ShipOwnership.mayModify(p, s)) {
-                        BlueprintData plan = BlueprintData.capture(UUID.randomUUID(), "", coque.author(), coque.authorName(), coque.created(),
-                            s.getStorage(), etat -> false);
-                        neuve = new Reglages.Grille(s, plan, BlueprintDataAccess.sca$bornes(s.getStorage()), p.getUUID().equals(s.owner()));
-                        tete = tete(g, porteur, lien, neuve);
-                    }
-                    if (tete == null) {
-                        perdues++;
-                        continue;
-                    }
-                    grilles.add(neuve);
-                    tetes.add(tete);
-                } catch (RuntimeException e) {
-                    Creatif.log("plan : partie mobile non copiée (" + e + ")");
-                    perdues++;
-                }
+    /**
+     * La coque, puis le vaisseau de chaque partie mobile que SpaceCraft vient de mettre dans le plan : on refait son chemin, de base en tête,
+     * pour savoir d'où vient chacune et comment elle a été tournée. Une partie pas retrouvée garde ses blocs, sans réglages.
+     */
+    private static List<Reglages.Grille> grilles(ServerPlayer p, ShipEntity ship, BlueprintData plan) {
+        List<BlueprintPart> parties = plan.parts();
+        Reglages.Grille[] parRang = new Reglages.Grille[parties.size() + 1];
+        parRang[0] = Reglages.Grille.de(ship, Plans.vue(plan, 0), AxisRotation.IDENTITY, p.getUUID().equals(ship.owner()));
+        for (int i = 1; i < parRang.length; i++) {
+            BlueprintPart partie = parties.get(i - 1);
+            Reglages.Grille porteur = parRang[partie.parent()];
+            if (porteur == null) continue;
+            try {
+                parRang[i] = partie(p, porteur, partie, Plans.vue(plan, i));
+            } catch (RuntimeException e) {
+                Creatif.log("plan : réglages d'une partie mobile non copiés (" + e + ")");
             }
         }
-        return perdues;
+        List<Reglages.Grille> l = new ArrayList<>();
+        for (Reglages.Grille g : parRang) if (g != null) l.add(g);
+        return l;
     }
 
-    private static Tetes.@Nullable Tete tete(int parent, Reglages.Grille porteur, DockLink lien, Reglages.Grille tete) {
-        BlockPos base = lien.selfPos().offset(-porteur.box().minX(), -porteur.box().minY(), -porteur.box().minZ());
-        BlockPos haut = lien.otherPos().offset(-tete.box().minX(), -tete.box().minY(), -tete.box().minZ());
-        BlockState etat = porteur.plan().getBlockState(base);
-        if (!(etat.getBlock() instanceof JointBaseBlock b)) return null;
+    private static Reglages.@Nullable Grille partie(ServerPlayer p, Reglages.Grille porteur, BlueprintPart partie, BlueprintData vue) {
+        for (DockLink lien : List.copyOf(porteur.ship().dock().links())) {
+            if (lien.kind() != DockLink.Kind.JOINT || lien.joint() == null || !lien.joint().base() || !porteur.dansPlan(lien.selfPos()).equals(partie.base())) continue;
+            UUID id = lien.other().shipOrNull();
+            if (id == null || !(porteur.ship().level() instanceof ServerLevel level) || !(level.getEntity(id) instanceof ShipEntity s) || s.isRemoved()
+                || s.isUnreadable() || s.getStorage().isEmpty()) continue;
+            AxisRotation rot = porteur.rot().compose(AxisRotation.nearest(lien.joint().headToBaseZero(lien.transform()).rotation()));
+            Reglages.Grille g = Reglages.Grille.de(s, vue, rot, p.getUUID().equals(s.owner()));
+            if (!g.dansPlan(lien.otherPos()).equals(partie.head())) continue;
+            violet(g);
+            Bras.ranger(vue, complement(porteur, lien, partie, s));
+            return g;
+        }
+        return null;
+    }
+
+    /** Les blocs créatifs d'une partie mobile ; ceux de la coque suivent déjà la copie de ses blocs. */
+    private static void violet(Reglages.Grille g) {
+        ShipBlockStorage plan = Plans.stockage(g.plan());
+        Marques garde = new Marques();
+        MarquesVaisseau.de(g.ship().getStorage()).forEach((pos, v) -> {
+            BlockPos ici = g.dansPlan(BlockPos.of(pos));
+            if (!plan.getBlockState(ici).isAir()) garde.set(ici.asLong(), v);
+        });
+        MarquesVaisseau.poser(plan, garde);
+    }
+
+    private static Bras complement(Reglages.Grille porteur, DockLink lien, BlueprintPart partie, ShipEntity tete) {
+        BlockState etat = porteur.ship().getStorage().getBlockState(lien.selfPos());
         var host = porteur.ship().blockEntityHost();
-        if (host == null || !(host.context().getBlockEntity(lien.selfPos()) instanceof JointBaseBlockEntity be)) return null;
-        // axe du lien contre axe d'usine : une fusion ou un rattachement peut l'avoir retourné, le sens des réglages en dépend
-        JointAxis reel = lien.joint().axis(), usine = JointAxis.spawn(b.kind(), lien.selfPos(), SEBlock.facing(etat), FacingRollBlock.roll(etat));
-        double sens = reel.axis().dot(usine.axis());
-        Vector3d ecart = new Vector3d(reel.origin()).sub(usine.origin());
-        ecart.fma(-ecart.dot(usine.axis()), usine.axis());
-        if (Math.abs(sens) < 0.9999 || ecart.length() > 0.01) return null;
-        LocalTransform zero = decale(porteur.box(), -1).compose(lien.joint().headToBaseZero(lien.transform())).compose(decale(tete.box(), 1));
-        String nom = tete.ship().getCustomName() == null ? "" : com.spacecraft.gps.GpsNames.sanitize(tete.ship().getCustomName().getString());
-        return Tetes.borner(new Tetes.Tete(parent, base, haut, be.turnValue(), zero, sens < 0, nom, tete.plan()), porteur.plan());
-    }
-
-    /** Passage du plan au vaisseau (+1) ou du vaisseau au plan (-1) : le plan commence au coin de la boîte. */
-    private static LocalTransform decale(BoundingBox box, int sens) {
-        Vector3dc t = new Vector3d(sens * box.minX(), sens * box.minY(), sens * box.minZ());
-        return new LocalTransform(new Quaterniond(), t);
+        if (!(etat.getBlock() instanceof JointBase b) || host == null
+            || !(host.context().getBlockEntity(lien.selfPos()) instanceof JointBaseBlockEntity be)) return Bras.RIEN;
+        // axe du lien contre axe d'usine : une fusion ou un rattachement peut l'avoir retourné, le sens de l'angle en dépend
+        JointAxis usine = JointAxis.spawn(b.kind(), lien.selfPos(), SEBlock.facing(etat), FacingRollBlock.roll(etat));
+        boolean inverse = lien.joint().axis().axis().dot(usine.axis()) < 0;
+        double angle = Double.NaN;
+        if (b.kind() == JointKind.ROTOR) {
+            double tours = Math.rint((be.turnValue() - partie.value()) / (2.0 * Math.PI));
+            if (tours != 0) angle = partie.value() + tours * 2.0 * Math.PI;
+        }
+        return new Bras(tete.getCustomName() == null ? "" : tete.getCustomName().getString(), inverse, angle);
     }
 }

@@ -1,8 +1,16 @@
 {
-  "parent": "spacecraft:block/small_cargo_container",
+  "parent": "spacecraft:block/small_cargo_container_item",
   "textures": {
-    "front": "sc_creatif:block/violet/small_cargo_container_front",
-    "side": "sc_creatif:block/violet/small_cargo_container_side",
-    "top": "sc_creatif:block/violet/small_cargo_container_top"
+    "common": "sc_creatif:block/violet/machine_parts",
+    "door": "sc_creatif:block/violet/small_cargo_container_door",
+    "frame": "sc_creatif:block/violet/machine_frame",
+    "hull": "sc_creatif:block/violet/small_cargo_container_hull",
+    "panel": "sc_creatif:block/violet/machine_panel",
+    "panel_port": "sc_creatif:block/violet/machine_panel_port",
+    "particle": "sc_creatif:block/violet/se_plate",
+    "se_chrome": "sc_creatif:block/violet/se_chrome",
+    "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_plate": "sc_creatif:block/violet/se_plate",
+    "se_port": "sc_creatif:block/violet/se_port"
   }
 }

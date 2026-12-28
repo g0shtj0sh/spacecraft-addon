@@ -58,6 +58,18 @@ public abstract class ShipBlockStorageMixin implements StockageMarques, fr.scadd
         this.sca$signature = signature;
     }
 
+    @Unique private volatile fr.scaddons.creatif.reglages.Bras sca$bras;
+
+    @Override
+    public fr.scaddons.creatif.reglages.Bras sca$bras() {
+        return sca$bras;
+    }
+
+    @Override
+    public void sca$setBras(fr.scaddons.creatif.reglages.Bras bras) {
+        this.sca$bras = bras;
+    }
+
     @Shadow public abstract BlockState getBlockState(int x, int y, int z);
 
     @Override

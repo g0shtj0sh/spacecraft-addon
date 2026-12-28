@@ -1,8 +1,18 @@
 {
-  "parent": "spacecraft:block/large_cargo_container",
+  "parent": "spacecraft:block/large_cargo_container_3x3x3_item",
   "textures": {
-    "front": "sc_creatif:block/violet/large_cargo_container_front",
-    "side": "sc_creatif:block/violet/large_cargo_container_side",
-    "top": "sc_creatif:block/violet/large_cargo_container_top"
+    "common": "sc_creatif:block/violet/machine_parts",
+    "frame": "sc_creatif:block/violet/machine_frame",
+    "gear": "sc_creatif:block/violet/large_cargo_container_gear",
+    "leaf": "sc_creatif:block/violet/large_cargo_container_leaf",
+    "panel": "sc_creatif:block/violet/machine_panel",
+    "panel_port": "sc_creatif:block/violet/machine_panel_port",
+    "particle": "sc_creatif:block/violet/se_plate",
+    "se_chrome": "sc_creatif:block/violet/se_chrome",
+    "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_plate": "sc_creatif:block/violet/se_plate",
+    "se_port": "sc_creatif:block/violet/se_port",
+    "skin": "sc_creatif:block/violet/large_cargo_container_skin",
+    "wall": "sc_creatif:block/violet/large_cargo_container_wall"
   }
 }

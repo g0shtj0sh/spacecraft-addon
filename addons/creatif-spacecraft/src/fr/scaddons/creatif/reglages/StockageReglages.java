@@ -12,6 +12,11 @@ public interface StockageReglages {
 
     void sca$setTetes(@Nullable Tetes tetes);
 
+    /** Seulement sur les blocs d'une partie mobile enregistrée par SpaceCraft lui-même. */
+    @Nullable Bras sca$bras();
+
+    void sca$setBras(@Nullable Bras bras);
+
     @Nullable Signature sca$signature();
 
     void sca$setSignature(@Nullable Signature signature);

@@ -5,6 +5,7 @@ import fr.scaddons.creatif.client.apercu.ApercuAllege;
 import fr.scaddons.creatif.plans.PlansPayloads;
 import fr.scaddons.creatif.plans.PlansServeur;
 import java.util.List;
+import java.util.Map;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -31,18 +32,40 @@ public final class CreatifClient implements ClientModInitializer {
     }
 
     /**
-     * Blueprint créatif : une ligne par geste (décharger, supprimer un vaisseau), juste après celle de la rotation. Ajoutée à l'affichage (et pas dans la
-     * description de l'objet) : les Blueprints déjà dans les sacs l'ont aussi, et seulement si le serveur connaît le geste.
+     * Lignes écrites en français dans l'objet (Creatif.planCreatif) et leur traduction. La description est refaite à l'affichage :
+     * les Blueprints déjà dans les sacs l'ont aussi.
      */
+    private static final Map<String, String> DESCRIPTION = Map.of(
+        "Écris un plan dessus", "write",
+        "Clic droit : les blocs", "place",
+        "Maj + clic droit : tourner", "rotate",
+        "Clic droit dans le vide", "library");
+
+    /** Blueprint créatif : seulement les gestes possibles avec ce plan (vierge ou chargé), et seulement ceux que le serveur connaît. */
     private static void infobulle(ItemStack stack, List<Component> lines) {
         if (!PlansServeur.estPlanCreatif(stack)) return;
+        boolean charge = BlueprintItem.ref(stack) != null;
         int at = lines.size();
-        for (int i = 0; i < lines.size(); i++) if (lines.get(i).getString().startsWith("Maj + clic droit")) at = i + 1;
-        if (BlueprintItem.ref(stack) != null && ClientPlayNetworking.canSend(PlansPayloads.Decharger.TYPE))
+        for (int i = 0; i < lines.size(); i++) {
+            String texte = lines.get(i).getString();
+            for (var e : DESCRIPTION.entrySet()) {
+                if (!texte.startsWith(e.getKey())) continue;
+                if (!charge && e.getValue().equals("rotate")) {
+                    lines.remove(i--);
+                } else {
+                    String cle = !charge && e.getValue().equals("place") ? "capture" : e.getValue();
+                    lines.set(i, Component.translatable("tooltip.sc_creatif.plan." + cle).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+                }
+                at = i + 1;
+                break;
+            }
+        }
+        if (charge && ClientPlayNetworking.canSend(PlansPayloads.Decharger.TYPE))
             lines.add(at++, Component.translatable("tooltip.sc_creatif.plan.unload").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         if (ClientPlayNetworking.canSend(PlansPayloads.Supprimer.TYPE)) {
             // Deux lignes : Minecraft ne coupe pas une infobulle trop large, sa fin sortirait de l'écran.
-            lines.add(at++, Component.translatable("tooltip.sc_creatif.plan.delete_ship").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+            lines.add(at++, Component.translatable(charge || !ClientPlayNetworking.canSend(PlansPayloads.SupprimerMaj.TYPE) ? "tooltip.sc_creatif.plan.delete_ship" : "tooltip.sc_creatif.plan.delete_ship_blank")
+                .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
             lines.add(at, Component.translatable("tooltip.sc_creatif.plan.delete_ship_warning").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
         }
     }

@@ -6,7 +6,7 @@
   "cote": "client-serveur",
   "resume": "Des objets créatifs violets pour construire et tester vite : Blueprint créatif qui pose un plan en un clic, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis.",
   "dependances": [
-    "SpaceCraft 0.3.0",
+    "SpaceCraft 0.4.0",
     "Fabric API"
   ],
   "serveur_officiel": false,

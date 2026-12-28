@@ -2,12 +2,13 @@ package fr.scaddons.creatif.reglages;
 
 import com.spacecraft.blueprint.BlueprintData;
 import com.spacecraft.blueprint.BlueprintFiles;
+import com.spacecraft.blueprint.BlueprintPart;
 import com.spacecraft.blueprint.BlueprintPrinter;
 import com.spacecraft.blueprint.BlueprintSettings;
 import com.spacecraft.blueprint.BlueprintTransform;
 import com.spacecraft.content.block.FacingRollBlock;
 import com.spacecraft.content.block.SEBlock;
-import com.spacecraft.content.block.mech.JointBaseBlock;
+import com.spacecraft.content.block.mech.JointBase;
 import com.spacecraft.content.block.mech.JointHeadBlock;
 import com.spacecraft.ship.dock.LocalTransform;
 import com.spacecraft.ship.joint.JointAxis;
@@ -35,7 +36,9 @@ import org.jspecify.annotations.Nullable;
  * PARTIES MOBILES d'un plan (0.9.0) : ce qui est construit sur la tête d'une charnière, d'un rotor ou d'un piston. Pour SpaceCraft
  * c'est un autre vaisseau, son plan l'oublie. Ici : une liste à plat, chaque partie disant sur quelle base elle est montée (celle
  * de la coque ou d'une partie déjà citée), à quelle position, et portant son propre plan (blocs, peinture, violet, réglages).
- * Dans le fichier : « sc_creatif.t ». Tout y est contrôlé : une partie fausse fait refuser la POSE du plan entier, jamais sa lecture.
+ * Dans le fichier : « sc_creatif.t », plans d'avant SpaceCraft 0.4.0 seulement : depuis, il les enregistre lui-même ({@link Bras}).
+ * Tout y est contrôlé : une partie fausse fait refuser la POSE du plan entier, jamais sa lecture. Les limites réglées sur le serveur ne
+ * comptent qu'à la pose ({@link PoseTetes}) : elles peuvent changer, le plan rangé non.
  */
 public final class Tetes {
     static final String CLE = "t";
@@ -62,17 +65,36 @@ public final class Tetes {
 
         /** Axe de l'articulation dans le plan qui porte la base. */
         JointAxis axe(BlockState etatBase) {
-            JointAxis a = JointAxis.spawn(((JointBaseBlock) etatBase.getBlock()).kind(), base, SEBlock.facing(etatBase), FacingRollBlock.roll(etatBase));
+            JointAxis a = JointAxis.spawn(((JointBase) etatBase.getBlock()).kind(), base, SEBlock.facing(etatBase), FacingRollBlock.roll(etatBase));
             return inverse ? new JointAxis(a.kind(), a.origin(), new Vector3d(a.axis()).negate()) : a;
         }
     }
 
     private final List<Tete> liste;
     private final @Nullable String refus;
+    /** Parties saines mais trop nombreuses ou trop récentes pour nous : réécrites telles que reçues. */
+    private final @Nullable CompoundTag brut;
 
-    Tetes(List<Tete> liste, @Nullable String refus) {
+    private Tetes(List<Tete> liste, @Nullable String refus, @Nullable CompoundTag brut) {
         this.liste = List.copyOf(liste);
         this.refus = refus;
+        this.brut = brut;
+    }
+
+    /** Les parties mobiles que SpaceCraft a enregistrées dans le plan, à leur place au repos, avec nos compléments. Jamais écrites sous « t ». */
+    static Tetes natives(BlueprintData plan) {
+        List<BlueprintData> vues = Plans.vues(plan);
+        List<Tete> l = new ArrayList<>();
+        for (BlueprintPart p : plan.parts()) {
+            BlueprintData porteur = vues.get(p.parent()), moi = vues.get(l.size() + 1);
+            BlockPos t = p.base().relative(SEBlock.facing(porteur.getBlockState(p.base()))).subtract(p.head());
+            LocalTransform zero = new LocalTransform(new Quaterniond(), new Vector3d(t.getX(), t.getY(), t.getZ()));
+            Bras b = Bras.de(moi);
+            Tete tete = borner(new Tete(p.parent(), p.base(), p.head(), b.valeur(p), zero, b.inverse(), b.nom(), moi), porteur);
+            if (tete == null) return refuse("abime");
+            l.add(tete);
+        }
+        return new Tetes(l, null, null);
     }
 
     public List<Tete> liste() {
@@ -84,8 +106,17 @@ public final class Tetes {
         return refus;
     }
 
+    /** Il ne reste que le motif du refus : jusqu'à la 0.9.3, une limite trop basse à la réception effaçait les parties de la copie. */
+    public boolean perdues() {
+        return refus != null && brut == null;
+    }
+
     public int blocs() {
         return liste.stream().mapToInt(t -> t.plan().blockCount()).sum();
+    }
+
+    public int sections() {
+        return liste.stream().mapToInt(t -> t.plan().sectionCount()).sum();
     }
 
     public static @Nullable Tetes de(BlueprintData plan) {
@@ -99,7 +130,7 @@ public final class Tetes {
     static boolean pareilles(BlueprintData a, BlueprintData b) {
         Tetes x = de(a), y = de(b);
         if (x == null || y == null) return x == y;
-        if (!java.util.Objects.equals(x.refus, y.refus) || x.liste.size() != y.liste.size()) return false;
+        if (!java.util.Objects.equals(x.refus, y.refus) || !java.util.Objects.equals(x.brut, y.brut) || x.liste.size() != y.liste.size()) return false;
         for (int i = 0; i < x.liste.size(); i++) {
             Tete p = x.liste.get(i), q = y.liste.get(i);
             if (!p.lien().equals(q.lien()) || !p.plan().sameAs(q.plan())) return false;
@@ -110,6 +141,7 @@ public final class Tetes {
     // ---- fichier ----
 
     Tag versNbt() throws IOException {
+        if (brut != null) return brut.copy();
         if (refus != null) return StringTag.valueOf(refus);
         ListTag l = new ListTag();
         for (Tete t : liste) {
@@ -124,21 +156,26 @@ public final class Tetes {
     }
 
     private static Tetes refuse(String motif) {
-        return new Tetes(List.of(), motif);
+        return new Tetes(List.of(), motif, null);
+    }
+
+    private static Tetes garde(String motif, CompoundTag brut) {
+        return new Tetes(List.of(), motif, brut.copy());
     }
 
     /**
      * Relit la partie « t » d'un plan. « reglages » reçoit, dans l'ordre des parties, notre clé de chacune (réglages et violet) :
      * elle se relit quand toutes les parties sont connues, une action pouvant viser un bloc d'une autre.
      */
-    static @Nullable Tetes lire(@Nullable Tag tag, BlueprintData coque, BlueprintSettings.Limits limites, List<CompoundTag> reglages) {
+    static @Nullable Tetes lire(@Nullable Tag tag, BlueprintData coque, List<CompoundTag> reglages) {
         if (tag == null) return null;
         if (tag instanceof StringTag s) return refuse(Set.of("version", "taille").contains(s.value()) ? s.value() : "abime");
         if (!(tag instanceof CompoundTag t)) return refuse("abime");
-        if (t.getIntOr("v", 0) != VERSION) return refuse(t.getIntOr("v", 0) > VERSION ? "version" : "abime");
+        if (t.getIntOr("v", 0) != VERSION) return t.getIntOr("v", 0) > VERSION ? garde("version", t) : refuse("abime");
         ListTag l = t.getListOrEmpty("l");
         if (l.isEmpty()) return null;
-        if (l.size() > MAX) return refuse("taille");
+        if (l.size() > MAX) return garde("taille", t);
+        BlueprintSettings.Limits limites = BlueprintSettings.Limits.CEILING;
         try {
             List<Tete> lues = new ArrayList<>();
             Set<List<Object>> prises = new HashSet<>();
@@ -150,7 +187,7 @@ public final class Tetes {
                 BlueprintData plan = BlueprintFilesAccess.sca$decode(nu, limites).data();
                 blocs += plan.blockCount();
                 sections += plan.sectionCount();
-                if (blocs > limites.maxBlocks() || sections > limites.maxSections()) return refuse("taille");
+                if (blocs > limites.maxBlocks() || sections > limites.maxSections()) return garde("taille", t);
                 int parent = e.getIntOr("g", -1);
                 double[] q = reels(e, "q", 4), z = reels(e, "z", 3);
                 double valeur = e.getDoubleOr("a", Double.NaN);
@@ -166,7 +203,7 @@ public final class Tetes {
                 lues.add(lue);
                 reglages.add(p.get(Plans.CLE) instanceof CompoundTag c ? c : new CompoundTag());
             }
-            return new Tetes(lues, null);
+            return new Tetes(lues, null, null);
         } catch (IOException | RuntimeException e) {
             Creatif.log("plan « " + coque.name() + " » : parties mobiles illisibles (" + e.getMessage() + ")");
             return refuse("abime");
@@ -179,7 +216,7 @@ public final class Tetes {
      */
     static @Nullable Tete borner(Tete t, BlueprintData porteur) {
         BlockState base = porteur.getBlockState(t.base()), tete = t.plan().getBlockState(t.tete());
-        if (!(base.getBlock() instanceof JointBaseBlock b) || !(tete.getBlock() instanceof JointHeadBlock h) || b.kind() != h.kind()) return null;
+        if (!(base.getBlock() instanceof JointBase b) || !(tete.getBlock() instanceof JointHeadBlock h) || b.kind() != h.kind()) return null;
         if (!t.zero().isFinite() || BlueprintTransform.volume(t.plan().bounds()) > BlueprintPrinter.MAX_BOX_VOLUME) return null;
         Vector3d face = centreFace(t.base(), SEBlock.facing(base), 0.5), dos = centreFace(t.tete(), SEBlock.facing(tete), -0.5);
         if (t.zero().apply(dos, new Vector3d()).distance(face) > 0.05) return null;

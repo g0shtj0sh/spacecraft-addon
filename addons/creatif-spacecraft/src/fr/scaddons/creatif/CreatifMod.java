@@ -1,5 +1,7 @@
 package fr.scaddons.creatif;
 
+import com.spacecraft.grid.construction.MultiCellBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import com.spacecraft.ship.ShipEntity;
 import fr.scaddons.creatif.marque.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
@@ -163,8 +165,7 @@ public final class CreatifMod implements ModInitializer {
                 .then(VioletCmd.node())
                 .then(Commands.literal("vider").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
-                    if (!(p.pick(8.0, 1.0F, false) instanceof BlockHitResult hit)
-                        || !(p.level().getBlockEntity(hit.getBlockPos()) instanceof CargoContainerBlockEntity cargo)) {
+                    if (!(vise(p) instanceof CargoContainerBlockEntity cargo)) {
                         c.getSource().sendFailure(Component.literal("Vise un conteneur (au sol)"));
                         return 0;
                     }
@@ -175,8 +176,7 @@ public final class CreatifMod implements ModInitializer {
                 }))
                 .then(Commands.literal("remplir").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
-                    if (!(p.pick(8.0, 1.0F, false) instanceof BlockHitResult hit)
-                        || !(p.level().getBlockEntity(hit.getBlockPos()) instanceof CargoContainerBlockEntity cargo)) {
+                    if (!(vise(p) instanceof CargoContainerBlockEntity cargo)) {
                         c.getSource().sendFailure(Component.literal("Vise un conteneur (au sol, avant l'assemblage)"));
                         return 0;
                     }
@@ -201,6 +201,13 @@ public final class CreatifMod implements ModInitializer {
         if (!PlanCreatif.isWrittenPlan(stack)) return InteractionResult.PASS;
         if (player instanceof ServerPlayer sp) return PlanCreatif.use(sp, stack);
         return InteractionResult.SUCCESS;
+    }
+
+    /** Entité du bloc visé au sol, quelle que soit la case touchée (blocs à la vraie taille de SpaceCraft 0.4.0). */
+    private static BlockEntity vise(ServerPlayer p) {
+        if (!(p.pick(8.0, 1.0F, false) instanceof BlockHitResult hit)) return null;
+        BlockPos pos = hit.getBlockPos();
+        return p.level().getBlockEntity(MultiCellBlock.owner(pos, p.level().getBlockState(pos), p.level()::getBlockState));
     }
 
     /** Une pile de chaque composant de construction + munitions + uranium, dans l'ordre des cases. */

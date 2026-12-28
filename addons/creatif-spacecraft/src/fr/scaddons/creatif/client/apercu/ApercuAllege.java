@@ -1,6 +1,8 @@
 package fr.scaddons.creatif.client.apercu;
 
 import com.spacecraft.blueprint.BlueprintData;
+import com.spacecraft.blueprint.PlanGrid;
+import net.minecraft.core.BlockPos;
 import com.spacecraft.client.preview.PreviewMesh;
 import com.spacecraft.paint.Paint;
 import fr.scaddons.creatif.client.mixin.PreviewMeshAccess;
@@ -127,7 +129,7 @@ public final class ApercuAllege {
         Allegement allegement = new Allegement(PreviewMesh.MAX_QUADS, blanc.getU(0.5F), blanc.getV(0.5F), () -> arret);
         Allegement.Resultat r = complet.tooDetailed() ? allegement.grouper(enCubes(allegement, textures)) : allegement.alleger(relever(complet, textures));
         PreviewMesh mesh = maillage(r.facettes());
-        LOG.info("Aperçu simplifié du plan {} ({} blocs) : palier {}, {}, {} facettes, {} ms", plan.name(), plan.blockCount(), r.palier(), r.detail(),
+        LOG.info("Aperçu simplifié du plan {} ({} blocs) : palier {}, {}, {} facettes, {} ms", plan.name(), plan.totalBlockCount(), r.palier(), r.detail(),
             r.facettes().n, (System.nanoTime() - debut) / 1_000_000);
         return new Pret(mesh, r.palier());
     }
@@ -148,15 +150,20 @@ public final class ApercuAllege {
     /** Plan démesuré : un cube par bloc, de sa peinture ou de la couleur de ses débris. */
     private Allegement.Cubes enCubes(Allegement allegement, Textures textures) {
         client(() -> {
-            plan.forEachBlock((x, y, z, etat) -> textures.lire(modeles.getParticleMaterial(etat).sprite()));
+            for (int i = 0; i <= plan.parts().size(); i++) plan.grid(i).forEachBlock((x, y, z, etat) -> textures.lire(modeles.getParticleMaterial(etat).sprite()));
             return null;
         });
         Allegement.Cubes cubes = allegement.new Cubes(1);
-        plan.forEachBlock((x, y, z, etat) -> {
-            if (etat.isAir()) return;
-            int peinture = plan.getPaint(x, y, z);
-            cubes.ajouter(x, y, z, 1, Paint.isPainted(peinture) ? Paint.rgb(peinture) : textures.moyenne(modeles.getParticleMaterial(etat).sprite(), -1));
-        });
+        for (int i = 0; i <= plan.parts().size(); i++) { // coque, puis parties mobiles au repos, comme SpaceCraft les montre
+            PlanGrid grille = plan.grid(i);
+            BlockPos d = plan.restOffset(i);
+            grille.forEachBlock((x, y, z, etat) -> {
+                if (etat.isAir()) return;
+                int peinture = grille.getPaint(x, y, z);
+                cubes.ajouter(x + d.getX(), y + d.getY(), z + d.getZ(), 1,
+                    Paint.isPainted(peinture) ? Paint.rgb(peinture) : textures.moyenne(modeles.getParticleMaterial(etat).sprite(), -1));
+            });
+        }
         return cubes;
     }
 
@@ -173,6 +180,6 @@ public final class ApercuAllege {
             System.arraycopy(f.normale, i * 3, normales, k * 3, 3);
             teintes[k] = f.teinte[i];
         }
-        return PreviewMeshAccess.sca$creer(pos, uv, teintes, normales, opaques, plan.bounds(), false);
+        return PreviewMeshAccess.sca$creer(pos, uv, teintes, normales, opaques, plan.restBounds(), false);
     }
 }

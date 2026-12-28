@@ -40,13 +40,17 @@ public final class MenuConteneurCreatif extends ChestMenu {
         return ItemStack.EMPTY; // une seule pile par clic : la case reste pleine, sinon le jeu recommencerait sans fin
     }
 
+    /** Touches 1 à 9 et main secondaire : une copie, seulement si la place est libre. */
+    static void copier(Inventory inv, int touche, ItemStack pile) {
+        if ((touche >= 0 && touche < 9 || touche == Inventory.SLOT_OFFHAND) && inv.getItem(touche).isEmpty()) inv.setItem(touche, pile.copy());
+    }
+
     @Override
     public void clicked(int i, int touche, ContainerInput geste, Player joueur) {
         if (geste == ContainerInput.SWAP && duConteneur(i)) {
             Slot s = slots.get(i);
             if (s.hasItem()) {
-                Inventory inv = joueur.getInventory();
-                if ((touche >= 0 && touche < 9 || touche == Inventory.SLOT_OFFHAND) && inv.getItem(touche).isEmpty()) inv.setItem(touche, s.getItem().copy());
+                copier(joueur.getInventory(), touche, s.getItem());
                 return;
             }
         }

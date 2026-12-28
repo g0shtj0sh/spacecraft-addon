@@ -58,7 +58,7 @@ public abstract class ShipDisassemblerMixin {
     @Inject(method = "finishDisassembly", at = @At("RETURN"))
     private static void creatif$poser(ServerLevel level, ShipEntity ship, List<?> placements, List<BlockState> previous,
                                       Map<ServerPlayer, Vec3> landings, RoomOxygenList oxygen, JointConversion.Disassembly joints,
-                                      LocalMapping toWorld, List<BlockPos> contents, UUID heir, String heirName,
+                                      LocalMapping toWorld, List<BlockPos> contents, UUID heir, String heirName, boolean operator,
                                       CallbackInfoReturnable<ShipOperationResult> cir) {
         if (sca$plan != placements || sca$cibles == null) return;
         Long2IntOpenHashMap cibles = sca$cibles;

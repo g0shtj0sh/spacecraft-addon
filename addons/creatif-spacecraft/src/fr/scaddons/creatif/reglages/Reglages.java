@@ -1,5 +1,9 @@
 package fr.scaddons.creatif.reglages;
 
+import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.ship.math.AxisRotation;
+import fr.scaddons.creatif.mixin.BlueprintDataAccess;
+import net.minecraft.core.Direction;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.nbt.LongTag;
 import com.spacecraft.blueprint.BlueprintData;
@@ -196,8 +200,20 @@ public final class Reglages {
 
     // ---- capture ----
 
-    /** Une grille du plan en cours de capture : le vaisseau et le plan qui vient d'en être tiré. prive : le vaisseau est au joueur. */
-    record Grille(ShipEntity ship, BlueprintData plan, BoundingBox box, boolean prive) {}
+    /**
+     * Une grille du plan en cours de capture : le vaisseau et le plan qui vient d'en être tiré. Case du plan = rot(case du vaisseau) - coin :
+     * SpaceCraft écrit une partie mobile dans les axes de la coque. prive : le vaisseau est au joueur.
+     */
+    record Grille(ShipEntity ship, BlueprintData plan, AxisRotation rot, BlockPos coin, boolean prive) {
+        static Grille de(ShipEntity ship, BlueprintData plan, AxisRotation rot, boolean prive) {
+            BoundingBox b = BlueprintDataAccess.sca$bornes(ship.getStorage());
+            return new Grille(ship, plan, rot, BlockPos.min(rot.apply(b.minX(), b.minY(), b.minZ()), rot.apply(b.maxX(), b.maxY(), b.maxZ())), prive);
+        }
+
+        BlockPos dansPlan(BlockPos case_) {
+            return rot.apply(case_.getX(), case_.getY(), case_.getZ()).subtract(coin);
+        }
+    }
 
     private record Case(int grille, long pos) {}
 
@@ -213,7 +229,7 @@ public final class Reglages {
             List<SEBlockEntity> l = new ArrayList<>();
             ShipBlockEntityHost host = grille.ship().blockEntityHost();
             if (host != null) for (SEBlockEntity be : host.blockEntities()) {
-                BlockPos p = local(be, grille.box());
+                BlockPos p = grille.dansPlan(be.gridPos());
                 if (!concerne(be) || !Plans.stockage(grille.plan()).getBlockState(p).is(be.getBlockState().getBlock())) continue;
                 l.add(be);
                 if (be.assignedBlockId() != 0L) parId.putIfAbsent(be.assignedBlockId(), new Case(g, p.asLong()));
@@ -236,8 +252,8 @@ public final class Reglages {
             Grille grille = grilles.get(g);
             Map<Long, Entree> l = new LinkedHashMap<>();
             for (SEBlockEntity be : blocs.get(g)) {
-                CompoundTag brut = brut(be, contenus && grille.prive());
-                Entree e = new Entree(local(be, grille.box()).asLong(), 0, FiltreReglages.filtrer(brut, ref),
+                CompoundTag brut = tourner(brut(be, contenus && grille.prive()), SEBlock.facing(be.getBlockState()), grille.rot());
+                Entree e = new Entree(grille.dansPlan(be.gridPos()).asLong(), 0, FiltreReglages.filtrer(brut, ref),
                     grille.prive() ? FiltreReglages.etats(brut, ref) : new CompoundTag(), contenus ? FiltreReglages.contenus(brut) : new CompoundTag());
                 if (e.vide()) continue;
                 l.put(e.pos(), e);
@@ -288,7 +304,15 @@ public final class Reglages {
         return t;
     }
 
-    private static BlockPos local(SEBlockEntity be, BoundingBox box) {
-        return be.gridPos().offset(-box.minX(), -box.minY(), -box.minZ());
+    /** Ce qui suit les axes de la grille et non ceux du bloc : dimensions d'un champ de gravité, projection d'un projecteur. */
+    static CompoundTag tourner(CompoundTag d, Direction face, AxisRotation rot) {
+        if (rot == AxisRotation.IDENTITY) return d;
+        if (d.contains("hx") && d.contains("hy") && d.contains("hz")) {
+            BlockPos t = rot.apply(d.getIntOr("hx", 1), d.getIntOr("hy", 1), d.getIntOr("hz", 1));
+            d.putInt("hx", Math.abs(t.getX()));
+            d.putInt("hy", Math.abs(t.getY()));
+            d.putInt("hz", Math.abs(t.getZ()));
+        }
+        return d.contains(ProjectorBlockEntity.BLUEPRINT_KEY) ? ProjectorBlockEntity.rotated(d, face, rot) : d;
     }
 }

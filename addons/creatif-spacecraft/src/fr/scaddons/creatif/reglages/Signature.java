@@ -152,6 +152,13 @@ public final class Signature {
                 grille(d, t.plan());
             }
         }
+        for (int i = 1; i <= plan.parts().size(); i++) {
+            var p = plan.parts().get(i - 1);
+            ecrire(d, "partie=" + p.parent() + " " + p.base().asLong() + " " + p.head().asLong() + " " + p.value());
+            BlueprintData vue = Plans.vue(plan, i);
+            nbt(d, Bras.de(vue).versNbt());
+            grille(d, vue);
+        }
         return d.digest();
     }
 

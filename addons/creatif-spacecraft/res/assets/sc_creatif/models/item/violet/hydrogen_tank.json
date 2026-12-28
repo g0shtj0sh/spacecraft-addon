@@ -1,8 +1,16 @@
 {
-  "parent": "spacecraft:block/hydrogen_tank",
+  "parent": "spacecraft:block/hydrogen_tank_1x2x1_item",
   "textures": {
-    "front": "sc_creatif:block/violet/hydrogen_tank_front",
-    "side": "sc_creatif:block/violet/hydrogen_tank_side",
-    "top": "sc_creatif:block/violet/hydrogen_tank_top"
+    "common": "sc_creatif:block/violet/machine_parts",
+    "frame": "sc_creatif:block/violet/machine_frame",
+    "gear": "sc_creatif:block/violet/hydrogen_tank_gear",
+    "panel": "sc_creatif:block/violet/machine_panel",
+    "panel_port": "sc_creatif:block/violet/machine_panel_port",
+    "particle": "sc_creatif:block/violet/se_plate",
+    "se_chrome": "sc_creatif:block/violet/se_chrome",
+    "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_plate": "sc_creatif:block/violet/se_plate",
+    "se_port": "sc_creatif:block/violet/se_port",
+    "shell": "sc_creatif:block/violet/hydrogen_tank_shell"
   }
 }

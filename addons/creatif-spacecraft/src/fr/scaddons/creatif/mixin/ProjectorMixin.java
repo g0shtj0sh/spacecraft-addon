@@ -40,7 +40,7 @@ public abstract class ProjectorMixin {
         if (nous != null) {
             CompoundTag racine = new CompoundTag();
             racine.put(Plans.CLE, nous);
-            Plans.relire(racine, lu.get(), BlueprintSettings.Limits.CEILING);
+            Plans.relire(racine, lu.get());
         }
         return lu;
     }

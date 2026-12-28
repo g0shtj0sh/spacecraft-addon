@@ -6,10 +6,15 @@ Des objets créatifs pour construire et tester SpaceCraft vite. Ils sont violets
 d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un vaisseau ou imprimés depuis un plan.
 
 - **Côté** : client **et** serveur.
-- **Dépend de** : SpaceCraft 0.3.0 exactement, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.2.0, garde la version 0.7.2.
-- **Serveur officiel** : pas essayé avec la 0.9.2. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
+- **Dépend de** : SpaceCraft 0.4.0, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.3.0, garde la version 0.9.2 ; avec la 0.2.0, la 0.7.2.
+- **Serveur officiel** : pas essayé avec la 0.9.4. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
   pour y jouer, retire cet addon. Ses fonctions marchent en solo et sur les serveurs qui l'ont.
-- **Shaders** : BSL et Photon pas essayés avec la 0.9.2.
+- **Shaders** : BSL et Photon pas essayés avec la 0.9.4.
+
+## Passer à SpaceCraft 0.4.0
+- Les blocs créatifs et les plans d'un monde ou d'un dossier 0.3.0 sont repris.
+- Le grand conteneur, les deux réservoirs et la soudeuse de vaisseau posent maintenant les nouveaux blocs de la 0.4.0. Les anciens, déjà posés, restent créatifs.
+- SpaceCraft enregistre lui-même les parties mobiles dans un plan ; Creatif y ajoute leurs réglages et leurs marques violettes.
 
 ## Passer de la 0.7 à la 0.8.0
 - **Aucun module commun** : si l'ancien « SpaceCraft Addons Core » (`sc_addons_core`) est dans ton dossier `mods`, seul ou dans un autre
@@ -22,7 +27,7 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 ## Les objets
 | Objet | Effet |
 |---|---|
-| Blueprint créatif | écris un plan dessus comme sur un plan normal ; clic droit = les blocs du vaisseau sont posés d'un coup (non assemblés), avec un aperçu en hologramme ; Maj + clic droit = tourner de 90° ; Maj + clic droit dans le vide = décharger le plan ; CTRL + clic droit sur un vaisseau assemblé = le supprimer |
+| Blueprint créatif | écris un plan dessus comme sur un plan normal ; clic droit = les blocs du vaisseau sont posés d'un coup (non assemblés), avec un aperçu en hologramme ; Maj + clic droit = tourner de 90° ; Maj + clic droit dans le vide = décharger le plan ; CTRL + clic droit sur un vaisseau assemblé = le supprimer ; plan vierge : Maj + clic droit le supprime aussi |
 | Batterie / batterie avancée | toujours pleines, sortie illimitée |
 | Petit / grand réacteur | 10 fois leur puissance, sans uranium |
 | Réservoirs H2 / O2 | toujours pleins |
@@ -42,9 +47,11 @@ Les petits plans ne changent pas. Les écrans propres à SpaceCraft (projecteur)
 **Décharger le plan (0.7.1)** : Maj + clic droit dans le vide, ou le bouton « Décharger » de la bibliothèque. Le Blueprint redevient vierge ;
 le fichier du plan et les vaisseaux déjà posés ne changent pas. Le serveur doit avoir la 0.7.1 (sinon le bouton est grisé).
 
-**Supprimer un vaisseau (0.7.2)** : CTRL + clic droit sur un vaisseau assemblé. Il disparaît sans débris ni objets, **sans retour en arrière**.
+**Supprimer un vaisseau** : CTRL + clic droit sur un vaisseau assemblé ou, avec un Blueprint vierge, Maj + clic droit (0.9.4). Il disparaît sans débris ni objets, **sans retour en arrière**.
 Ce qui y tient par un rotor, un piston ou une charnière part avec lui ; un vaisseau seulement amarré reste. Il faut le mode créatif et le droit
-de démonter ce vaisseau. Refusé si un autre joueur est à bord, si tu es assis ou si tu cours. Le serveur doit avoir la 0.7.2.
+de démonter ce vaisseau. Refusé si un autre joueur est à bord, si tu es assis ou si tu cours. Le serveur doit avoir la 0.7.2, et la 0.9.4 pour Maj.
+En vol, Maj sert aussi à descendre : le premier Maj + clic droit prévient, le second sur le même vaisseau dans les 3 secondes le supprime.
+Avec un plan chargé, Maj + clic droit garde son rôle : tourner ou décharger. Le clic droit simple avec un plan vierge enregistre toujours le vaisseau.
 
 ## Un plan garde le vaisseau entier (0.9.0)
 SpaceCraft seul n'écrit que les blocs dans un plan. Creatif y ajoute tout le reste :
@@ -70,7 +77,7 @@ Le vaisseau se pose dans n'importe quel sens, et chaque copie ne commande que se
 - **Jamais gardés** : le propriétaire (c'est celui qui pose), un pilote automatique en route, un vaisseau amarré par connecteur,
   le contenu des blocs de Minecraft (coffre, panneau).
 - **Limites** : 32 parties mobiles, 512 Kio par plan, et la limite de blocs du serveur.
-- **Tout le monde doit passer en 0.9.0**, serveur compris : un joueur resté en 0.8.0 perd les parties mobiles quand il renvoie un plan.
+- **Tout le monde doit passer en 0.9.0 ou plus récent**, serveur compris : un joueur resté en 0.8.0 perd les parties mobiles quand il renvoie un plan.
 
 ## Commandes (op)
 - `/sccreatif vider` en visant un conteneur : le vide (Maj + clic et les touches 1 à 9 donnent une copie, la case reste pleine).

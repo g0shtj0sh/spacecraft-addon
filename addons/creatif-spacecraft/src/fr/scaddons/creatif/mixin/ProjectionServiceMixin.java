@@ -35,12 +35,12 @@ public abstract class ProjectionServiceMixin {
         BlueprintData plan = buildable.entry().projector().plan();
         if (plan == null) return;
         try {
-            PoseReglages.projete(context, gridPos, buildable.entry().projector(), buildable.entry().projection().transform(), placer).dire(placer);
+            PoseReglages.projete(context, gridPos, buildable.entry().projector(), buildable.entry().projection(), placer).dire(placer);
         } catch (RuntimeException e) {
             fr.scaddons.creatif.Creatif.log("projection : réglages non remis (" + e + ")");
         }
         BlockPos planPos = buildable.entry().projection().transform().toPlan(gridPos);
-        int v = source.infinite() ? Plans.de(plan).get(planPos.asLong()) : 0;
+        int v = source.infinite() ? MarquesVaisseau.de(Plans.stockage(plan, buildable.entry().projection().index())).get(planPos.asLong()) : 0;
         if (v == 0) return;
         List<BlockPos> cases = new ArrayList<>(MultiCellBlock.otherCells(gridPos, context.getBlockState(gridPos), context::getBlockState));
         cases.add(gridPos);

@@ -1,12 +1,17 @@
 {
-  "parent": "spacecraft:block/ship_welder",
+  "parent": "spacecraft:block/ship_welder_1x1x2_item",
   "textures": {
-    "down": "sc_creatif:block/violet/ship_welder_side",
-    "east": "sc_creatif:block/violet/ship_welder_side",
-    "north": "sc_creatif:block/violet/ship_welder_front",
-    "particle": "sc_creatif:block/violet/ship_welder_side",
-    "south": "sc_creatif:block/violet/ship_welder_back",
-    "up": "sc_creatif:block/violet/ship_welder_side",
-    "west": "sc_creatif:block/violet/ship_welder_side"
+    "bottle": "sc_creatif:block/violet/ship_welder_bottle",
+    "common": "sc_creatif:block/violet/machine_parts",
+    "frame": "sc_creatif:block/violet/machine_frame",
+    "panel": "sc_creatif:block/violet/machine_panel",
+    "panel_port": "sc_creatif:block/violet/machine_panel_port",
+    "particle": "sc_creatif:block/violet/se_plate",
+    "se_chrome": "sc_creatif:block/violet/se_chrome",
+    "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_hazard": "sc_creatif:block/violet/se_hazard",
+    "se_plate": "sc_creatif:block/violet/se_plate",
+    "se_port": "sc_creatif:block/violet/se_port",
+    "torch": "sc_creatif:block/violet/ship_welder_torch"
   }
 }

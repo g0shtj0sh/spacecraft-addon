@@ -2,14 +2,14 @@ package fr.scaddons.creatif;
 
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
-import com.spacecraft.content.block.life.GasTankBlock;
-import com.spacecraft.content.block.logistics.CargoContainerBlock;
+import com.spacecraft.content.block.life.GasTank;
+import com.spacecraft.content.block.logistics.CargoContainer;
 import com.spacecraft.content.block.power.BatteryBlock;
 import com.spacecraft.content.block.power.ReactorBlock;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.ship.ShipEntity;
-import com.spacecraft.tools.ShipToolBlock;
+import com.spacecraft.tools.ShipToolHolder;
 import fr.scaddons.creatif.marque.MarquesMonde;
 import fr.scaddons.creatif.marque.MarquesVaisseau;
 import java.util.ArrayList;
@@ -29,10 +29,10 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class Violet {
     private Violet() {}
 
-    /** Les blocs qui ont une version créative. */
+    /** Les blocs qui ont une version créative : ancien modèle d'une case et modèle à la vraie taille de SpaceCraft 0.4.0. */
     public static boolean cible(Block b) {
-        return b instanceof BatteryBlock || b instanceof ReactorBlock || b instanceof GasTankBlock
-            || b instanceof CargoContainerBlock || b instanceof ShipToolBlock;
+        return b instanceof BatteryBlock || b instanceof ReactorBlock || b instanceof GasTank
+            || b instanceof CargoContainer || b instanceof ShipToolHolder;
     }
 
     public static boolean cible(BlockState s) {

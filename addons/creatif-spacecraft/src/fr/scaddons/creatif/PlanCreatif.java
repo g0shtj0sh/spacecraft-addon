@@ -7,6 +7,7 @@ import com.spacecraft.blueprint.BlueprintPrinter;
 import com.spacecraft.blueprint.BlueprintRef;
 import com.spacecraft.ship.math.AxisRotation;
 import com.spacecraft.blueprint.BlueprintTransform;
+import com.spacecraft.blueprint.ProjectionLayers;
 import com.spacecraft.network.payload.BlueprintContentsPayload;
 import com.spacecraft.network.payload.ProjectionPayload;
 import com.spacecraft.ship.assembly.ShipDisassembler;
@@ -192,7 +193,7 @@ public final class PlanCreatif {
         var placement = new BlueprintPrinter.Placement(min, rot);
         var req = new BlueprintPrinter.Request(p.getUUID(), p.getScoreboardName(), p, f.origin(), true);
         // 1) impression par l'API officielle (blocs, orientations, données des blocs, têtes de joints)
-        var out = fr.scaddons.creatif.reglages.PoseReglages.avecContenus(() -> BlueprintPrinter.print((ServerLevel) p.level(), data, placement, req));
+        var out = fr.scaddons.creatif.reglages.PoseReglages.avecContenus(() -> fr.scaddons.creatif.reglages.PoseTetes.imprimer((ServerLevel) p.level(), data, placement, req));
         p.getCooldowns().addCooldown(s, 10);
         if (!(out instanceof BlueprintPrinter.Result.Printed pr)) {
             p.sendSystemMessage(Component.literal("Blueprint créatif refusé : ").withStyle(ChatFormatting.RED)
@@ -206,9 +207,9 @@ public final class PlanCreatif {
                 .withStyle(ChatFormatting.GOLD).append(dis.message()));
             return InteractionResult.SUCCESS_SERVER;
         }
-        var parties = fr.scaddons.creatif.reglages.Tetes.de(data);
+        int parties = fr.scaddons.creatif.reglages.PoseTetes.parties(data);
         p.sendOverlayMessage(Component.literal("« " + data.name() + " » posé (" + data.blockCount() + " blocs, non assemblé"
-            + (parties == null ? "" : ", + " + parties.liste().size() + " partie(s) mobile(s)") + ")")
+            + (parties == 0 ? "" : ", + " + parties + " partie(s) mobile(s)") + ")")
             .withStyle(ChatFormatting.LIGHT_PURPLE));
         return InteractionResult.SUCCESS_SERVER;
     }
@@ -244,8 +245,8 @@ public final class PlanCreatif {
             if (had == null || !had.plan().equals(want.plan())) {
                 ServerPlayNetworking.send(p, new BlueprintContentsPayload(PLANS.get(want.plan())));
             }
-            ServerPlayNetworking.send(p, new ProjectionPayload(ProjectionPayload.WORLD, KEY, want.dim(), false,
-                want.plan(), want.origin(), want.rot(), BlockPos.ZERO, now));
+            ServerPlayNetworking.send(p, new ProjectionPayload(ProjectionPayload.WORLD, KEY, 0, want.dim(), false, want.plan(),
+                ProjectionPayload.WORLD, want.origin(), want.rot(), BlockPos.ZERO, ProjectionLayers.ALL, 0, now));
             SHOWN.put(p.getUUID(), want);
         }
         SHOWN.keySet().retainAll(online);
@@ -254,7 +255,7 @@ public final class PlanCreatif {
 
     private static void hide(ServerPlayer p, Shown had, long now) {
         SHOWN.remove(p.getUUID());
-        if (had != null) ServerPlayNetworking.send(p, ProjectionPayload.removal(ProjectionPayload.WORLD, KEY, had.dim(), now));
+        if (had != null) ServerPlayNetworking.send(p, ProjectionPayload.removal(ProjectionPayload.WORLD, KEY, 0, had.dim(), now));
     }
 
     /** Projection voulue pour ce joueur, ou null (pas de Blueprint créatif en main, rien de visé). */

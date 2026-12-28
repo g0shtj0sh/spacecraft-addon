@@ -4,6 +4,7 @@ import com.spacecraft.access.AccessRules;
 import com.spacecraft.blueprint.BlueprintData;
 import com.spacecraft.blueprint.BlueprintPrinter;
 import com.spacecraft.blueprint.BlueprintTransform;
+import com.spacecraft.blueprint.ProjectedPlan;
 import com.spacecraft.blueprint.ProjectorBlockEntity;
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
@@ -25,7 +26,7 @@ import com.spacecraft.ship.grid.ShipBlockEntityHost;
 import com.spacecraft.ship.math.AxisRotation;
 import fr.scaddons.creatif.Creatif;
 import fr.scaddons.creatif.mixin.BlueprintFilesAccess;
-import fr.scaddons.creatif.mixin.BlueprintPrinterAccess;
+import com.spacecraft.ship.assembly.LocalMapping;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -105,8 +106,8 @@ public final class PoseReglages {
     // ---- impression ----
 
     /** « plan » : le plan entier (celui de la coque), qui porte l'auteur et le sceau. */
-    public static Bilan vaisseau(ShipEntity coque, BlueprintData plan, BlueprintPrinter.Placement placement, BlueprintPrinter.Request demande) {
-        List<Grille> grilles = PoseTetes.grilles(coque, plan, placement.rotation());
+    public static Bilan vaisseau(BlueprintPrinter.Result.Printed pose, BlueprintData plan, BlueprintPrinter.Placement placement, BlueprintPrinter.Request demande) {
+        List<Grille> grilles = PoseTetes.grilles(pose, plan, placement.rotation());
         List<Reglages.Entree> entrees = new ArrayList<>();
         List<SEBlockEntity> blocs = new ArrayList<>();
         List<Grille> chez = new ArrayList<>();
@@ -115,10 +116,10 @@ public final class PoseReglages {
             Reglages r = Reglages.de(g.plan());
             ShipBlockEntityHost host = g.ship().blockEntityHost();
             if (r == null || host == null || g.ship().isRemoved()) continue;
-            BoundingBox tourne = BlueprintPrinterAccess.sca$rotatedBox(g.plan().bounds(), g.rot());
+            LocalMapping versVaisseau = Plans.versVaisseau(g.plan(), g.rot());
             for (Reglages.Entree e : r.entrees()) {
                 BlockPos p = e.position();
-                SEBlockEntity be = bloc(host.context(), g.plan(), p, BlueprintPrinterAccess.sca$toLocal(p.getX(), p.getY(), p.getZ(), tourne, g.rot()));
+                SEBlockEntity be = bloc(host.context(), g.plan(), p, versVaisseau.apply(p));
                 if (be == null) continue;
                 entrees.add(e);
                 blocs.add(be);
@@ -159,18 +160,21 @@ public final class PoseReglages {
     // ---- projecteur ----
 
     /** Un bloc vient d'être posé d'après une projection (à la main, placer != null, ou par une soudeuse). */
-    public static Bilan projete(GridContext ctx, BlockPos pos, ProjectorBlockEntity projecteur, BlueprintTransform tr, @Nullable Player poseur) {
-        BlueprintData plan = projecteur.plan();
-        Reglages r = plan == null ? null : Reglages.de(plan);
+    public static Bilan projete(GridContext ctx, BlockPos pos, ProjectorBlockEntity projecteur, ProjectedPlan projection, @Nullable Player poseur) {
+        BlueprintData entier = projecteur.plan();
+        if (entier == null) return Bilan.RIEN;
+        BlueprintTransform tr = projection.transform();
+        BlueprintData plan = Plans.vue(entier, projection.index()); // la coque, ou la partie mobile que le bloc rejoint
+        Reglages r = Reglages.de(plan);
         if (r == null) return Bilan.RIEN;
         BlockPos dansPlan = tr.toPlan(pos);
         Reglages.Entree e = r.en(dansPlan.asLong());
         SEBlockEntity be = e == null ? null : bloc(ctx, plan, dansPlan, pos);
         if (be == null) return Bilan.RIEN;
-        Confiance confiance = Confiance.de(ctx.level(), plan, AccessRules.ownerOf(projecteur), AccessRules.ownerNameOf(projecteur));
+        Confiance confiance = Confiance.de(ctx.level(), entier, AccessRules.ownerOf(projecteur), AccessRules.ownerNameOf(projecteur));
         CompoundTag d = preparer(e, tr.rotation(), numero -> {
             Reglages.Entree cible = r.numero((int) numero);
-            if (cible == null) return 0L; // sur une partie mobile, que le projecteur ne construit pas
+            if (cible == null) return 0L; // sur une autre grille du plan : pas raccordé
             SEBlockEntity vise = bloc(ctx, plan, cible.position(), tr.toGrid(cible.position()));
             // pas encore construit : identifiant qui ne mène nulle part, raccordé quand le bloc arrivera
             return vise != null ? vise.blockId() : CommonFields.drawId(ThreadLocalRandom.current()::nextLong);
@@ -280,16 +284,11 @@ public final class PoseReglages {
     /** Réglages d'un bloc prêts à charger. Ce qui agit seul ou parle du monde de l'auteur ne revient que sur son propre plan. */
     private static CompoundTag preparer(Reglages.Entree e, AxisRotation rot, LongUnaryOperator ref, Confiance confiance, Direction face) {
         CompoundTag d = FiltreReglages.filtrer(e.donnees(), ref);
-        if (d.contains("hx") && d.contains("hy") && d.contains("hz")) { // champ de gravité : dimensions selon les axes de la grille
-            BlockPos t = rot.apply(d.getIntOr("hx", 1), d.getIntOr("hy", 1), d.getIntOr("hz", 1));
-            d.putInt("hx", Math.abs(t.getX()));
-            d.putInt("hy", Math.abs(t.getY()));
-            d.putInt("hz", Math.abs(t.getZ()));
-        }
+        d = Reglages.tourner(d, face, rot);
         if (d.contains("source")) d.putBoolean("stopped", true);
         if (confiance != Confiance.SIEN) return d;
         CompoundTag x = FiltreReglages.etats(e.etats(), ref);
-        if (x.contains(ProjectorBlockEntity.BLUEPRINT_KEY)) x = ProjectorBlockEntity.rotated(x, face, rot);
+        x = Reglages.tourner(x, face, rot);
         for (String cle : x.keySet()) {
             if (d.get(cle) instanceof CompoundTag la && x.get(cle) instanceof CompoundTag c) c.keySet().forEach(k -> la.put(k, c.get(k)));
             else d.put(cle, x.get(cle));

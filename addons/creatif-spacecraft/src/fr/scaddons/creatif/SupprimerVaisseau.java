@@ -7,13 +7,14 @@ import com.spacecraft.ship.ShipRaycast;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.dock.DockLink;
 import com.spacecraft.ship.interact.ShipProtection;
-import fr.scaddons.creatif.plans.PlansPayloads;
 import fr.scaddons.creatif.plans.PlansServeur;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 /**
- * CTRL + clic droit avec le Blueprint créatif sur un vaisseau assemblé : le vaisseau disparaît (0.7.2).
+ * CTRL + clic droit avec le Blueprint créatif sur un vaisseau assemblé (ou Maj + clic droit, plan vierge) : le vaisseau disparaît.
  * Même voie que « /spacecraft ship delete » : ShipEntity.discard(), donc ni débris ni objets, et SpaceCraft nettoie lui-même
  * registre, GPS, sauvegardes et amarrages. Le client ne fait que demander : tout est revérifié ici.
  */
@@ -44,9 +45,17 @@ public final class SupprimerVaisseau {
         return monde.getType() != HitResult.Type.MISS && monde.getLocation().distanceTo(oeil) <= hit.distance() ? null : hit;
     }
 
-    /** Demande du client. {@code shipId} = le vaisseau qu'il voit : si le serveur en voit un autre, rien ne se passe. */
-    public static void demande(ServerPlayer p, PlansPayloads.Supprimer req) {
+    /** En vol, Maj sert aussi à descendre : le premier appui prévient, le second sur le même vaisseau dans ce délai (ticks) supprime. */
+    private static final int DELAI_CONFIRMATION = 60;
+    private record Attente(UUID vaisseau, int tick) {}
+    private static final Map<ServerPlayer, Attente> ATTENTES = new WeakHashMap<>();
+
+    /** Demande du client. {@code maj} = geste Maj + clic droit (plan vierge seulement), sinon CTRL + clic droit. {@code shipId} = le vaisseau qu'il voit : si le serveur en voit un autre, rien ne se passe. */
+    public static void demande(ServerPlayer p, int shipId, boolean maj) {
+        Attente attente = ATTENTES.remove(p);
         if (!PlansServeur.estPlanCreatif(p.getMainHandItem())) return;
+        // Maj avec un plan chargé = tourner / décharger : le client a vu un plan vierge, le serveur en a un chargé, on ne supprime pas.
+        if (maj && PlanCreatif.isWrittenPlan(p.getMainHandItem())) return;
         if (!p.isCreative()) {
             refus(p, "creative", "Supprimer un vaisseau : réservé au mode créatif");
             return;
@@ -56,7 +65,7 @@ public final class SupprimerVaisseau {
             return;
         }
         ShipRaycast.Hit hit = vise(p, p.getEyePosition());
-        if (hit == null || hit.ship().getId() != req.shipId()) {
+        if (hit == null || hit.ship().getId() != shipId) {
             refus(p, "missed", "Vaisseau perdu de vue : vise-le encore");
             return;
         }
@@ -76,6 +85,17 @@ public final class SupprimerVaisseau {
         Component nom = ship.getCustomName();
         int blocs = 0;
         for (ShipEntity s : parties) blocs += s.getStorage().blockCount();
+        if (maj && enVol(p)) {
+            int now = p.level().getServer().getTickCount();
+            if (attente == null || !attente.vaisseau().equals(ship.getUUID()) || now - attente.tick() > DELAI_CONFIRMATION) {
+                ATTENTES.put(p, new Attente(ship.getUUID(), now));
+                p.sendOverlayMessage((nom == null
+                    ? Component.translatableWithFallback("message.sc_creatif.ship.confirm", "Refais Maj + clic droit pour supprimer ce vaisseau (%s blocs)", blocs)
+                    : Component.translatableWithFallback("message.sc_creatif.ship.confirm_named", "Refais Maj + clic droit pour supprimer « %s » (%s blocs)", nom, blocs))
+                    .withStyle(ChatFormatting.RED));
+                return;
+            }
+        }
         LOG.info("{} supprime le vaisseau {} ({}, propriétaire {}) en {} : {} blocs, {} partie(s)", p.getScoreboardName(),
             ship.getUUID(), nom == null ? "sans nom" : nom.getString(), ShipOwnership.ownerLabel(ship).getString(),
             ship.blockPosition().toShortString(), blocs, parties.size());
@@ -84,6 +104,11 @@ public final class SupprimerVaisseau {
             ? Component.translatableWithFallback("message.sc_creatif.ship.deleted", "Vaisseau supprimé (%s blocs)", blocs)
             : Component.translatableWithFallback("message.sc_creatif.ship.deleted_named", "« %s » supprimé (%s blocs)", nom, blocs))
             .withStyle(ChatFormatting.LIGHT_PURPLE));
+    }
+
+    /** Vol créatif ou jetpack : pas les pieds posés (SpaceCraft tient onGround à jour à bord aussi). */
+    private static boolean enVol(ServerPlayer p) {
+        return p.getAbilities().flying || !p.onGround();
     }
 
     /**

@@ -64,8 +64,20 @@ public final class PlansPayloads {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /**
+     * Maj + clic droit, plan vierge (0.9.4). Paquet à part : le serveur apprend l'état de Maj après le clic s'ils tombent dans le même tick,
+     * il prendrait alors ce geste pour CTRL et sauterait la confirmation en vol.
+     */
+    public record SupprimerMaj(int shipId) implements CustomPacketPayload {
+        public static final Type<SupprimerMaj> TYPE = new Type<>(id("vaisseau_supprimer_maj"));
+        public static final StreamCodec<ByteBuf, SupprimerMaj> CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, SupprimerMaj::shipId, SupprimerMaj::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void register() {
         PayloadTypeRegistry.serverboundPlay().register(Supprimer.TYPE, Supprimer.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SupprimerMaj.TYPE, SupprimerMaj.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Decharger.TYPE, Decharger.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Ouvrir.TYPE, Ouvrir.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Nommer.TYPE, Nommer.CODEC);

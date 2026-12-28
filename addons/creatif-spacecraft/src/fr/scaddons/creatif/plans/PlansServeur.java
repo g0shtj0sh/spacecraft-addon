@@ -33,7 +33,9 @@ public final class PlansServeur {
 
     public static void register() {
         ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Supprimer.TYPE,
-            (payload, ctx) -> fr.scaddons.creatif.SupprimerVaisseau.demande(ctx.player(), payload));
+            (payload, ctx) -> fr.scaddons.creatif.SupprimerVaisseau.demande(ctx.player(), payload.shipId(), false));
+        ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.SupprimerMaj.TYPE,
+            (payload, ctx) -> fr.scaddons.creatif.SupprimerVaisseau.demande(ctx.player(), payload.shipId(), true));
         ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Capturer.TYPE, (payload, ctx) -> capturer(ctx.player(), payload));
         ServerPlayNetworking.registerGlobalReceiver(PlansPayloads.Decharger.TYPE, (payload, ctx) -> decharger(ctx.player(), payload));
     }
@@ -90,6 +92,7 @@ public final class PlansServeur {
         if (BlueprintCapture.sharesFolder(p)) {
             // Solo (ou hôte LAN) : le serveur écrit directement dans le dossier blueprints du PC.
             BlueprintCapture.Result r = BlueprintCapture.capture(p, ship, name);
+            r.notes().forEach(p::sendSystemMessage);
             p.sendOverlayMessage(r.message());
             if (r.saved() != null) BlueprintItem.write(p, hand, s, BlueprintRef.of(r.saved()));
             return;
@@ -103,6 +106,7 @@ public final class PlansServeur {
             p.sendOverlayMessage(prepared.refusal());
             return;
         }
+        prepared.notes().forEach(p::sendSystemMessage);
         BlueprintTransfer.sendToClient(p, BlueprintSavePayload.Reason.CAPTURE, data);
         try {
             byte[] bytes = BlueprintFiles.encodeTransfer(data);
@@ -113,7 +117,7 @@ public final class PlansServeur {
                 return;
             }
             BlueprintItem.write(p, hand, s, BlueprintRef.of(stored.info()));
-            p.sendOverlayMessage(Component.translatable("message.sc_creatif.plans.captured", data.name(), data.blockCount()));
+            p.sendOverlayMessage(Component.translatable("message.sc_creatif.plans.captured", data.name(), data.totalBlockCount()));
         } catch (IOException e) {
             p.sendOverlayMessage(Component.translatable("message.sc_creatif.plans.saved_pc_only", data.name()));
         }

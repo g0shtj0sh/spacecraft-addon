@@ -21,6 +21,6 @@ public abstract class BlueprintFilesMixin {
 
     @Inject(method = "decode", at = @At("RETURN"))
     private static void creatif$lire(CompoundTag tag, BlueprintSettings.Limits limits, CallbackInfoReturnable<BlueprintFiles.Read> cir) {
-        if (cir.getReturnValue() != null) Plans.relire(tag, cir.getReturnValue().data(), limits);
+        if (cir.getReturnValue() != null) Plans.relire(tag, cir.getReturnValue().data());
     }
 }

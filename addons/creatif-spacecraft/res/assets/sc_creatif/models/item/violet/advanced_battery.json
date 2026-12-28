@@ -1,17 +1,17 @@
 {
   "parent": "spacecraft:block/advanced_battery_item",
   "textures": {
-    "casing": "sc_creatif:block/violet/advanced_battery_casing",
+    "cell": "sc_creatif:block/violet/advanced_battery_cell",
     "common": "sc_creatif:block/violet/machine_parts",
-    "flank": "sc_creatif:block/violet/advanced_battery_flank",
     "frame": "sc_creatif:block/violet/machine_frame",
-    "gauge": "sc_creatif:block/violet/advanced_battery_gauge",
-    "lid": "sc_creatif:block/violet/advanced_battery_lid",
+    "meter": "sc_creatif:block/violet/advanced_battery_meter",
     "panel": "sc_creatif:block/violet/machine_panel",
     "panel_port": "sc_creatif:block/violet/machine_panel_port",
-    "particle": "sc_creatif:block/violet/advanced_battery_flank",
+    "particle": "sc_creatif:block/violet/se_plate",
+    "se_copper": "sc_creatif:block/violet/se_copper",
     "se_dark": "sc_creatif:block/violet/se_dark",
+    "se_plate": "sc_creatif:block/violet/se_plate",
     "se_vent": "sc_creatif:block/violet/se_vent",
-    "spine": "sc_creatif:block/violet/advanced_battery_spine"
+    "top": "sc_creatif:block/violet/advanced_battery_top"
   }
 }

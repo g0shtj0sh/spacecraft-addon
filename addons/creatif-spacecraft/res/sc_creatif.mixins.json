@@ -20,6 +20,7 @@
     "ProjectorMixin",
     "BlueprintDataMixin",
     "BlueprintDataAccess",
+    "PlanGridAccess",
     "BlueprintPrinterLayoutMixin",
     "BlueprintPrinterMixin",
     "BlueprintPrinterAccess",

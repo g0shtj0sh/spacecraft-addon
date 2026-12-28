@@ -18,22 +18,25 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Impression d'un plan (commande /blueprint print, Blueprint créatif) : le vaisseau imprimé reçoit les marques du
+ * Impression d'un plan (commande /blueprint print, Blueprint créatif), grille par grille : le vaisseau imprimé reçoit les marques du
  * plan, tournées comme ses blocs ; un bloc à plusieurs cases les reçoit sur toutes ses cases.
  */
 @Mixin(targets = "com.spacecraft.blueprint.BlueprintPrinter$Layout")
 public abstract class BlueprintPrinterLayoutMixin {
     @Shadow @Final ShipBlockStorage storage;
+    @Shadow @Final private BlueprintData plan;
+    @Shadow @Final private int index;
+
+    @Shadow abstract BlockPos local(BlockPos cell);
 
     @Inject(method = "build", at = @At("RETURN"))
-    private void creatif$marques(BlueprintData plan, AxisRotation rotation, BlockPos min, CallbackInfoReturnable<Object> cir) {
+    private void creatif$marques(CallbackInfoReturnable<Object> cir) {
         if (cir.getReturnValue() != null) return;
-        Marques m = Plans.de(plan);
+        Marques m = MarquesVaisseau.de(Plans.stockage(plan, index));
         if (m.isEmpty()) return;
-        BoundingBox rotated = BlueprintPrinterAccess.sca$rotatedBox(plan.bounds(), rotation);
         Marques out = MarquesVaisseau.de(storage).copie();
         m.forEach((p, v) -> {
-            BlockPos local = BlueprintPrinterAccess.sca$toLocal(BlockPos.getX(p), BlockPos.getY(p), BlockPos.getZ(p), rotated, rotation);
+            BlockPos local = local(BlockPos.of(p));
             BlockState st = storage.getBlockState(local);
             if (st.isAir()) return;
             out.set(local.asLong(), v);
