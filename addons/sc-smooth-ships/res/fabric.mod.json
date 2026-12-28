@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sc_smooth_ships",
+  "version": "0.1.1",
+  "name": "SC Smooth Ships",
+  "description": "Keeps SpaceCraft ships in the graphics card instead of rebuilding them every frame. Client only.",
+  "authors": ["g0shtj0sh"],
+  "icon": "assets/sc_smooth_ships/icon.png",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["fr.scaddons.smoothships.SmoothShips"],
+    "sodium:config_api_user": ["fr.scaddons.smoothships.PageSodium"]
+  },
+  "mixins": ["sc_smooth_ships.mixins.json"],
+  "depends": {"fabricloader": ">=0.19.5", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*", "spacecraft": "~0.4.0"}
+}

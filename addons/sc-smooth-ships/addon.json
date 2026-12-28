@@ -1,0 +1,38 @@
+{
+  "slug": "sc-smooth-ships",
+  "nom": "SC Smooth Ships",
+  "jar": "sc-smooth-ships",
+  "categorie": "Interface",
+  "cote": "client",
+  "resume": "Plus d'images par seconde près des gros vaisseaux, avec la même image : ils sont gardés dans la carte graphique. Sans shader seulement.",
+  "dependances": [
+    "Fabric API",
+    "SpaceCraft"
+  ],
+  "serveur_officiel": false,
+  "captures": [
+    {
+      "fichier": "1-six-vaisseaux.webp",
+      "legende": "Six Caterpillar de 15 709 blocs, en 1440p sans shader : 4 images par seconde sans le mod, 80 avec, sur notre PC"
+    },
+    {
+      "fichier": "2-soute-sans-avec.webp",
+      "legende": "Dans la soute : à gauche sans le mod, à droite avec, la même image"
+    },
+    {
+      "fichier": "3-dehors-sans-avec.webp",
+      "legende": "Dehors : à gauche sans le mod, à droite avec, la même image"
+    },
+    {
+      "fichier": "4-nuit.webp",
+      "legende": "De nuit : à gauche sans le mod, à droite avec, la même image"
+    },
+    {
+      "fichier": "5-reglage-sodium.webp",
+      "legende": "L'interrupteur « Vaisseaux fluides », en bas des options vidéo de Sodium"
+    }
+  ],
+  "minecraft": "26.2",
+  "licence": "MIT",
+  "sous_titre": "addon non officiel pour SpaceCraft"
+}

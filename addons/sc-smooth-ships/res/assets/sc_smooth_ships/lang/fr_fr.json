@@ -1,0 +1,8 @@
+{
+  "key.sc_smooth_ships.toggle": "Vaisseaux fluides : activer / couper",
+  "sc_smooth_ships.on": "Vaisseaux fluides : activés",
+  "sc_smooth_ships.off": "Vaisseaux fluides : coupés",
+  "sc_smooth_ships.page": "Vaisseaux",
+  "sc_smooth_ships.enabled": "Vaisseaux fluides",
+  "sc_smooth_ships.enabled.tip": "Les vaisseaux sont dessinés depuis la mémoire de la carte graphique au lieu d'être recalculés à chaque image. Même image, bien plus d'images par seconde près des gros vaisseaux. Pas encore actif avec un shader."
+}
