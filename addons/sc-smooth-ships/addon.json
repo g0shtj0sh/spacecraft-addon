@@ -4,7 +4,7 @@
   "jar": "sc-smooth-ships",
   "categorie": "Interface",
   "cote": "client",
-  "resume": "Plus d'images par seconde près des gros vaisseaux, avec la même image : ils sont gardés dans la carte graphique. Sans shader, ou avec BSL et Photon.",
+  "resume": "Plus d'images par seconde près des gros vaisseaux, avec la même image : ils sont gardés dans la carte graphique. Essayé sans shader, avec BSL et avec Photon.",
   "dependances": [
     "Fabric API",
     "SpaceCraft"
@@ -29,7 +29,7 @@
     },
     {
       "fichier": "5-reglage-sodium.webp",
-      "legende": "Les deux réglages, « Vaisseaux fluides » et « Tous les shaders », en bas des options vidéo de Sodium"
+      "legende": "Les deux réglages, en bas des options vidéo de Sodium. Image de la 0.2.0 : depuis la 0.2.1, « Tous les shaders » est coché au départ"
     },
     {
       "fichier": "6-bsl-sans-avec.webp",

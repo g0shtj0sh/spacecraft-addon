@@ -18,7 +18,7 @@ Sur un seul PC : RTX 5060 Ti 16 Go, i5-12400F, 32 Go, écran 1440p, SpaceCraft 0
 | 1 X-wing, bien plus petit | 122 | 190 |
 | 5 X-wing | 51 | 167 |
 
-Avec un shader, même PC et mêmes mods, dans une autre partie :
+Avec un shader, même PC et mêmes mods, dans une autre partie, version 0.2.0 du mod :
 
 | Scène | BSL sans | BSL avec | Photon sans | Photon avec |
 |---|---|---|---|---|
@@ -39,7 +39,8 @@ Mets le .jar dans ton dossier `mods`, avec Fabric API et SpaceCraft 0.4.1. **Che
 Il marche tout seul. Pour le couper ou le rallumer : options vidéo de Sodium, page « Vaisseaux », ou une touche à choisir dans les options, catégorie SpaceCraft.
 
 ## À savoir
-- **Avec un shader** : le mod marche avec BSL et Photon, pour la vue et pour les ombres. Avec un autre shader, il laisse SpaceCraft dessiner. Tu peux l'essayer quand même avec l'option « Tous les shaders », page « Vaisseaux ».
+- **Avec un shader** : le mod est allumé avec tous les shaders. Essayé avec BSL et Photon, pour la vue et pour les ombres. Bliss, Body Camera et les autres n'ont pas été essayés.
+- **Si les vaisseaux s'affichent mal avec un shader** : décoche « Tous les shaders » (options vidéo de Sodium, page « Vaisseaux »). Le mod ne sert alors qu'avec BSL et Photon, et SpaceCraft dessine lui-même les vaisseaux avec les autres. Si ça ne suffit pas, décoche aussi « Vaisseaux fluides ».
 - **Avec Horizon et un shader** : pas de gain sur un vaisseau éloigné, à partir d'une centaine de blocs avec une distance de rendu de 12 (essayé jusqu'à 235 blocs). Il est dessiné comme d'habitude.
 - **Les vitres des vaisseaux** sont toujours dessinées par SpaceCraft : pas de gain sur elles.
 - Il utilise de la mémoire de la carte graphique : 53 Mo pour un gros vaisseau et 317 Mo pour six sans shader, 98 Mo pour un et 589 Mo pour six avec un shader.
@@ -77,7 +78,7 @@ On a single PC: RTX 5060 Ti 16 GB, i5-12400F, 32 GB, 1440p screen, SpaceCraft 0.
 | 1 X-wing, much smaller | 122 | 190 |
 | 5 X-wings | 51 | 167 |
 
-With a shader, same PC and same mods, in another session:
+With a shader, same PC and same mods, in another session, version 0.2.0 of the mod:
 
 | Scene | BSL without | BSL with | Photon without | Photon with |
 |---|---|---|---|---|
@@ -98,7 +99,8 @@ Put the .jar in your `mods` folder, with Fabric API and SpaceCraft 0.4.1. **Clie
 It works on its own. To turn it off or on: Sodium video settings, "Ships" page, or a key of your choice in the controls, SpaceCraft category.
 
 ## Good to know
-- **With a shader**: the mod works with BSL and Photon, for the view and for the shadows. With any other shader, it lets SpaceCraft draw. You can still try it with the "Every shader pack" option, "Ships" page.
+- **With a shader**: the mod is on with every shader. Tested with BSL and Photon, for the view and for the shadows. Bliss, Body Camera and the others have not been tested.
+- **If ships look wrong with a shader**: untick "Every shader pack" (Sodium video settings, "Ships" page). The mod then only runs with BSL and Photon, and SpaceCraft draws the ships itself with the others. If that is not enough, untick "Smooth ships" too.
 - **With Horizon and a shader**: no gain on a distant ship, from about a hundred blocks away with a render distance of 12 (tested up to 235 blocks). It is drawn as usual.
 - **Ship windows** are still drawn by SpaceCraft: no gain on them.
 - It uses graphics card memory: 53 MB for one big ship and 317 MB for six without a shader, 98 MB for one and 589 MB for six with a shader.
@@ -121,4 +123,4 @@ Pas de Gradle : `build.sh` appelle directement `javac`. Il faut Java 25, `zip`, 
 - Sodium 0.9.2 et Iris 1.11.4 pour Minecraft 26.2 : https://modrinth.com
 - SpaceCraft 0.4.1 : copie son jar depuis ton dossier `mods`.
 
-Puis `bash build.sh`, qui crée `sc-smooth-ships-0.2.0.jar`.
+Puis `bash build.sh`, qui crée `sc-smooth-ships-0.2.1.jar`.

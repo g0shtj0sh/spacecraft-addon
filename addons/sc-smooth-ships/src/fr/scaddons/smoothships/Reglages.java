@@ -12,7 +12,9 @@ import net.fabricmc.loader.api.FabricLoader;
 public final class Reglages {
 	public static volatile boolean actif = true;
 	/** Passer aussi par les packs de shaders que nous n'avons pas comparés au rendu d'origine. */
-	public static volatile boolean tousPacks;
+	public static volatile boolean tousPacks = true;
+	/** Clé neuve : la 0.2.0 écrivait any_shader_pack=false d'office, sans que le joueur l'ait choisi. */
+	private static final String TOUS_PACKS = "all_shader_packs";
 
 	private static final Path FICHIER = FabricLoader.getInstance().getConfigDir().resolve(SmoothShips.ID + ".properties");
 
@@ -24,7 +26,7 @@ public final class Reglages {
 		try (Reader r = Files.newBufferedReader(FICHIER)) {
 			p.load(r);
 			actif = Boolean.parseBoolean(p.getProperty("enabled", "true"));
-			tousPacks = Boolean.parseBoolean(p.getProperty("any_shader_pack", "false"));
+			tousPacks = Boolean.parseBoolean(p.getProperty(TOUS_PACKS, "true"));
 		} catch (IOException | IllegalArgumentException e) {
 			SmoothShips.LOG.warn("Settings not readable, defaults used: {}", e.toString());
 		}
@@ -33,7 +35,7 @@ public final class Reglages {
 	public static void ecrire() {
 		Properties p = new Properties();
 		p.setProperty("enabled", "" + actif);
-		p.setProperty("any_shader_pack", "" + tousPacks);
+		p.setProperty(TOUS_PACKS, "" + tousPacks);
 		try (Writer w = Files.newBufferedWriter(FICHIER)) {
 			p.store(w, null);
 		} catch (IOException e) {

@@ -10,7 +10,7 @@ import net.irisshaders.iris.pipeline.IrisRenderingPipeline;
 
 /** Tout ce qui touche à Iris. Sans Iris, rien d'ici n'est chargé ; si Iris a changé, une erreur de liaison remonte et le rendu d'origine reste. */
 final class Packs {
-	/** Packs comparés en jeu au rendu d'origine. Les autres gardent le rendu de SpaceCraft, sauf si le joueur le demande. */
+	/** Packs comparés en jeu au rendu d'origine. Les autres gardent le rendu de SpaceCraft si le joueur décoche « Tous les shaders ». */
 	private static final Pattern ESSAYES = Pattern.compile("(^|[^a-z])(photon|bsl)", Pattern.CASE_INSENSITIVE);
 	private static final boolean IRIS = FabricLoader.getInstance().isModLoaded("iris");
 	private static String lu;

@@ -14,7 +14,7 @@ public final class PageSodium implements ConfigEntryPoint {
 				.setStorageHandler(Reglages::ecrire).setDefaultValue(true)
 				.setBinding(v -> Reglages.actif = v, () -> Reglages.actif))
 			.addOption(c.createBooleanOption(id("any_shader_pack")).setName(texte("any_shader_pack")).setTooltip(texte("any_shader_pack.tip"))
-				.setStorageHandler(Reglages::ecrire).setDefaultValue(false)
+				.setStorageHandler(Reglages::ecrire).setDefaultValue(true)
 				.setBinding(v -> Reglages.tousPacks = v, () -> Reglages.tousPacks)));
 	}
 
