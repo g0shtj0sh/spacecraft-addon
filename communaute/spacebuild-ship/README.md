@@ -8,5 +8,6 @@ Un bras mécanique qui construit tout seul le vaisseau affiché par ton projecte
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [0.1.3](0.1.3/) | MIT | 2026-12-28 |
 | [0.1.2](0.1.2/) | MIT | 2026-12-24 |
 | [0.1.1](0.1.1/) | MIT | 2026-12-23 |

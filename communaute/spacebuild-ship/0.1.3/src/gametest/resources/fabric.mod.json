@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "spacebuilder_test",
+	"version": "1.0.0",
+	"name": "SpaceBuilder (tests)",
+	"environment": "*",
+	"entrypoints": { "fabric-client-gametest": ["fr.spacebuilder.test.CrafterClientTest"] },
+	"depends": { "spacebuilder": "*" }
+}
