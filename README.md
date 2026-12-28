@@ -22,11 +22,14 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
 | [SpaceCraft Camera](addons/spacecraft-camera) | client | une 4e vue à F5, libre autour du personnage ou du vaisseau, et une touche de zoom |
 | [Josh's Utilities](addons/joshs-utilities) | client + serveur | camouflage, stockage central, aspirateur, sono avec micro, et jukebox avec enceintes |
+| [SC Resizer](addons/sc-resizer) | client + serveur | pentes, coins et escaliers réglés à la taille voulue, puis posés en une seule pièce ([fiche](https://addons-spacecraftmc.fr/bibliotheque/sc-resizer)) |
+| [SC Upscaler](addons/sc-upscaler) (bêta) | client | avec un shader et un grand écran : le monde est dessiné plus petit, puis agrandi, pour gagner des images par seconde quand la carte graphique est à la limite. À laisser éteint sans shader. Moteur repris de PureScale 1.4.0 de XsoraS (CC0), modifié ([fiche](https://addons-spacecraftmc.fr/bibliotheque/sc-upscaler)) |
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **Fabric API** et **SpaceCraft 0.2.0**,
 sauf SpaceCraft Custom HUD 0.4.0 et plus, Creatif SpaceCraft 0.8.0 et plus, SpaceCraft Horizon 1.0.3 et Robot Printer : **SpaceCraft 0.3.0**,
-et Josh's Utilities 0.2.2 : **SpaceCraft 0.4.0**.
+et Josh's Utilities 0.2.2 et SC Resizer 0.1.2 et plus : **SpaceCraft 0.4.0**.
 SpaceCraft Camera est faite pour la 0.3.0 et marche aussi sans SpaceCraft.
+SC Upscaler est essayé avec la 0.4.1 et ne demande pas SpaceCraft ; ne l'installe pas avec PureScale.
 Chaque addon marche seul : rien d'autre à installer.
 
 ## Texture pack
@@ -66,6 +69,8 @@ uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0
 bash outils/compiler.sh                       # tous les addons -> dist/
 bash outils/compiler.sh spacecraft-custom-hud            # ou un seul
 ```
+
+SC Resizer et SC Upscaler ont leur propre script : la marche à suivre est dans le README de leur dossier.
 
 `textures_derivees.py` fabrique sur ta machine les textures recolorées à partir de celles de SpaceCraft
 (blocs créatifs violets, vitre neutre). Elles ne sont pas rangées dans les sources : le script les recrée
