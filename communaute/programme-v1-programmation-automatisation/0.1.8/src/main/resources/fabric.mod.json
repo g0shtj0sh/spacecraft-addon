@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "programme_v1",
+  "version": "0.1.8",
+  "name": "programme_v1",
+  "description": "Prototype communautaire: diagnostics, extensions GS et Market solo de demonstration.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "fr.programmev1.ProgrammeV1"
+    ],
+    "client": [
+      "fr.programmev1.MarketClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "spacecraft": "0.4.1"
+  },
+  "mixins": [
+    "programme_v1.mixins.json"
+  ]
+}

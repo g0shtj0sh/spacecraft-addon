@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "programme_v1:block/damage_scanner_front",
+    "east": "programme_v1:block/damage_scanner_right",
+    "west": "programme_v1:block/damage_scanner_left",
+    "south": "programme_v1:block/damage_scanner_rear",
+    "up": "programme_v1:block/damage_scanner_top",
+    "down": "programme_v1:block/damage_scanner_bottom",
+    "particle": "programme_v1:block/damage_scanner_right"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "fr.programmev1.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ProgramRuntimeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "NativeEditorMixin"
+  ]
+}

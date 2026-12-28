@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "programme_v1:block/damage_scanner"
+  }
+}

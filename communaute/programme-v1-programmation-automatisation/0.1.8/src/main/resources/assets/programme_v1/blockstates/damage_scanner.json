@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "programme_v1:block/damage_scanner"
+    }
+  }
+}

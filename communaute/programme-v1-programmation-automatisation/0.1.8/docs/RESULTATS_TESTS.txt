@@ -1,0 +1,207 @@
+Programme_v1 0.1.8 — 188 vérifications réussies hors jeu
+Compilation Java 21 sur déclarations ABI ; tests sur fixtures. Pas de lancement Minecraft/Fabric 26.2.
+PASS SpaceCraft 0.4.1 metadata, 29 classes, 80 signatures/constants and unique interpreter invocation.
+
+Offline unit tests:
+PASS radius and severity order
+PASS crack detected
+PASS critical crack
+PASS integrity normalized
+PASS unavailable not considered normal
+PASS severe fissure overrides moderate percentage
+PASS native functional threshold used
+PASS native low critical threshold respected
+PASS true spherical radius, scanner itself excluded
+PASS partial scan still shows detected damage
+PASS empty region not declared healthy
+PASS unloaded region not declared healthy
+PASS all measured blocks healthy
+PASS review required
+PASS unreviewed purchase blocked
+PASS version immutable
+PASS listing author protected
+PASS permissions consent required
+PASS escrow balance
+PASS idempotent reserve
+PASS unauthorized settlement
+PASS unsettled license blocked
+PASS settlement once, license
+PASS minor upgrade included
+PASS major upgrade paid
+PASS minor update cannot broaden permission
+PASS refund
+PASS unauthorized source access
+PASS no money creation through market
+29 checks passed.
+PASS solo starts with fictitious credits
+PASS five clickable tabs
+PASS catalog only approved versions
+PASS buyer details hide source
+PASS preview without debiting or execution
+PASS consent includes exact capabilities
+PASS interactive escrow
+PASS wrong hash rejected
+PASS duplicate purchase rejected
+PASS interactive refund
+PASS interactive settlement
+PASS install verifies licence and labels simulation
+PASS minor free major paid
+PASS updates display free and paid
+PASS minor installation replaces active simulated version
+PASS unlicensed major install rejected
+PASS major update separately paid
+PASS publish requires review
+PASS seller source retains whitespace
+PASS moderation permits catalogue
+PASS buyer never receives source
+PASS published version immutable
+PASS transaction history
+PASS reset requires explicit confirmation
+PASS reset clears demo only
+PASS reset removes user demo release
+26 solo menu checks passed.
+PASS buyer direct source command denied
+PASS buyer author UI denied
+PASS buyer cannot add public permissions
+PASS buyer cannot open more source
+PASS exact authorized excerpts visible
+PASS hidden source absent from buyer response
+PASS public parameter schema visible before purchase
+PASS no activation or configuration before licence
+PASS escrow not equivalent to licence
+PASS install stopped with default settings
+PASS configure lists public settings
+PASS configuration never returns private source
+PASS typed integer update
+PASS out of range rejected without mutation
+PASS invalid type or private key rejected
+PASS opaque text with spaces stored exactly
+PASS text max length enforced
+PASS boolean validated
+PASS enum restricted
+PASS explicit simulated activation
+PASS explicit simulated stop
+PASS update stops old version and migrates compatible settings
+PASS seller cannot change buyer configuration
+PASS seller role can view own source
+PASS public interface sealed on first approval
+PASS suspension stops activation
+PASS suspension does not unseal manifest
+PASS suspended licence and stale seller command denied in buyer role
+PASS seller publishes configurable example
+PASS combined excerpts may not disclose every line
+PASS overlapping excerpts denied
+PASS author preview shows exactly selected lines and fields
+PASS published buyer view matches author preview
+33 protected-view checks passed.
+PASS no target required to browse block menu
+PASS unlicensed deployment denied
+PASS license alone cannot select a real target
+PASS licensed programs expose deploy action inside target library
+PASS first verified target deploys stopped
+PASS activation remains explicitly simulated
+PASS cannot overwrite existing binding
+PASS block public setting changed
+PASS invalid and hidden settings rejected
+PASS second block has independent settings
+PASS first block settings conserved
+PASS private source never returned in block configuration
+PASS replacement block does not inherit old binding
+PASS target scope cleared after each command
+PASS suspension blocks bound programs
+PASS reapproval does not automatically restart
+PASS remove affects one target
+PASS demo reset clears bindings
+18 block-deployment checks passed.
+PASS empty personal library
+PASS exact personal source saved
+PASS personal scripts survive restart
+PASS duplicate name cannot overwrite source
+PASS blank names refused
+PASS selected local copy deletion persists
+6 personal script checks passed.
+PASS Gui.setScreen native route, without Minecraft.setScreen
+PASS market controls within wide screen and nonoverlapping
+PASS catalog cards display name, price and demo status
+PASS screen produces nonempty graphical render commands (fixture)
+PASS personal library navigation
+PASS return to catalog
+PASS catalog details action is clickable
+PASS product detail received from service
+PASS close returns to game via Gui
+PASS script library at compact scale
+PASS compact catalog controls within view
+PASS unverified target fails safely
+PASS scanner controls in compact view
+PASS scanner detail tab is clickable
+PASS compact GUI shows block name and measured damage
+PASS scanner detail controls remain within view
+PASS native editor Scripts button added through Fabric widget list (fixture)
+PASS Scripts click opens personal library from editor (fixture)
+PASS unsaved editor draft recovered before switching screen
+19 UI smoke checks passed on fake ABI (not Minecraft).
+PASS native editor target verified through context fixture
+PASS unlicensed native install refused
+PASS market never exposes private source
+PASS simple confirmation buys licence
+PASS personal source cannot be overwritten
+PASS personal code preserved
+PASS only harmless launcher written to editor
+[programme_v1] Execution protege GS native confirmee.
+PASS interpreter substitution receives licensed compiled source
+PASS hook invocation reported only after substitution
+[programme_v1] Execution protege GS native confirmee.
+PASS parameter compiled into actual protected code
+PASS parameter injection rejected
+PASS invalid parameter range rejected
+PASS permission loss prevents substitution
+PASS editing native source disables protected substitution
+PASS remove never clears edited personal script
+PASS minor update shown included
+PASS publish personal code with typed parameter
+PASS published listing appears in simplified shop
+PASS native compiler rejection prevents catalogue publication
+PASS native compiler validation before publication
+20 native portal adapter checks passed (fixtures).
+PASS no editable/default parameter list in Market
+PASS native container validated
+PASS purchased program linked to native block
+PASS editor is not hidden before actual render hook
+[programme_v1] Paramètres natifs intégrés dans la zone de code.
+PASS form preserves exact native editor screen
+PASS protected launcher is hidden and disabled
+PASS 0.4.1 native editor geometry fixture
+PASS copy/paste guard blocks protected launcher transfer in 0.4.1
+PASS last sidebar pixel cannot insert into hidden protected editor
+PASS native sidebar tabs remain accessible
+PASS form rendered into native code panel
+PASS typed fields created with actual public values
+PASS all editing controls remain within native code panel
+PASS boolean, choice and excerpts are native widgets in form
+PASS unsaved params prevent leaving via Scripts
+PASS native run blocked until parameters saved
+PASS native save intercepted for protected script
+[programme_v1] Execution protege GS native confirmee.
+PASS batch save recompiles the protected runtime
+PASS native editor source stays harmless launcher
+PASS saved form permits switching to Scripts
+PASS invalid edit rejects whole form without applying other field
+PASS native Verify handled on parameter form
+PASS Verify does not commit draft parameters
+[programme_v1] Execution protege GS native confirmee.
+PASS valid correction after refused form is accepted
+PASS server rejects unknown private field
+PASS native editor restored on detachment
+PASS ordinary user-written program keeps native save
+PASS native settings copy/paste remains available for personal scripts
+28 native embedded form checks passed (fixtures; not Minecraft).
+PASS isolated cargo with slight damage at full configured radius
+PASS structural block without block entity and native threshold
+PASS unauthorized grid omitted
+PASS private block omitted
+PASS unloaded chunk never read
+PASS native vanilla wear converted to integrity
+PASS vanilla wear disabled respects gamerule
+PASS undamaged terrain ignored
+PASS air ignored
+9 scanner adapter checks passed (fixtures; not Minecraft).
