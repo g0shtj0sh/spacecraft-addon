@@ -8,4 +8,5 @@ Chasseur monoplace de 34 blocs, 4 canons au bout des ailes, cabine étanche et 9
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [4.1](4.1/) | CC-BY-4.0 | 2026-12-28 |
 | [3](3/) | CC-BY-4.0 | 2026-12-26 |
