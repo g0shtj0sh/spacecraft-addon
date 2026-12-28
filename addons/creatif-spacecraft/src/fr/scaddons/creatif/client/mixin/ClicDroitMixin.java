@@ -2,6 +2,7 @@ package fr.scaddons.creatif.client.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fr.scaddons.creatif.client.BatonClient;
 import fr.scaddons.creatif.client.SuppressionClient;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,6 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class ClicDroitMixin {
     @WrapMethod(method = "startUseItem")
     private void sca$supprimerVaisseau(Operation<Void> original) {
-        if (!SuppressionClient.clic((Minecraft) (Object) this)) original.call();
+        Minecraft mc = (Minecraft) (Object) this;
+        if (!BatonClient.clicDroit(mc) && !SuppressionClient.clic(mc)) original.call();
     }
 }

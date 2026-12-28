@@ -9,9 +9,18 @@
     "TextureAtlasAccessor",
     "BlockStateModelSetMixin",
     "ClicDroitMixin",
+    "ClicGaucheMixin",
+    "MoletteMixin",
     "ShipBlockAndTintGetterMixin",
     "SectionSnapshotMixin",
-    "ShipMeshBuilderMixin"
+    "ShipMeshBuilderMixin",
+    "ItemModelsMixin",
+    "SpecialModelRenderersMixin",
+    "PlayerModelMixin",
+    "RenderPipelinesAccessor",
+    "RenderTypeInvoker",
+    "ShipLayerMeshAccessor",
+    "EntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

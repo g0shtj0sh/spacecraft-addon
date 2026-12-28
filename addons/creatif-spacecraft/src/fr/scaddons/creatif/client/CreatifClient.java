@@ -26,6 +26,7 @@ public final class CreatifClient implements ClientModInitializer {
             if (ctx.client().gui.screen() == null) ctx.client().gui.setScreen(new PlansScreen());
         });
         SuppressionClient.init();
+        BatonClient.init();
         ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> mc.execute(ApercuAllege::vider));
         ItemTooltipCallback.EVENT.register((stack, ctx, flag, lines) -> infobulle(stack, lines));
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Nommer.TYPE, (payload, ctx) -> nommer(ctx.client(), payload));

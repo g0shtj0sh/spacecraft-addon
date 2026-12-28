@@ -1,0 +1,32 @@
+{
+  "baton.prise": {
+    "subtitle": "subtitles.sc_creatif.baton.prise",
+    "sounds": [
+      "sc_creatif:baton/prise"
+    ]
+  },
+  "baton.tenue": {
+    "subtitle": "subtitles.sc_creatif.baton.tenue",
+    "sounds": [
+      "sc_creatif:baton/tenue"
+    ]
+  },
+  "baton.figer": {
+    "subtitle": "subtitles.sc_creatif.baton.figer",
+    "sounds": [
+      "sc_creatif:baton/figer"
+    ]
+  },
+  "baton.poser": {
+    "subtitle": "subtitles.sc_creatif.baton.poser",
+    "sounds": [
+      "sc_creatif:baton/poser"
+    ]
+  },
+  "baton.lancer": {
+    "subtitle": "subtitles.sc_creatif.baton.lancer",
+    "sounds": [
+      "sc_creatif:baton/lancer"
+    ]
+  }
+}

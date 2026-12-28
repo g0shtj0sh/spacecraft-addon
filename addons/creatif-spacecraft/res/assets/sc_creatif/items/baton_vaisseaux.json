@@ -1,0 +1,97 @@
+{
+ "model": {
+  "type": "sc_creatif:baton",
+  "icone": {
+   "type": "minecraft:model",
+   "model": "sc_creatif:item/baton_vaisseaux"
+  },
+  "simple": [
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton_vaisseaux_simple"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton_vaisseaux_simple_porte"
+   }
+  ],
+  "corps": [
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/corps"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/corps_porte"
+   }
+  ],
+  "pinces_repos": [
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_0"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_1"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_2"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_3"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_4"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_5"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_6"
+   }
+  ],
+  "pinces_porte": [
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_porte_0"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_porte_1"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_porte_2"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_porte_3"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_porte_4"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_porte_5"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "sc_creatif:item/baton/pinces_porte_6"
+   }
+  ],
+  "lueur": {
+   "type": "minecraft:special",
+   "base": "sc_creatif:item/baton/corps",
+   "model": {
+    "type": "sc_creatif:baton_lueur"
+   }
+  }
+ },
+ "hand_animation_on_swap": true
+}

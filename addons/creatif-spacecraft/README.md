@@ -2,16 +2,16 @@
 
 *Addon non officiel pour SpaceCraft.*
 
-Des objets créatifs pour construire et tester SpaceCraft vite. Ils sont violets pour qu'on les repère
+Des objets créatifs pour construire et tester SpaceCraft vite. Les blocs sont violets pour qu'on les repère
 d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un vaisseau ou imprimés depuis un plan.
 
 - **Côté** : client **et** serveur.
-- **Dépend de** : SpaceCraft 0.4.0, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.3.0, garde la version 0.9.2 ; avec la 0.2.0, la 0.7.2.
-- **Serveur officiel** : pas essayé avec la 0.9.4. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
+- **Dépend de** : SpaceCraft 0.4.1, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.4.0, garde la version 0.9.4 ; avec la 0.3.0, la 0.9.2 ; avec la 0.2.0, la 0.7.2.
+- **Serveur officiel** : pas essayé avec la 0.9.5. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
   pour y jouer, retire cet addon. Ses fonctions marchent en solo et sur les serveurs qui l'ont.
-- **Shaders** : BSL et Photon pas essayés avec la 0.9.4.
+- **Shaders** : le Bâton à vaisseaux est essayé avec BSL 10.1.10 et Photon 1.4, le reste de l’addon ne l’est pas.
 
-## Passer à SpaceCraft 0.4.0
+## Venir de SpaceCraft 0.3.0
 - Les blocs créatifs et les plans d'un monde ou d'un dossier 0.3.0 sont repris.
 - Le grand conteneur, les deux réservoirs et la soudeuse de vaisseau posent maintenant les nouveaux blocs de la 0.4.0. Les anciens, déjà posés, restent créatifs.
 - SpaceCraft enregistre lui-même les parties mobiles dans un plan ; Creatif y ajoute leurs réglages et leurs marques violettes.
@@ -24,6 +24,50 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
   tout seuls, ceux venus d'un plan imprimé redeviennent des blocs normaux.
 - **Hologramme** : tout bleu, les blocs créatifs n'y sont plus teintés en violet. Ils redeviennent violets une fois posés.
 
+## Le Bâton à vaisseaux (0.9.5)
+En mode créatif seulement. Il attrape un vaisseau assemblé situé à 48 blocs de toi au plus, le porte au bout d'un rayon, le tourne, le fige en l'air ou le lance.
+
+| Geste | Effet |
+|---|---|
+| Clic droit maintenu sur un vaisseau | l'attraper et le porter ; relâché, il descend doucement jusqu'au sol (dans l'espace, il reste où il est) |
+| Clic gauche bref en le portant | le figer en l'air |
+| Clic gauche maintenu en le portant | le lancer devant toi : 10 m/s au plus, sur 24 blocs au plus, puis il se fige |
+| Clic gauche sur un vaisseau figé | le libérer |
+| Molette | l'approcher ou l'éloigner |
+| CTRL + molette, ou touches de rotation de SpaceCraft | le tourner |
+
+- Un vaisseau lancé s'arrête avant un mur, le sol ou un autre vaisseau.
+- Impossible de lancer un vaisseau amarré, ou avec quelqu'un à bord.
+- Si tu te déconnectes, changes d'objet ou ouvres un menu en le portant, il reste figé sur place.
+- La nuit ou à l'abri, le rayon éclaire le sol, les murs et la coque autour (effet visuel).
+- Pour le prendre, il doit être déverrouillé du sol ou de la base (touche P) et sans pilote, tu ne dois être ni à bord ni assis, et il te faut le droit de le modifier.
+- Essayé avec un X-wing (1 299 blocs) et un cargo de 15 314 blocs à 17 pièces mobiles.
+- **Pas encore essayé avec deux vraies personnes connectées.** Le second joueur de nos essais était simulé.
+
+Idée de Billiwa25 (Discord SpaceCraft).
+
+### The Ship Staff (0.9.5)
+Creative mode only. It grabs an assembled ship up to 48 blocks away, carries it on a beam, turns it, freezes it in the air or throws it.
+
+| Input | Effect |
+|---|---|
+| Hold right click on a ship | grab and carry it; once released, it is gently lowered to the ground (in space, it stays where it is) |
+| Short left click while carrying | freeze it in the air |
+| Hold left click while carrying | throw it ahead of you: 10 m/s at most, over 24 blocks at most, then it freezes |
+| Left click on a frozen ship | release it |
+| Scroll | bring it closer or push it away |
+| CTRL + scroll, or SpaceCraft rotation keys | turn it |
+
+- A thrown ship stops before a wall, the ground or another ship.
+- A docked ship, or one with someone aboard, cannot be thrown.
+- If you disconnect, switch items or open a menu while carrying it, it stays frozen in place.
+- At night or indoors, the beam lights up the ground, walls and hull around it (visual effect).
+- To grab it, it must be unlocked from the ground or base (P key) and have no pilot, you must not be aboard or seated, and you need the right to modify it.
+- Tested with an X-wing (1,299 blocks) and a 15,314-block hauler with 17 moving parts.
+- **Not tested yet with two real people connected.** The second player in our tests was simulated.
+
+Idea by Billiwa25 (SpaceCraft Discord).
+
 ## Les objets
 | Objet | Effet |
 |---|---|
@@ -32,6 +76,7 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 | Petit / grand réacteur | 10 fois leur puissance, sans uranium |
 | Réservoirs H2 / O2 | toujours pleins |
 | Petit / grand conteneur | ce qu'on y prend ne diminue jamais |
+| Bâton à vaisseaux | attrape, porte, tourne, fige ou lance un vaisseau (voir plus haut) |
 | Soudeuse de vaisseau | composants infinis, soude 1 000 fois plus vite |
 
 ## La bibliothèque des plans

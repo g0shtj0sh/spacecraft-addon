@@ -35,6 +35,12 @@ public final class Creatif {
     public static final String KEY = "sc_creatif";
     private static final CompoundTag MARK = mark();
 
+    private static final String BATON = "sc_creatif_baton";
+    private static final CompoundTag MARQUE_BATON = new CompoundTag();
+    static {
+        MARQUE_BATON.putBoolean(BATON, true);
+    }
+
     private static CompoundTag mark() {
         CompoundTag t = new CompoundTag();
         t.putBoolean(KEY, true);
@@ -101,10 +107,33 @@ public final class Creatif {
         return s;
     }
 
+    /** Bâton à vaisseaux : un bâton du jeu marqué, sans nouvel identifiant dans le registre (l'addon peut être retiré sans rien casser). */
+    public static ItemStack baton() {
+        ItemStack s = new ItemStack(net.minecraft.world.item.Items.STICK);
+        CompoundTag t = MARK.copy();
+        t.putBoolean(BATON, true);
+        s.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
+        s.set(DataComponents.MAX_STACK_SIZE, 1);
+        s.set(DataComponents.RARITY, Rarity.EPIC);
+        s.set(DataComponents.ITEM_NAME, Component.translatable("item.sc_creatif.baton").withStyle(ChatFormatting.LIGHT_PURPLE));
+        s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(MOD_ID, "baton_vaisseaux"));
+        List<Component> lignes = new java.util.ArrayList<>();
+        for (int i = 1; i <= 5; i++) lignes.add(Component.translatable("item.sc_creatif.baton.l" + i).withStyle(ChatFormatting.GRAY));
+        lignes.add(Component.translatable("item.sc_creatif.baton.creatif").withStyle(ChatFormatting.DARK_PURPLE));
+        s.set(DataComponents.LORE, new ItemLore(lignes));
+        return s;
+    }
+
+    public static boolean estBaton(ItemStack s) {
+        CustomData d = s.get(DataComponents.CUSTOM_DATA);
+        return d != null && d.matchedBy(MARQUE_BATON);
+    }
+
     /** Tout le contenu de l'onglet « SpaceCraft Créatif ». */
     public static List<ItemStack> all() {
         return List.of(
             planCreatif(),
+            baton(),
             bloc("battery", "Batterie créative", "Toujours pleine, ne se vide jamais, sortie illimitée."),
             bloc("advanced_battery", "Batterie avancée créative", "Toujours pleine, ne se vide jamais, sortie illimitée."),
             bloc("small_reactor", "Petit réacteur créatif", "Produit 10x sa puissance, sans uranium."),

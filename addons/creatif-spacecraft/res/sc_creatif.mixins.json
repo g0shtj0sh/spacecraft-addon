@@ -32,7 +32,8 @@
     "ShipDisassemblerMixin",
     "ImportedBlockMixin",
     "LevelChunkMixin",
-    "ChunkMixin"
+    "ChunkMixin",
+    "GridDamageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

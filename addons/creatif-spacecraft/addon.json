@@ -4,9 +4,9 @@
   "jar": "sc-creatif",
   "categorie": "Construction",
   "cote": "client-serveur",
-  "resume": "Des objets créatifs violets pour construire et tester vite : Blueprint créatif qui pose un plan en un clic, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis.",
+  "resume": "Des objets créatifs pour construire et tester vite : Blueprint qui pose un plan en un clic, Bâton à vaisseaux qui porte et lance un vaisseau, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis.",
   "dependances": [
-    "SpaceCraft 0.4.0",
+    "SpaceCraft 0.4.1",
     "Fabric API"
   ],
   "serveur_officiel": false,
@@ -26,6 +26,14 @@
     {
       "fichier": "4-objets-violets.webp",
       "legende": "Les objets créatifs dans l'inventaire"
+    },
+    {
+      "fichier": "5-baton-porte-un-x-wing.webp",
+      "legende": "Le Bâton à vaisseaux porte un X-wing tourné de 30°"
+    },
+    {
+      "fichier": "6-baton-de-nuit-bsl.webp",
+      "legende": "Le rayon éclaire autour de lui, de nuit avec le shader BSL"
     }
   ],
   "minecraft": "26.2",

@@ -76,6 +76,7 @@ public final class CreatifMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(PlanCreatif::tick);
         fr.scaddons.creatif.plans.PlansPayloads.register();
         marques();
+        fr.scaddons.creatif.baton.Baton.register();
         fr.scaddons.creatif.plans.PlansServeur.register();
         ServerTickEvents.END_SERVER_TICK.register(Banc::tick);
 
