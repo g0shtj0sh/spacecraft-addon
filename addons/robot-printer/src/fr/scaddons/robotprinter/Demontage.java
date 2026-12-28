@@ -7,6 +7,7 @@ import java.util.HashSet;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.ConstructionAccess;
 import com.spacecraft.grid.construction.ConstructionService;
@@ -52,6 +53,7 @@ final class Demontage {
     Demontage(ShipEntity ship) {
         Map<BlockPos, LongArrayList> groupes = new LinkedHashMap<>();
         ship.getStorage().forEachBlock((x, y, z, s) -> {
+            if (ForceFieldBlock.is(s)) return;
             BlockPos p = new BlockPos(x, y, z);
             groupes.computeIfAbsent(MultiCellBlock.owner(p, s, ship::getBlockState), k -> new LongArrayList()).add(p.asLong());
         });
@@ -80,15 +82,20 @@ final class Demontage {
         faits = new boolean[pieces.size()];
         restants = pieces.size();
         fin = pieces.size() - 1;
-        attendus = ship.getStorage().blockCount();
+        attendus = ship.getStorage().builtCount();
     }
 
     private void ajouter(BlockPos p, Map<BlockPos, LongArrayList> groupes, int parent) {
         pieces.add(new Piece(p, groupes.get(p).toLongArray(), parent));
     }
 
+    /** L'ancien train et son successeur de la 0.4.0. */
+    private static boolean train(BlockState s) {
+        return s.is(ModBlocks.LANDING_GEAR) || s.is(ModBlocks.LANDING_GEAR_1X3X2);
+    }
+
     private static double note(ShipEntity ship, BlockPos p) {
-        return ship.getTransform().toWorld(Vec3.atCenterOf(p)).y - (ship.getBlockState(p).is(ModBlocks.LANDING_GEAR) ? 10000 : 0);
+        return ship.getTransform().toWorld(Vec3.atCenterOf(p)).y - (train(ship.getBlockState(p)) ? 10000 : 0);
     }
 
     /** La pièce la plus loin de la racine que personne ne démonte et à laquelle plus rien n'est accroché ; -1 s'il n'y en a pas. */
@@ -133,9 +140,10 @@ final class Demontage {
         return l;
     }
 
+    /** Sans le voile des champs de force : son cadre le pose et le reprend seul, il ne coûte et ne rend rien. */
     private static long[] cases(ShipEntity ship) {
         LongArrayList l = new LongArrayList();
-        ship.getStorage().forEachBlock((x, y, z, s) -> l.add(BlockPos.asLong(x, y, z)));
+        ship.getStorage().forEachBlock((x, y, z, s) -> { if (!ForceFieldBlock.is(s)) l.add(BlockPos.asLong(x, y, z)); });
         return l.toLongArray();
     }
 

@@ -10,6 +10,7 @@ import com.spacecraft.blueprint.BlueprintResolver;
 import com.spacecraft.blueprint.BlueprintTransform;
 import com.spacecraft.blueprint.GridCells;
 import com.spacecraft.blueprint.ProjectedPlan;
+import com.spacecraft.blueprint.ProjectionLayers;
 import com.spacecraft.blueprint.ProjectionService;
 import com.spacecraft.blueprint.ProjectorBlockEntity;
 import com.spacecraft.blueprint.ProjectorIndex;
@@ -1244,9 +1245,14 @@ public class StationBlockEntity extends SEContainerBlockEntity implements PowerC
             p.setLevel(monde);
             p.setPlan(c.plan);
             p.setPlacer(proprio, proprioNom);
-            fantome = new ProjectorIndex.Entry(p, mission == null ? null : vaisseau(monde), gridPos(), new ProjectedPlan(c.plan, c.transform), 0);
+            fantome = entree(p, mission == null ? null : vaisseau(monde), gridPos(), new ProjectedPlan(c.plan, c.transform));
         }
         return fantome;
+    }
+
+    /** Grille principale seule, toutes les couches montrées. */
+    private static ProjectorIndex.Entry entree(ProjectorBlockEntity p, @Nullable ShipEntity ship, BlockPos pos, ProjectedPlan plan) {
+        return new ProjectorIndex.Entry(p, ship, pos, ship, plan, ProjectionLayers.ALL.filter(plan), null);
     }
 
     private ProjectorIndex.@Nullable Entry fantome;
@@ -1392,7 +1398,7 @@ public class StationBlockEntity extends SEContainerBlockEntity implements PowerC
         if (ship.getVelocity().length() > Regles.IMMOBILE || ship.getAngularVelocity().length() > Regles.IMMOBILE) return texte("refus.vaisseau_bouge");
         if (mission == null || !mission.recycle()) return null;
         // un autre vaisseau y a fusionné, ou quelqu'un construit : pas sans l'accord du joueur
-        int deplus = ship.getStorage().blockCount() - mission.blocs;
+        int deplus = ship.getStorage().builtCount() - mission.blocs;
         return mission.blocs > 0 && deplus > 0 ? texte("refus.agrandi", deplus) : recyclable(ship);
     }
 
@@ -1419,7 +1425,7 @@ public class StationBlockEntity extends SEContainerBlockEntity implements PowerC
             Demontage.toutVider(ship, ship.gridContext(), m.recolte);
             m.demontage = new Demontage(ship);
             m.total = m.demontage.restants;
-            m.blocs = ship.getStorage().blockCount();
+            m.blocs = ship.getStorage().builtCount();
         } else {
             if (e.releve() == null || e.reference() == null || e.releve().aFaire() == 0) return texte("refus.rien_a_reparer");
             m = Mission.reparer(e.vaisseau(), e.nom(), e.reference(), e.releve().chantier(), e.lot());
@@ -1560,9 +1566,9 @@ public class StationBlockEntity extends SEContainerBlockEntity implements PowerC
     private void recycler(ServerLevel monde, ShipEntity ship, long t) {
         Mission m = mission;
         GridContext bord = ship.gridContext();
-        boolean change = m.demontage == null || ship.getStorage().blockCount() != m.demontage.attendus;
+        boolean change = m.demontage == null || ship.getStorage().builtCount() != m.demontage.attendus;
         if (change) {
-            int blocs = ship.getStorage().blockCount();
+            int blocs = ship.getStorage().builtCount();
             m.blocs = blocs;
             m.demontage = new Demontage(ship);
             m.total = Math.max(m.total, m.demontage.restants);
@@ -1589,7 +1595,7 @@ public class StationBlockEntity extends SEContainerBlockEntity implements PowerC
             progres(t);
             if (d.restants == 1) { finirRecyclage(monde, ship, p); return; }
             boolean parti = demonter(monde, ship, bord, p.pos());
-            d.attendus = m.blocs = ship.getStorage().blockCount();
+            d.attendus = m.blocs = ship.getStorage().builtCount();
             setChanged();
             if (!parti) continue;
             d.retirer(cible[r]);
@@ -1633,7 +1639,7 @@ public class StationBlockEntity extends SEContainerBlockEntity implements PowerC
         GridContext bord = ship.gridContext();
         while (!demonter(monde, ship, bord, p.pos())) if (!ship.getStorage().isEmpty() && ship.getBlockState(p.pos()).isAir()) break;
         for (long k : p.cases()) if (!ship.getBlockState(BlockPos.of(k)).isAir()) ship.setBlockState(BlockPos.of(k), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-        if (!ship.getStorage().isEmpty()) { mission.demontage = null; return; }       // un bloc est arrivé au même instant : on continue
+        if (ship.getStorage().builtCount() > 0) { mission.demontage = null; return; }       // un bloc est arrivé au même instant : on continue
         ship.discard();
         Memoire.oublier(mission.vaisseau);
         effaces.put(mission.vaisseau, Session.courante());

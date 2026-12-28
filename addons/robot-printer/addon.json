@@ -6,7 +6,7 @@
   "cote": "client-serveur",
   "resume": "Une station et ses robots construisent ton plan bloc par bloc avec tes matériaux, puis assemblent le vaisseau. Améliorés, ils le réparent et le recyclent.",
   "dependances": [
-    "SpaceCraft 0.3.0",
+    "SpaceCraft 0.4.0 ou 0.4.1",
     "Fabric API"
   ],
   "serveur_officiel": false,

@@ -54,18 +54,20 @@ Sans rien fabriquer :
 - **Client et serveur** : il faut l'addon des deux côtés. Un serveur qui l'a refuse un joueur qui ne l'a pas.
 - **Avec l'addon, tu peux rejoindre un serveur qui ne l'a pas** : la station n'y existe pas, le reste marche. Mais un serveur qui contrôle les mods peut te refuser.
 - **Serveur officiel** : pas essayé.
-- Les noms et les réglages des blocs ne sont pas repris du plan : SpaceCraft 0.3.0 ne les y met pas.
+- Les noms et les réglages des blocs ne sont pas repris du plan.
+- **Parties mobiles** (bras de rotor, de charnière ou de piston) : les robots ne construisent que le corps du vaisseau, sans ces bras. L'aperçu les montre quand même, et la station ne te prévient pas.
 - La station ne construit pas quand elle est posée sur un vaisseau.
-- **Mets à jour le client et le serveur ensemble** : un jeu en 0.2.3 ou 0.2.4 marche sur un serveur en 0.3.0, et un jeu en 0.3.0 sur un serveur en 0.2.3, mais la batterie, la réparation et le recyclage demandent la 0.3.0 des deux côtés. La 0.3.0 et la 0.3.1 marchent ensemble, dans les deux sens.
+- **Mets à jour le client et le serveur ensemble** : un jeu en 0.2.3 ou 0.2.4 marche sur un serveur en 0.3.0, et un jeu en 0.3.0 sur un serveur en 0.2.3, mais la batterie, la réparation et le recyclage demandent la 0.3.0 des deux côtés. La 0.3.0 et la 0.3.1 marchent ensemble, dans les deux sens. La 0.3.2 demande SpaceCraft 0.4 des deux côtés ; pour SpaceCraft 0.3.0, garde la 0.3.1.
 
 ## Ce qui est essayé, et ce qui ne l'est pas
-- **Essayé** : en survie et en créatif, sans shader, avec Photon et avec BSL, sur un serveur ; impression, réparation, recyclage, dépôts à plusieurs (joueurs simulés), arrêt brutal du serveur en plein travail ; un monde de la 0.2.4 repris avec ses chantiers, et un monde de la 0.3.0 repris en 0.3.1.
+- **Essayé avec la 0.3.2 (SpaceCraft 0.4.1)** : sans shader, sur un serveur ; hologramme, impression complète en survie, assemblage, puis recyclage d'un vaisseau avec champ de force allumé et nouveau train d'atterrissage.
+- **Essayé avec la 0.3.1 (SpaceCraft 0.3.0)** : en survie et en créatif, sans shader, avec Photon et avec BSL, sur un serveur ; impression, réparation, recyclage, dépôts à plusieurs (joueurs simulés), arrêt brutal du serveur en plein travail ; un monde de la 0.2.4 repris avec ses chantiers, et un monde de la 0.3.0 repris en 0.3.1.
 - **Sons** : écoutés et validés en jeu avec la 0.2, pas réécoutés depuis.
-- **Images par seconde** : mesurées avec la 0.2.1 sur un PC de jeu (RTX 5060 Ti), 6 robots et un X-wing de 1 304 blocs. Les robots ne coûtent presque rien. L'hologramme du plan, lui, les fait nettement baisser : environ divisées par deux avec un shader. Pas remesurées avec la 0.3.1.
-- **Pas essayé** : le serveur officiel ; plusieurs vrais joueurs ensemble (seulement des joueurs simulés).
+- **Images par seconde** : mesurées avec la 0.2.1 sur un PC de jeu (RTX 5060 Ti), 6 robots et un X-wing de 1 304 blocs. Les robots ne coûtent presque rien. L'hologramme du plan, lui, les fait nettement baisser : environ divisées par deux avec un shader. Pas remesurées depuis.
+- **Pas essayé** : la réparation, les shaders et les sons avec SpaceCraft 0.4 ; le serveur officiel ; plusieurs vrais joueurs ensemble (seulement des joueurs simulés).
 
-**Il faut** : Minecraft 26.2, Fabric, Fabric API et SpaceCraft 0.3.0.
+**Il faut** : Minecraft 26.2, Fabric, Fabric API et SpaceCraft 0.4.0 ou 0.4.1.
 
 ## Compiler
-Java 25, `libs/` rempli (`outils/recuperer-libs.sh`) avec `spacecraft-0.3.0.jar` copié depuis ton dossier `mods`, puis `bash outils/compiler.sh robot-printer`.
+Java 25, `libs/` rempli (`outils/recuperer-libs.sh`) avec `spacecraft-0.4.0.jar` copié depuis ton dossier `mods`, puis `bash outils/compiler.sh robot-printer`.
 Aucun autre mod n'est embarqué et aucun fichier de SpaceCraft n'est copié ici. Licence MIT.

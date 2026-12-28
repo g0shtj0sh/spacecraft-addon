@@ -30,7 +30,7 @@ record Examen(UUID vaisseau, String nom, boolean recycle, Source source, String 
     }
 
     private static Examen rien(ShipEntity ship, boolean recycle, Component refus) {
-        return new Examen(ship.getUUID(), nom(ship), recycle, Source.AUCUNE, "", null, null, new Lot(), ship.getStorage().blockCount(), 0, refus);
+        return new Examen(ship.getUUID(), nom(ship), recycle, Source.AUCUNE, "", null, null, new Lot(), ship.getStorage().builtCount(), 0, refus);
     }
 
     /** choisi : le plan montré par la station, si le joueur veut s'en servir ; null = la station cherche elle-même. */
@@ -68,7 +68,7 @@ record Examen(UUID vaisseau, String nom, boolean recycle, Source source, String 
         Component avant = Demontage.aViderAvant(ship, bord);
         if (avant != null) return rien(ship, true, texte("vider_avant", avant));
         Lot l = Demontage.aBord(ship, bord);
-        int blocs = ship.getStorage().blockCount();
+        int blocs = ship.getStorage().builtCount();
         // le contenu d'une machine qui tourne change sans cesse : seuls les blocs font la marque
         return new Examen(ship.getUUID(), nom(ship), true, Source.AUCUNE, "", null, null, l, blocs, blocs + 1, null);
     }

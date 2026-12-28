@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = ConstructionDefinitions.class, remap = false)
 public abstract class ConstructionDefinitionsMixin {
     @Shadow
-    private static ConstructionDefinitions.Builder define(Block block, ConstructionDefinitions.Category category, float buildSeconds) {
+    static ConstructionDefinitions.Builder define(Block block, ConstructionDefinitions.Category category, float buildSeconds) {
         throw new AssertionError();
     }
 

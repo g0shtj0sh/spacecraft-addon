@@ -94,7 +94,7 @@ public class StationMenu extends SEMenu {
         int t = j.level().getServer().getTickCount();
         if (t < attenteVaisseaux) return vaisseaux;
         attenteVaisseaux = t + 40;
-        return vaisseaux = station.vaisseauxDe(j).stream().limit(12).map(v -> new Etat2Payload.Vaisseau(v.getUUID(), Examen.nom(v), v.getStorage().blockCount(), (int) station.distance(v), aRefaire(v))).toList();
+        return vaisseaux = station.vaisseauxDe(j).stream().limit(12).map(v -> new Etat2Payload.Vaisseau(v.getUUID(), Examen.nom(v), v.getStorage().builtCount(), (int) station.distance(v), aRefaire(v))).toList();
     }
 
     private static int aRefaire(com.spacecraft.ship.ShipEntity v) {
