@@ -1,0 +1,6 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "spaceshield:block/cloak_generator_item"
+ }
+}

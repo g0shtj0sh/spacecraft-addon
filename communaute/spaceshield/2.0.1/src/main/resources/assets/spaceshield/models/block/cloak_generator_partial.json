@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "spaceshield:block/cloak_generator_partial"
+ }
+}
