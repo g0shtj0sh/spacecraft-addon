@@ -1,0 +1,6 @@
+{
+ "parent": "spacestorage:block/central_storage",
+ "textures": {
+  "screen": "spacestorage:block/central_storage_screen"
+ }
+}

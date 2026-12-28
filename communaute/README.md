@@ -31,7 +31,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [SpaceDeco](spacedeco/) | Addon | Maxou | [1.1.1](spacedeco/1.1.1/) | MIT |
 | [SpaceGuide](spaceguide/) | Addon | Maxou | [0.2.1](spaceguide/0.2.1/) | MIT |
 | [SpaceMenu](spacemenu/) | Addon | Maxou | [0.4.1](spacemenu/0.4.1/) | MIT |
-| [SpaceStorage](spacestorage/) | Addon | Maxou | [1.0.0](spacestorage/1.0.0/) | MIT |
+| [SpaceStorage](spacestorage/) | Addon | Maxou | [1.0.1](spacestorage/1.0.1/) | MIT |
 | [SpaceTractor](spacetractor/) | Addon | Maxou | [1.0.0](spacetractor/1.0.0/) | MIT |
 | [SpaceUI](spaceui/) | Texture pack | Maxou | [1.1](spaceui/1.1/) | CC-BY-4.0 |
 | [X\-wing](x-wing/) | Blueprint | ⟡ JOSH ⟡ | [4.1](x-wing/4.1/) | CC-BY-4.0 |

@@ -1,0 +1,331 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "build_stage": "frame"
+   },
+   "apply": {
+    "model": "spacecraft:block/construction_frame"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_partial"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_partial",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_partial",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_partial",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_partial",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "partial",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_partial",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "true",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "true",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "true",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "true",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "false",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_off",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "complete",
+    "lit": "false",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_off",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged_off"
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "false",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged_off",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "build_stage": "damaged",
+    "lit": "false",
+    "facing": "down"
+   },
+   "apply": {
+    "model": "spacestorage:block/central_storage_damaged_off",
+    "x": 90
+   }
+  }
+ ]
+}

@@ -8,4 +8,5 @@ Tous tes conteneurs reliés dans un seul écran, avec recherche et tri. Premier 
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [1.0.1](1.0.1/) | MIT | 2026-12-28 |
 | [1.0.0](1.0.0/) | MIT | 2026-12-24 |
