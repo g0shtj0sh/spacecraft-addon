@@ -1,0 +1,2 @@
+Mets ici spacecraft-0.4.0.jar pour compiler le radar.
+Il n'est pas fourni : il appartient à Oxilac. Le radar ne fait que s'en servir, il n'en contient aucune partie.

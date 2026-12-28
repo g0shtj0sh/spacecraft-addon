@@ -15,7 +15,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [Chasseur\-T \(T\-Fighter\)](chasseur-t-t-fighter/) | Blueprint | ⟡ JOSH ⟡ | [4](chasseur-t-t-fighter/4/) | CC-BY-4.0 |
 | [Medical Room \(modèle 3D\)](medical-room-modele-3d/) | Modèle 3D | ⟡ JOSH ⟡ | [1.0.0](medical-room-modele-3d/1.0.0/) | CC-BY-4.0 |
 | [Programme\_v1 – Programmation &amp; Automatisation](programme-v1-programmation-automatisation/) | Addon | ⚝Bnkiller⚝ | [0.1.8](programme-v1-programmation-automatisation/0.1.8/) | MIT |
-| [SC RADAR](sc-radar/) | Addon | Maxou | [1.0.0](sc-radar/1.0.0/) | MIT |
+| [SC RADAR](sc-radar/) | Addon | Maxou | [1.1.0](sc-radar/1.1.0/) | MIT |
 | [SC Resizer](sc-resizer/) | Addon | ⟡ JOSH ⟡ | [0.1.0](sc-resizer/0.1.0/) | MIT |
 | [SCTOOL UI](sctool-ui/) | Addon | Maxou | [1.0.0](sctool-ui/1.0.0/) | MIT |
 | [Space and addition](spaceshield/) | Addon | Maxou | [2.0.0](spaceshield/2.0.0/) | MIT |

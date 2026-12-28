@@ -1,0 +1,37 @@
+{
+	"radar.turn": {
+		"subtitle": "subtitles.spaceradar.radar.turn",
+		"sounds": [
+			{
+				"name": "spaceradar:radar/turn",
+				"attenuation_distance": 18
+			}
+		]
+	},
+	"radar.start": {
+		"subtitle": "subtitles.spaceradar.radar.start",
+		"sounds": [
+			{
+				"name": "spaceradar:radar/start",
+				"attenuation_distance": 28
+			}
+		]
+	},
+	"radar.stop": {
+		"subtitle": "subtitles.spaceradar.radar.stop",
+		"sounds": [
+			{
+				"name": "spaceradar:radar/stop",
+				"attenuation_distance": 28
+			}
+		]
+	},
+	"radar.echo": {
+		"subtitle": "subtitles.spaceradar.radar.echo",
+		"sounds": [
+			{
+				"name": "spaceradar:radar/echo"
+			}
+		]
+	}
+}
