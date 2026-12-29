@@ -20,7 +20,6 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
 | [Robot Printer](addons/robot-printer) | client + serveur | une station et ses robots construisent un plan bloc par bloc, puis assemblent le vaisseau |
 | [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux visibles de très loin ; ton vaisseau reste affiché en vol rapide |
-| [SpaceCraft Camera](addons/spacecraft-camera) | client | une 4e vue à F5, libre autour du personnage ou du vaisseau, et une touche de zoom |
 | [Josh's Utilities](addons/joshs-utilities) | client + serveur | camouflage, stockage central, aspirateur, sono avec micro, et jukebox avec enceintes |
 | [SC Resizer](addons/sc-resizer) | client + serveur | pentes, coins et escaliers réglés à la taille voulue, puis posés en une seule pièce ([fiche](https://addons-spacecraftmc.fr/bibliotheque/sc-resizer)) |
 | [SC Upscaler](addons/sc-upscaler) (bêta) | client | avec un shader et un grand écran : le monde est dessiné plus petit, puis agrandi, pour gagner des images par seconde quand la carte graphique est à la limite. À laisser éteint sans shader. Moteur repris de PureScale 1.4.0 de XsoraS (CC0), modifié ([fiche](https://addons-spacecraftmc.fr/bibliotheque/sc-upscaler)) |
@@ -28,7 +27,6 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **Fabric API** et **SpaceCraft 0.2.0**,
 sauf SpaceCraft Custom HUD 0.4.0 et plus, Creatif SpaceCraft 0.8.0 et plus, SpaceCraft Horizon 1.0.3 et Robot Printer : **SpaceCraft 0.3.0**,
 et Josh's Utilities 0.2.2, SC Resizer 0.1.2 et plus et SpaceCraft Horizon 1.0.5 et plus : **SpaceCraft 0.4.0**.
-SpaceCraft Camera est faite pour la 0.3.0 et marche aussi sans SpaceCraft.
 SC Upscaler est essayé avec la 0.4.1 et ne demande pas SpaceCraft ; ne l'installe pas avec PureScale.
 Chaque addon marche seul : rien d'autre à installer.
 
@@ -64,7 +62,7 @@ Il faut Java 25 (JDK), `curl`, `zip`, Python 3 et [uv](https://docs.astral.sh/uv
 
 ```bash
 bash outils/recuperer-libs.sh                 # Minecraft 26.2, Fabric Loader et Fabric API dans libs/
-cp <ton instance>/mods/spacecraft-0.2.0.jar libs/   # 0.3.0 pour Custom HUD, Creatif, Horizon, Robot Printer et Camera, 0.4.0 pour Josh's Utilities (un seul à la fois)
+cp <ton instance>/mods/spacecraft-0.2.0.jar libs/   # 0.3.0 pour Custom HUD, Creatif, Horizon et Robot Printer, 0.4.0 pour Josh's Utilities (un seul à la fois)
 uv run --with pillow python -I outils/textures_derivees.py libs/spacecraft-0.2.0.jar   # le même jar qu'au-dessus
 bash outils/compiler.sh                       # tous les addons -> dist/
 bash outils/compiler.sh spacecraft-custom-hud            # ou un seul
