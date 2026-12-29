@@ -26,13 +26,17 @@ public final class Paquets {
         return StreamCodec.of(ecrire::accept, lire::apply);
     }
 
-    /** Joueur -> serveur : ce qu'il veut voir (0 = rien), pour ne rien envoyer d'inutile. */
-    public record Souhait(int vaisseaux, int joueurs) implements CustomPacketPayload {
+    /** Joueur -> serveur : la distance voulue (0 = rien). Le second nombre demandait les joueurs jusqu'à la 1.0.5 : toujours 0, et ignoré à la lecture. */
+    public record Souhait(int vaisseaux) implements CustomPacketPayload {
         public static final Type<Souhait> TYPE = Paquets.type("souhait");
         static final StreamCodec<RegistryFriendlyByteBuf, Souhait> CODEC = codec((b, p) -> {
             b.writeVarInt(p.vaisseaux);
-            b.writeVarInt(p.joueurs);
-        }, b -> new Souhait(b.readVarInt(), b.readVarInt()));
+            b.writeVarInt(0);
+        }, b -> {
+            int v = b.readVarInt();
+            b.readVarInt();
+            return new Souhait(v);
+        });
 
         @Override
         public Type<Souhait> type() {
@@ -84,39 +88,29 @@ public final class Paquets {
         }
     }
 
-    /** Joueur lointain : numéro d'entité, jamais son identifiant ; pseudo vide si le serveur ne le montre pas. */
-    public record Silhouette(int entite, double x, double y, double z, float cap, float vx, float vy, float vz, String pseudo) {
-        void ecrire(RegistryFriendlyByteBuf b) {
-            b.writeVarInt(entite);
-            b.writeDouble(x).writeDouble(y).writeDouble(z);
-            b.writeByte((int) (cap * 256F / 360F));
-            b.writeFloat(vx).writeFloat(vy).writeFloat(vz);
-            b.writeUtf(pseudo, 32);
-        }
-
-        static Silhouette lire(RegistryFriendlyByteBuf b) {
-            return new Silhouette(b.readVarInt(), b.readDouble(), b.readDouble(), b.readDouble(), b.readByte() * 360F / 256F,
-                b.readFloat(), b.readFloat(), b.readFloat(), b.readUtf(32));
-        }
+    /** Un joueur envoyé par un serveur 1.0.5 ou avant : numéro, position, cap, vitesse, pseudo. Lu pour garder le fil, jamais gardé. */
+    private static void jeterJoueur(RegistryFriendlyByteBuf b) {
+        b.readVarInt();
+        b.skipBytes(3 * Double.BYTES + 1 + 3 * Float.BYTES);
+        b.readUtf(32);
     }
 
-    public record Mouvements(long tick, List<Pose> vaisseaux, List<Silhouette> joueurs) implements CustomPacketPayload {
+    /** La liste des joueurs lointains (jusqu'à la 1.0.5) garde sa place dans le format : écrite vide, lue et jetée. */
+    public record Mouvements(long tick, List<Pose> vaisseaux) implements CustomPacketPayload {
         public static final Type<Mouvements> TYPE = Paquets.type("mouvements");
         static final StreamCodec<RegistryFriendlyByteBuf, Mouvements> CODEC = codec((b, p) -> {
             b.writeVarLong(p.tick);
             b.writeVarInt(p.vaisseaux.size());
             for (Pose v : p.vaisseaux) v.ecrire(b);
-            b.writeVarInt(p.joueurs.size());
-            for (Silhouette s : p.joueurs) s.ecrire(b);
+            b.writeVarInt(0);
         }, b -> {
             long t = b.readVarLong();
             int n = borne(b.readVarInt());
             List<Pose> v = new ArrayList<>(n);
             for (int i = 0; i < n; i++) v.add(Pose.lire(b));
             int m = borne(b.readVarInt());
-            List<Silhouette> s = new ArrayList<>(m);
-            for (int i = 0; i < m; i++) s.add(Silhouette.lire(b));
-            return new Mouvements(t, v, s);
+            for (int i = 0; i < m; i++) jeterJoueur(b);
+            return new Mouvements(t, v);
         });
 
         @Override
@@ -125,14 +119,18 @@ public final class Paquets {
         }
     }
 
-    /** À oublier. tout = changement de monde. */
-    public record Retrait(boolean tout, int[] vaisseaux, int[] joueurs) implements CustomPacketPayload {
+    /** À oublier. tout = changement de monde. Le second tableau (joueurs, jusqu'à la 1.0.5) est écrit vide et ignoré. */
+    public record Retrait(boolean tout, int[] vaisseaux) implements CustomPacketPayload {
         public static final Type<Retrait> TYPE = Paquets.type("retrait");
         static final StreamCodec<RegistryFriendlyByteBuf, Retrait> CODEC = codec((b, p) -> {
             b.writeBoolean(p.tout);
             b.writeVarIntArray(p.vaisseaux);
-            b.writeVarIntArray(p.joueurs);
-        }, b -> new Retrait(b.readBoolean(), b.readVarIntArray(4096), b.readVarIntArray(4096)));
+            b.writeVarIntArray(new int[0]);
+        }, b -> {
+            Retrait r = new Retrait(b.readBoolean(), b.readVarIntArray(4096));
+            b.readVarIntArray(4096);
+            return r;
+        });
 
         @Override
         public Type<Retrait> type() {

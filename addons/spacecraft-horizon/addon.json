@@ -4,7 +4,7 @@
   "jar": "sc-horizon",
   "categorie": "Interface",
   "cote": "client-serveur",
-  "resume": "Vois les vaisseaux et les joueurs de très loin, avec leur forme et leur peinture, et garde ton vaisseau à l'écran en vol rapide.",
+  "resume": "Vois les vaisseaux de très loin, avec leur forme et leur peinture, et garde ton vaisseau à l'écran en vol rapide.",
   "dependances": [
     "SpaceCraft 0.4.0 ou 0.4.1",
     "Fabric API"

@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** SpaceCraft Horizon : les vaisseaux et les joueurs restent visibles bien au-delà de la portée des entités. */
+/** SpaceCraft Horizon : les vaisseaux restent visibles bien au-delà de la portée des entités. */
 public final class Horizon implements ModInitializer {
     public static final String ID = "sc_horizon";
     public static final Logger LOG = LoggerFactory.getLogger(ID);
@@ -28,10 +28,6 @@ public final class Horizon implements ModInitializer {
             .executes(c -> dire(c.getSource(), ServiceHorizon.etat()))
             .then(Commands.literal("vaisseaux").then(Commands.argument("blocs", IntegerArgumentType.integer(0, ReglagesServeur.MAX))
                 .executes(c -> regler(c.getSource(), () -> ReglagesServeur.get().distanceVaisseaux = IntegerArgumentType.getInteger(c, "blocs")))))
-            .then(Commands.literal("joueurs").then(Commands.argument("blocs", IntegerArgumentType.integer(0, ReglagesServeur.MAX))
-                .executes(c -> regler(c.getSource(), () -> ReglagesServeur.get().distanceJoueurs = IntegerArgumentType.getInteger(c, "blocs")))))
-            .then(Commands.literal("pseudos").then(Commands.argument("oui", BoolArgumentType.bool())
-                .executes(c -> regler(c.getSource(), () -> ReglagesServeur.get().pseudos = BoolArgumentType.getBool(c, "oui")))))
             .then(Commands.literal("endormis").then(Commands.argument("oui", BoolArgumentType.bool())
                 .executes(c -> regler(c.getSource(), () -> ReglagesServeur.get().vaisseauxEndormis = BoolArgumentType.getBool(c, "oui")))))
             .then(Commands.literal("lointain").executes(c -> dire(c.getSource(), Lointain.etat()))

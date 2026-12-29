@@ -51,7 +51,7 @@ public final class FonduDH {
     private static float besoin(float repos, boolean masque) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return 0;
-        if (masque) return Lointains.joueursDessines() ? repos : 0;   // les vaisseaux sont épargnés au pixel près
+        if (masque) return 0;   // les vaisseaux sont épargnés au pixel près
         if (Lointains.enDessine()) return Math.max(repos, vers(mc, repos));
         return vers(mc, repos);
     }

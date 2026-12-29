@@ -15,9 +15,6 @@ public final class ReglagesServeur {
 
     /** Distance maximale en blocs ; 0 = coupé. */
     public int distanceVaisseaux = 4000;
-    public int distanceJoueurs = 1500;
-    /** Envoyer le pseudo des joueurs lointains (sinon il ne quitte jamais le serveur). */
-    public boolean pseudos = false;
     /** Montrer les vaisseaux posés dans une zone non chargée, à leur dernière position. */
     public boolean vaisseauxEndormis = true;
     /** Au plus ce nombre de vaisseaux par joueur (les plus gros à l'écran d'abord). */
@@ -51,7 +48,6 @@ public final class ReglagesServeur {
             Horizon.LOG.warn("Réglages serveur illisibles, valeurs par défaut : {}", e.toString());
         }
         courant.distanceVaisseaux = Math.clamp(courant.distanceVaisseaux, 0, MAX);
-        courant.distanceJoueurs = Math.clamp(courant.distanceJoueurs, 0, MAX);
         courant.vaisseauxParJoueur = Math.clamp(courant.vaisseauxParJoueur, 1, 256);
         courant.kiloOctetsParSeconde = Math.clamp(courant.kiloOctetsParSeconde, 8, 4096);
         courant.lointainSeuilMs = Math.clamp(courant.lointainSeuilMs, 5, 50);

@@ -13,10 +13,6 @@ public final class ReglagesClient {
     private static ReglagesClient courant = new ReglagesClient();
 
     public int distanceVaisseaux = 4000;
-    public int distanceJoueurs = 1500;
-    public boolean pseudos = true;
-    /** Point lumineux quand un joueur est trop petit à l'écran. */
-    public boolean reperes = true;
     /** 0 = rapide, 1 = normal, 2 = fin. */
     public int qualite = 1;
 

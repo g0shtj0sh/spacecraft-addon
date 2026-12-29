@@ -2,7 +2,6 @@ package fr.scaddons.horizon.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.spacecraft.client.space.ghost.ClientGhosts;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
@@ -26,26 +25,21 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Util;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
-import org.joml.Vector3dc;
 
 /**
  * Client : ce que le serveur dit exister au loin, et son dessin.
@@ -54,7 +48,6 @@ import org.joml.Vector3dc;
  */
 public final class Lointains {
     private static final Int2ObjectLinkedOpenHashMap<Navire> NAVIRES = new Int2ObjectLinkedOpenHashMap<>();
-    private static final Int2ObjectLinkedOpenHashMap<Personnage> PERSONNAGES = new Int2ObjectLinkedOpenHashMap<>();
     private static final Object2LongOpenHashMap<UUID> VRAIS = new Object2LongOpenHashMap<>();
     private static final Identifier BLANC = Identifier.fromNamespaceAndPath(Horizon.ID, "block/blanc");
     private static final int FACES_MAX = 60_000;
@@ -64,7 +57,6 @@ public final class Lointains {
     private static double decalage = Double.NaN;
     private static Set<UUID> fantomes = Set.of();
     private static List<Dessin> dessins = List.of();
-    private static List<Homme> hommes = List.of();
     private static Object modeles;
     // mesures
     static int facesDernieres, naviresDerniers, cachesDerniers;
@@ -96,24 +88,14 @@ public final class Lointains {
         }
     }
 
-    private static final class Personnage {
-        final Suivi suivi = new Suivi();
-        String pseudo = "";
-        float cap;
-    }
-
     private record Dessin(Maillage.Niveau niveau, Matrix3f rotation, float x, float y, float z, float echelle, float[] cam, float[] ombres,
                           float bx, float by, float bz, float demiX, float demiY, float demiZ, Quaternionf q) {}
-
-    private record Homme(float x, float y, float z, float echelle, float cap, float pixels, String pseudo, float loin) {}
 
     // ---- réception ----
 
     static void vider() {
         NAVIRES.clear();
-        PERSONNAGES.clear();
         dessins = List.of();
-        hommes = List.of();
         decalage = Double.NaN;
     }
 
@@ -143,20 +125,11 @@ public final class Lointains {
             n.cz = q.cz();
             n.place = true;
         }
-        for (Paquets.Silhouette s : p.joueurs()) {
-            Personnage h = PERSONNAGES.get(s.entite());
-            boolean neuf = h == null;
-            if (neuf) PERSONNAGES.put(s.entite(), h = new Personnage());
-            h.suivi.recevoir(p.tick(), s.x(), s.y(), s.z(), new Quaternionf(), s.vx(), s.vy(), s.vz(), 0, 0, 0, maintenant, neuf);
-            h.pseudo = s.pseudo();
-            h.cap = s.cap();
-        }
     }
 
     static void retrait(Paquets.Retrait p) {
         if (p.tout()) vider();
         for (int n : p.vaisseaux()) NAVIRES.remove(n);
-        for (int n : p.joueurs()) PERSONNAGES.remove(n);
     }
 
     public static void vraiDessine(UUID id) {
@@ -167,7 +140,7 @@ public final class Lointains {
         ticks++;
         ClientLevel level = mc.level;
         if (level == null) {
-            if (!NAVIRES.isEmpty() || !PERSONNAGES.isEmpty()) vider();
+            if (!NAVIRES.isEmpty()) vider();
             return;
         }
         // textures ou modèles rechargés : couleurs à refaire
@@ -187,7 +160,6 @@ public final class Lointains {
                 n.enCours = null;
             }
         }
-        PERSONNAGES.values().forEach(h -> h.suivi.tick());
         if (SpaceSliceLevels.indexOf(level).isPresent()) {
             Set<UUID> f = new HashSet<>();
             for (ClientGhosts.ShipView v : ClientGhosts.shipViews()) f.add(v.id());
@@ -205,9 +177,8 @@ public final class Lointains {
         ClientLevel level = ctx.level();
         ReglagesClient r = ReglagesClient.get();
         Minecraft mc = Minecraft.getInstance();
-        if (level == null || NAVIRES.isEmpty() && PERSONNAGES.isEmpty()) {
+        if (level == null || NAVIRES.isEmpty()) {
             dessins = List.of();
-            hommes = List.of();
             return;
         }
         float partiel = ctx.deltaTracker().getGameTimeDeltaPartialTick(level.tickRateManager().runsNormally());
@@ -285,20 +256,6 @@ public final class Lointains {
                 (float) (mx * k), (float) (my * k), (float) (mz * k), (float) (n.forme.tailleX() / 2.0 * k), (float) (n.forme.tailleY() / 2.0 * k), (float) (n.forme.tailleZ() / 2.0 * k), q));
         }
         dessins = List.copyOf(liste);
-        List<Homme> gens = new ArrayList<>();
-        Quaternionf rien = new Quaternionf();
-        if (r.distanceJoueurs > 0) for (var e : PERSONNAGES.int2ObjectEntrySet()) {
-            if (level.getEntity(e.getIntKey()) instanceof Player) continue;
-            Personnage h = e.getValue();
-            h.suivi.lire(maintenant, partiel, p, rien);
-            double y = tranche.isPresent() ? SpaceSlices.toLocalY(tranche.getAsInt(), p.y) : p.y;
-            double mx = p.x - cam.x, my = y - cam.y, mz = p.z - cam.z;
-            double d = Math.sqrt(mx * mx + my * my + mz * mz);
-            if (d > r.distanceJoueurs + 32 || d < 1) continue;
-            double k = Math.min(1, limite / Math.max(1, Math.max(Math.sqrt(mx * mx + mz * mz), Math.abs(my))));
-            gens.add(new Homme((float) (mx * k), (float) (my * k), (float) (mz * k), (float) k, h.cap, (float) (1.8 * focale / d), r.pseudos ? h.pseudo : "", (float) (d * k / focale)));
-        }
-        hommes = List.copyOf(gens);
         facesDernieres = faces;
         naviresDerniers = liste.size();
         cachesDerniers = caches;
@@ -317,31 +274,15 @@ public final class Lointains {
 
     static void dessiner(LevelRenderContext ctx) {
         List<Dessin> navires = dessins;
-        List<Homme> gens = hommes;
-        if (navires.isEmpty() && gens.isEmpty()) return;
+        if (navires.isEmpty()) return;
         TextureAtlasSprite blanc = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(BLANC);
         float u = (blanc.getU0() + blanc.getU1()) / 2, v = (blanc.getV0() + blanc.getV1()) / 2;
         PoseStack pile = ctx.poseStack();
         ctx.submitNodeCollector().submitCustomGeometry(pile, RenderTypes.solidMovingBlock(), (pose, tampon) -> {
             long debut = System.nanoTime();
             for (Dessin d : navires) emettre(d, tampon, u, v);
-            boolean reperes = ReglagesClient.get().reperes;
-            Quaternionf face = ctx.levelState().cameraRenderState.orientation;
-            for (Homme h : gens) silhouette(h, tampon, u, v, reperes, face);
             nanosEmission += System.nanoTime() - debut;
         });
-        Font police = Minecraft.getInstance().font;
-        for (Homme h : gens) {
-            if (h.pseudo.isEmpty()) continue;
-            pile.pushPose();
-            pile.translate(h.x, h.y + Math.max(2.2F * h.echelle, 0) + 8 * h.loin, h.z);
-            pile.mulPose(ctx.levelState().cameraRenderState.orientation);
-            float e = h.loin * Minecraft.getInstance().getWindow().getGuiScale();
-            pile.scale(e, -e, e);
-            var texte = Component.literal(h.pseudo).getVisualOrderText();
-            ctx.submitNodeCollector().submitText(pile, -police.width(texte) / 2F, -9, texte, false, Font.DisplayMode.NORMAL, LightCoordsUtil.FULL_BRIGHT, 0xFFFFFFFF, 0x50000000, 0);
-            pile.popPose();
-        }
     }
 
     private static void emettre(Dessin d, VertexConsumer b, float u, float v) {
@@ -364,70 +305,18 @@ public final class Lointains {
         }
     }
 
-    // x, y, z (min puis max) en blocs, couleur
-    private static final float[][] CORPS = {
-        {-0.25F, 0, -0.125F, 0.25F, 0.75F, 0.125F}, {-0.25F, 0.75F, -0.125F, 0.25F, 1.4F, 0.125F},
-        {-0.45F, 0.75F, -0.1F, -0.25F, 1.4F, 0.1F}, {0.25F, 0.75F, -0.1F, 0.45F, 1.4F, 0.1F}, {-0.22F, 1.4F, -0.22F, 0.22F, 1.82F, 0.22F}};
-    private static final int[] TEINTES = {0xFF9AA3AD, 0xFFD8DEE4, 0xFFB9C1C9, 0xFFB9C1C9, 0xFF2E3A46};
-    private static final int REPERE = 0xFFFFB000;
-
-    private static void silhouette(Homme h, VertexConsumer b, float u, float v, boolean reperes, Quaternionf face) {
-        if (reperes && h.pixels < 9) {
-            // trop petit pour être vu : un point de 4 pixels, toujours clair
-            float t = 2 * h.loin;
-            org.joml.Vector3f[] coins = {new org.joml.Vector3f(-t, -t, 0), new org.joml.Vector3f(t, -t, 0), new org.joml.Vector3f(t, t, 0), new org.joml.Vector3f(-t, t, 0)};
-            for (org.joml.Vector3f c : coins) {
-                face.transform(c);
-                b.addVertex(h.x + c.x, h.y + 0.9F * h.echelle + c.y, h.z + c.z, REPERE, u, v, OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_BRIGHT, 0, 1, 0);
-            }
-            return;
-        }
-        Matrix3f r = new Matrix3f().rotation(Axis.YP.rotationDegrees(-h.cap));
-        for (int i = 0; i < CORPS.length; i++) {
-            float[] c = CORPS[i];
-            for (int axe = 0; axe < 3; axe++) for (int cote = 0; cote < 2; cote++) {
-                int a1 = (axe + 1) % 3, a2 = (axe + 2) % 3;
-                float[][] pts = new float[4][3];
-                for (int s = 0; s < 4; s++) {
-                    pts[s][axe] = c[axe + 3 * cote];
-                    boolean x1 = s == 1 || s == 2, x2 = s >= 2;
-                    if (cote == 0) {
-                        boolean t = x1;
-                        x1 = x2;
-                        x2 = t;
-                    }
-                    pts[s][a1] = c[a1 + (x1 ? 3 : 0)];
-                    pts[s][a2] = c[a2 + (x2 ? 3 : 0)];
-                }
-                float ombre = axe == 1 ? cote == 1 ? 1 : 0.5F : axe == 0 ? 0.65F : 0.8F;
-                int couleur = ARGB.scaleRGB(TEINTES[i], ombre);
-                org.joml.Vector3f n = new org.joml.Vector3f().setComponent(axe, cote == 1 ? 1 : -1);
-                r.transform(n);
-                for (float[] q : pts) {
-                    org.joml.Vector3f w = new org.joml.Vector3f(q[0], q[1], q[2]).mul(h.echelle);
-                    r.transform(w);
-                    b.addVertex(h.x + w.x, h.y + w.y, h.z + w.z, couleur, u, v, OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_SKY, n.x, n.y, n.z);
-                }
-            }
-        }
-    }
-
     static void boites(Boites.Sortie s) {
         for (Dessin d : dessins) s.ajouter(d.bx, d.by, d.bz, d.demiX, d.demiY, d.demiZ, d.q);
     }
 
-    static boolean joueursDessines() {
-        return !hommes.isEmpty();
-    }
-
     /** Des images lointaines sont à l'écran. */
     static boolean enDessine() {
-        return !dessins.isEmpty() || !hommes.isEmpty();
+        return !dessins.isEmpty();
     }
 
     public static String etat() {
-        String s = String.format(java.util.Locale.ROOT, "Horizon client : %d vaisseaux connus, %d dessinés, %d cachés par le relief, %d joueurs, %d faces, %.3f + %.3f ms par image, %d images hors chunks",
-            NAVIRES.size(), naviresDerniers, cachesDerniers, hommes.size(), facesDernieres,
+        String s = String.format(java.util.Locale.ROOT, "Horizon client : %d vaisseaux connus, %d dessinés, %d cachés par le relief, %d faces, %.3f + %.3f ms par image, %d images hors chunks",
+            NAVIRES.size(), naviresDerniers, cachesDerniers, facesDernieres,
             images == 0 ? 0 : nanosExtraction / 1e6 / images, images == 0 ? 0 : nanosEmission / 1e6 / images, HorsChunks.gardees);
         nanosExtraction = nanosEmission = images = 0;
         HorsChunks.gardees = 0;

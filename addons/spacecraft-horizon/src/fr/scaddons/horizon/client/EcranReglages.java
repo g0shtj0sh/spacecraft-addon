@@ -18,17 +18,10 @@ final class EcranReglages extends Screen {
     @Override
     protected void init() {
         ReglagesClient r = ReglagesClient.get();
-        int x = width / 2 - 110, y = height / 2 - 66;
+        int x = width / 2 - 110, y = height / 2 - 30;
         addRenderableWidget(new Distance(x, y, "vaisseaux", r.distanceVaisseaux, v -> r.distanceVaisseaux = v));
-        addRenderableWidget(new Distance(x, y + 24, "joueurs", r.distanceJoueurs, v -> r.distanceJoueurs = v));
-        bouton(x, y + 48, () -> ouiNon("pseudos", r.pseudos), () -> r.pseudos = !r.pseudos);
-        bouton(x, y + 72, () -> ouiNon("reperes", r.reperes), () -> r.reperes = !r.reperes);
-        bouton(x, y + 96, () -> Component.translatable(K + "qualite", Component.translatable(K + "qualite." + r.qualite)), () -> r.qualite = (r.qualite + 1) % 3);
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(x, y + 126, 220, 20).build());
-    }
-
-    private static Component ouiNon(String cle, boolean v) {
-        return Component.translatable(K + cle, Component.translatable(v ? "options.on" : "options.off"));
+        bouton(x, y + 24, () -> Component.translatable(K + "qualite", Component.translatable(K + "qualite." + r.qualite)), () -> r.qualite = (r.qualite + 1) % 3);
+        addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(x, y + 54, 220, 20).build());
     }
 
     private void bouton(int x, int y, java.util.function.Supplier<Component> texte, Runnable action) {
@@ -41,7 +34,7 @@ final class EcranReglages extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int sx, int sy, float partiel) {
         super.extractRenderState(g, sx, sy, partiel);
-        g.centeredText(font, title, width / 2, height / 2 - 90, 0xFFFFFFFF);
+        g.centeredText(font, title, width / 2, height / 2 - 54, 0xFFFFFFFF);
     }
 
     @Override

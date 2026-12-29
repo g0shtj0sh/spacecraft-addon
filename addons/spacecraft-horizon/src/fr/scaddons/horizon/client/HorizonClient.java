@@ -56,6 +56,6 @@ public final class HorizonClient implements ClientModInitializer {
     /** Dit au serveur ce qu'on veut voir ; sans l'addon en face, rien ne part. */
     static void souhaiter() {
         if (ClientPlayNetworking.canSend(Paquets.Souhait.TYPE))
-            ClientPlayNetworking.send(new Paquets.Souhait(ReglagesClient.get().distanceVaisseaux, ReglagesClient.get().distanceJoueurs));
+            ClientPlayNetworking.send(new Paquets.Souhait(ReglagesClient.get().distanceVaisseaux));
     }
 }

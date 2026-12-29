@@ -46,7 +46,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
 
@@ -99,11 +98,10 @@ public final class ServiceHorizon {
 
     private static final class Observateur {
         String monde;
-        int vaisseaux, joueurs;
+        int vaisseaux;
         final Int2IntOpenHashMap versions = new Int2IntOpenHashMap();
         final Int2LongOpenHashMap poses = new Int2LongOpenHashMap();
         final IntOpenHashSet visibles = new IntOpenHashSet();
-        final IntOpenHashSet silhouettes = new IntOpenHashSet();
         double credit = 256 << 10;
     }
 
@@ -111,7 +109,6 @@ public final class ServiceHorizon {
         ServerPlayNetworking.registerGlobalReceiver(Paquets.Souhait.TYPE, (p, ctx) -> {
             Observateur o = OBSERVATEURS.computeIfAbsent(ctx.player().getUUID(), k -> new Observateur());
             o.vaisseaux = Math.clamp(p.vaisseaux(), 0, ReglagesServeur.MAX);
-            o.joueurs = Math.clamp(p.joueurs(), 0, ReglagesServeur.MAX);
         });
         ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> OBSERVATEURS.remove(h.player.getUUID()));
         ServerLifecycleEvents.SERVER_STARTED.register(ServiceHorizon::charger);
@@ -128,9 +125,9 @@ public final class ServiceHorizon {
         ReglagesServeur r = ReglagesServeur.get();
         long endormis = FICHES.values().stream().filter(f -> f.endormi).count();
         int cases = FICHES.values().stream().mapToInt(f -> f.forme == null ? 0 : f.forme.cases().length).sum();
-        String s = String.format(java.util.Locale.ROOT, "Horizon : vaisseaux %d blocs, joueurs %d blocs, pseudos %s, endormis %s | %d fiches (%d endormies, %d cases de coque), %d observateurs | "
+        String s = String.format(java.util.Locale.ROOT, "Horizon : vaisseaux %d blocs, endormis %s | %d fiches (%d endormies, %d cases de coque), %d observateurs | "
                 + "%.3f ms par passage (max %.2f), formes %d Kio, poses %d (%d Kio)",
-            r.distanceVaisseaux, r.distanceJoueurs, r.pseudos ? "oui" : "non", r.vaisseauxEndormis ? "oui" : "non", FICHES.size(), endormis, cases, OBSERVATEURS.size(),
+            r.distanceVaisseaux, r.vaisseauxEndormis ? "oui" : "non", FICHES.size(), endormis, cases, OBSERVATEURS.size(),
             passages == 0 ? 0 : nanos / 1e6 / passages, nanosMax / 1e6, octetsFormes >> 10, posesEnvoyees, octetsPoses >> 10);
         nanos = passages = nanosMax = octetsFormes = octetsPoses = posesEnvoyees = 0;
         return s;
@@ -152,11 +149,9 @@ public final class ServiceHorizon {
         if (tick % PERIODE != 0) return;
         long debut = System.nanoTime();
         if (r.distanceVaisseaux > 0) recenser(server);
-        Map<String, List<ServerPlayer>> parMonde = new HashMap<>();
-        for (ServerPlayer p : server.getPlayerList().getPlayers()) parMonde.computeIfAbsent(monde(p.level()), k -> new ArrayList<>()).add(p);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Observateur o = OBSERVATEURS.get(p.getUUID());
-            if (o != null && ServerPlayNetworking.canSend(p, Paquets.Mouvements.TYPE)) servir(p, o, r, parMonde);
+            if (o != null && ServerPlayNetworking.canSend(p, Paquets.Mouvements.TYPE)) servir(p, o, r);
         }
         long duree = System.nanoTime() - debut;
         nanos += duree;
@@ -272,15 +267,14 @@ public final class ServiceHorizon {
         return d < 500 ? 2 : d < 1000 ? 4 : d < 2000 ? 8 : 12;
     }
 
-    private static void servir(ServerPlayer p, Observateur o, ReglagesServeur r, Map<String, List<ServerPlayer>> parMonde) {
+    private static void servir(ServerPlayer p, Observateur o, ReglagesServeur r) {
         String monde = monde(p.level());
         if (!monde.equals(o.monde)) {
-            ServerPlayNetworking.send(p, new Paquets.Retrait(true, new int[0], new int[0]));
+            ServerPlayNetworking.send(p, new Paquets.Retrait(true, new int[0]));
             o.monde = monde;
             o.versions.clear();
             o.poses.clear();
             o.visibles.clear();
-            o.silhouettes.clear();
         }
         double px = p.getX(), py = hauteur(p.level(), p.getY()), pz = p.getZ();
         double budget = r.kiloOctetsParSeconde * 1024.0;
@@ -329,43 +323,12 @@ public final class ServiceHorizon {
             o.versions.remove(n);
             o.poses.remove(n);
         }
-        List<Paquets.Silhouette> silhouettes = new ArrayList<>();
-        IntOpenHashSet joueurs = new IntOpenHashSet();
-        IntArrayList joueursPartis = new IntArrayList();
-        int porteeJ = Math.min(r.distanceJoueurs, o.joueurs);
-        if (porteeJ > 0) for (ServerPlayer autre : parMonde.getOrDefault(monde, List.of())) {
-            if (autre == p || !montrable(autre, p)) continue;
-            double ax = autre.getX(), ay = hauteur(autre.level(), autre.getY()), az = autre.getZ();
-            double d = Math.sqrt((ax - px) * (ax - px) + (ay - py) * (ay - py) + (az - pz) * (az - pz));
-            if (d > porteeJ || d < 48) continue;
-            joueurs.add(autre.getId());
-            if (o.silhouettes.contains(autre.getId()) && tick % periode(d) != 0) continue;
-            Vec3 v = autre.getKnownMovement().scale(20);
-            silhouettes.add(new Paquets.Silhouette(autre.getId(), ax, ay, az, autre.getYRot() % 360F, (float) v.x, (float) v.y, (float) v.z,
-                r.pseudos ? autre.getScoreboardName() : ""));
-        }
-        for (IntIterator it = o.silhouettes.iterator(); it.hasNext(); ) {
-            int n = it.nextInt();
-            if (!joueurs.contains(n)) {
-                it.remove();
-                joueursPartis.add(n);
-            }
-        }
-        o.silhouettes.addAll(joueurs);
-        if (!partis.isEmpty() || !joueursPartis.isEmpty())
-            ServerPlayNetworking.send(p, new Paquets.Retrait(false, partis.toIntArray(), joueursPartis.toIntArray()));
-        if (!poses.isEmpty() || !silhouettes.isEmpty()) {
-            ServerPlayNetworking.send(p, new Paquets.Mouvements(tick, poses, silhouettes));
-            posesEnvoyees += poses.size() + silhouettes.size();
+        if (!partis.isEmpty()) ServerPlayNetworking.send(p, new Paquets.Retrait(false, partis.toIntArray()));
+        if (!poses.isEmpty()) {
+            ServerPlayNetworking.send(p, new Paquets.Mouvements(tick, poses));
+            posesEnvoyees += poses.size();
             for (Paquets.Pose q : poses) octetsPoses += q.vx() != 0 || q.vy() != 0 || q.vz() != 0 ? 70 : 46;
-            octetsPoses += silhouettes.size() * 42L;
         }
-    }
-
-    /** Jamais au loin : mort, spectateur, invisible, accroupi, à bord d'un véhicule ou d'un vaisseau, ou caché par un autre mod. */
-    private static boolean montrable(ServerPlayer autre, ServerPlayer pour) {
-        return autre.isAlive() && !autre.isSpectator() && !autre.isInvisible() && !autre.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY) && !autre.isCrouching() && !autre.isShiftKeyDown() && !autre.isPassenger()
-            && autre.broadcastToPlayer(pour);
     }
 
     // ---- fiches endormies gardées entre deux démarrages ----
