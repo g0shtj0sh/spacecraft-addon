@@ -19,7 +19,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 | [SpaceCraft Painter](addons/spacecraft-painter) | client + serveur | pistolet de peinture (couleur libre, 16 matériaux, textures connectées) pour l'armure et les vitres |
 | [Creatif SpaceCraft](addons/creatif-spacecraft) | client + serveur | Blueprint créatif, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis |
 | [Robot Printer](addons/robot-printer) | client + serveur | une station et ses robots construisent un plan bloc par bloc, puis assemblent le vaisseau |
-| [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux et joueurs visibles de très loin ; ton vaisseau reste affiché en vol rapide |
+| [SpaceCraft Horizon](addons/spacecraft-horizon) | client + serveur | vaisseaux visibles de très loin ; ton vaisseau reste affiché en vol rapide |
 | [SpaceCraft Camera](addons/spacecraft-camera) | client | une 4e vue à F5, libre autour du personnage ou du vaisseau, et une touche de zoom |
 | [Josh's Utilities](addons/joshs-utilities) | client + serveur | camouflage, stockage central, aspirateur, sono avec micro, et jukebox avec enceintes |
 | [SC Resizer](addons/sc-resizer) | client + serveur | pentes, coins et escaliers réglés à la taille voulue, puis posés en une seule pièce ([fiche](https://addons-spacecraftmc.fr/bibliotheque/sc-resizer)) |
@@ -27,7 +27,7 @@ Site : **https://addons-spacecraftmc.fr** (bibliothèque, guide d'installation, 
 
 Tous demandent **Minecraft 26.2**, **Fabric Loader 0.20.1** ou plus, **Fabric API** et **SpaceCraft 0.2.0**,
 sauf SpaceCraft Custom HUD 0.4.0 et plus, Creatif SpaceCraft 0.8.0 et plus, SpaceCraft Horizon 1.0.3 et Robot Printer : **SpaceCraft 0.3.0**,
-et Josh's Utilities 0.2.2 et SC Resizer 0.1.2 et plus : **SpaceCraft 0.4.0**.
+et Josh's Utilities 0.2.2, SC Resizer 0.1.2 et plus et SpaceCraft Horizon 1.0.5 et plus : **SpaceCraft 0.4.0**.
 SpaceCraft Camera est faite pour la 0.3.0 et marche aussi sans SpaceCraft.
 SC Upscaler est essayé avec la 0.4.1 et ne demande pas SpaceCraft ; ne l'installe pas avec PureScale.
 Chaque addon marche seul : rien d'autre à installer.
