@@ -12,6 +12,7 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 
 | Titre | Catégorie | Auteur | Dernière version | Licence |
 |---|---|---|---|---|
+| [Arkilus \(more planete\)](arkilus-more-planete/) | Addon | MSpace94 | [1.0](arkilus-more-planete/1.0/) | MIT |
 | [Chasseur\-T \(T\-Fighter\)](chasseur-t-t-fighter/) | Blueprint | ⟡ JOSH ⟡ | [4](chasseur-t-t-fighter/4/) | CC-BY-4.0 |
 | [Medical Room \(modèle 3D\)](medical-room-modele-3d/) | Modèle 3D | ⟡ JOSH ⟡ | [1.0.0](medical-room-modele-3d/1.0.0/) | CC-BY-4.0 |
 | [Programme\_v1 – Programmation &amp; Automatisation](programme-v1-programmation-automatisation/) | Addon | ⚝Bnkiller⚝ | [0.1.8](programme-v1-programmation-automatisation/0.1.8/) | MIT |

@@ -1,0 +1,2 @@
+{ "required": true, "package": "com.arkilus.mixin", "compatibilityLevel": "JAVA_21",
+  "client": ["ArkilusSkyMixin"], "injectors": { "defaultRequire": 1 } }
