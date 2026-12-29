@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/medium_plasma",
+	"textures": {
+		"skin": "spacecraft_combat:block/medium_plasma_damaged"
+	}
+}

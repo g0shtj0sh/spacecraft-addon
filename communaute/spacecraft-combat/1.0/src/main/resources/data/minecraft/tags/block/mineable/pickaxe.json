@@ -1,0 +1,29 @@
+{
+  "values": [
+    "spacecraft_combat:heavy_machinegun",
+    "spacecraft_combat:autocannon",
+    "spacecraft_combat:heavy_cannon",
+    "spacecraft_combat:ion_cannon",
+    "spacecraft_combat:heavy_ion",
+    "spacecraft_combat:light_laser",
+    "spacecraft_combat:heavy_laser",
+    "spacecraft_combat:light_plasma",
+    "spacecraft_combat:medium_plasma",
+    "spacecraft_combat:heavy_plasma",
+    "spacecraft_combat:light_missile",
+    "spacecraft_combat:heavy_missile",
+    "spacecraft_combat:torpedo",
+    "spacecraft_combat:artillery",
+    "spacecraft_combat:railgun",
+    "spacecraft_combat:flak",
+    "spacecraft_combat:emp_cannon",
+    "spacecraft_combat:disruptor",
+    "spacecraft_combat:anti_emp_turret",
+    "spacecraft_combat:power_distributor",
+    "spacecraft_combat:load_shedding_relay",
+    "spacecraft_combat:targeting_computer_basic",
+    "spacecraft_combat:targeting_computer_advanced",
+    "spacecraft_combat:targeting_computer_military",
+    "spacecraft_combat:creative_generator"
+  ]
+}

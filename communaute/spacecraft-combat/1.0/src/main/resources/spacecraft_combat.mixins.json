@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"package": "com.spacecraftcombat.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BatteryMixin",
+		"BlockMassMixin",
+		"BlockRolesMixin",
+		"ComponentIntegrityMixin",
+		"ConstructionDefinitionsMixin",
+		"ConstructionServiceMixin",
+		"MachineMixin",
+		"OutputMixin",
+		"PowerNetworkMixin",
+		"SEBlockEntityMixin",
+		"ShieldGeneratorMixin",
+		"ShipControllerMixin",
+		"ThrusterMixin",
+		"TurretMixin",
+		"TurretTargetingMixin",
+		"WeaponMixin",
+		"WeaponSettingsMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}

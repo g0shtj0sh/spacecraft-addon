@@ -1,0 +1,8 @@
+{
+	"fabric:type": "spacecraft_combat:mesh",
+	"textures": {
+		"particle": "spacecraft_combat:block/light_missile_partial"
+	},
+	"skin": [],
+	"glow": []
+}

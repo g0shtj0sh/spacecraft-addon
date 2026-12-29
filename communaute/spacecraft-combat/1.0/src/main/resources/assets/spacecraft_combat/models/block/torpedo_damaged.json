@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/torpedo",
+	"textures": {
+		"skin": "spacecraft_combat:block/torpedo_damaged"
+	}
+}

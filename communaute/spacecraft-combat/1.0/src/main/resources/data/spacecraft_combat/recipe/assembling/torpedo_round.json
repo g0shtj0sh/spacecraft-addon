@@ -1,0 +1,29 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 16,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "count": 6,
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "count": 3,
+      "ingredient": "spacecraft:silicon_wafer"
+    },
+    {
+      "count": 14,
+      "ingredient": "spacecraft:magnesium_powder"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:platinum_ingot"
+    }
+  ],
+  "result": {
+    "id": "spacecraft_combat:torpedo_round"
+  },
+  "time": 320
+}

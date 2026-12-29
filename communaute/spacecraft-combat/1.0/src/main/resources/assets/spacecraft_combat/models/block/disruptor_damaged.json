@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/disruptor",
+	"textures": {
+		"skin": "spacecraft_combat:block/disruptor_damaged"
+	}
+}

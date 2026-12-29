@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/flak",
+	"textures": {
+		"skin": "spacecraft_combat:block/flak_damaged"
+	}
+}

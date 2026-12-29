@@ -1,0 +1,86 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = 'spacecraft-combat'
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"spacecraft_combat" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// GameTests Fabric : runGameTest (serveur dédié) et runClientGameTest (client, captures d'écran).
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "spacecraft_combat_test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Le jar publié de SpaceCraft, jamais modifié ni embarqué.
+	implementation files('libs/spacecraft-0.4.1.jar')
+
+	testImplementation platform("org.junit:junit-bom:5.13.4")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+def cleanGameTestWorld = tasks.register('cleanGameTestWorld', Delete) {
+	delete layout.buildDirectory.dir('run/gameTest/world')
+}
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+	dependsOn cleanGameTestWorld
+}
+// Filtre facultatif : -PgameTests=spacecraft_combat_test:fire_game_tests_*
+if (project.hasProperty('gameTests')) {
+	def gameTests = project.property('gameTests').toString()
+	tasks.matching { it.name == 'runGameTest' }.configureEach {
+		jvmArgs "-Dfabric-api.gametest.filter=${gameTests}"
+	}
+}
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+	jvmArgs '-Dfabric.noGui=true'
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+jar {
+	from('LICENSE') {
+		rename { "${it}_spacecraft-combat" }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

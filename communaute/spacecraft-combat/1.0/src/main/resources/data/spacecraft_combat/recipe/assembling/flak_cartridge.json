@@ -1,0 +1,19 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "minecraft:copper_ingot"
+    },
+    {
+      "ingredient": "spacecraft:magnesium_powder"
+    }
+  ],
+  "result": {
+    "id": "spacecraft_combat:flak_cartridge"
+  },
+  "time": 30
+}

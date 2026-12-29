@@ -1,0 +1,25 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 6,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "ingredient": "spacecraft:silicon_wafer"
+    },
+    {
+      "count": 4,
+      "ingredient": "spacecraft:magnesium_powder"
+    }
+  ],
+  "result": {
+    "id": "spacecraft_combat:anti_emp_cartridge",
+    "count": 4
+  },
+  "time": 120
+}

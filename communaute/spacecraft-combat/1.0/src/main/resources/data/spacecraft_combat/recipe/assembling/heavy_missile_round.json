@@ -1,0 +1,28 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 10,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "count": 4,
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:silicon_wafer"
+    },
+    {
+      "count": 8,
+      "ingredient": "spacecraft:magnesium_powder"
+    },
+    {
+      "ingredient": "spacecraft:platinum_ingot"
+    }
+  ],
+  "result": {
+    "id": "spacecraft_combat:heavy_missile_round"
+  },
+  "time": 200
+}

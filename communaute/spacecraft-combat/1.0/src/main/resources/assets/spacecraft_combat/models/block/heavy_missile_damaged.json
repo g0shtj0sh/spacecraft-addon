@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/heavy_missile",
+	"textures": {
+		"skin": "spacecraft_combat:block/heavy_missile_damaged"
+	}
+}

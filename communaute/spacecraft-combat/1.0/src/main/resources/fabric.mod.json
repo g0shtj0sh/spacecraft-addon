@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_combat",
+	"version": "${version}",
+	"name": "SpaceCraft Combat",
+	"description": "Addon de SpaceCraft : armes typées, bouclier, IEM, énergie et viseur de combat.",
+	"authors": ["Fires"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.spacecraftcombat.SpaceCraftCombat"],
+		"client": ["com.spacecraftcombat.client.SpaceCraftCombatClient"]
+	},
+	"mixins": [
+		"spacecraft_combat.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"spacecraft": "~0.4.1"
+	}
+}

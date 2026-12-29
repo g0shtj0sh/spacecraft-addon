@@ -1,0 +1,8 @@
+{
+	"fabric:type": "spacecraft_combat:mesh",
+	"textures": {
+		"particle": "spacecraft_combat:block/anti_emp_turret_partial"
+	},
+	"skin": [],
+	"glow": []
+}

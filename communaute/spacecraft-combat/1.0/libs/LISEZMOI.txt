@@ -1,0 +1,5 @@
+Place ici spacecraft-0.4.1.jar (le mod SpaceCraft, à récupérer auprès de son auteur) avant de compiler.
+Il est sous licence « tous droits réservés » : il n'est donc pas fourni avec ce code source.
+
+Put spacecraft-0.4.1.jar (the SpaceCraft mod, from its author) here before building.
+It is All Rights Reserved, so it is not included with this source code.

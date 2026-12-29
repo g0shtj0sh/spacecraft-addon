@@ -1,0 +1,899 @@
+{
+  "schemaVersion": 6,
+  "status": "SpaceCraft Combat V1.6. Réglages de conception à tester en jeu.",
+  "mount": "fixed_forward",
+  "guided": false,
+  "damageTypes": {
+    "kinetic": {
+      "label": "Cinétique",
+      "shieldMultiplier": 0.75,
+      "hullMultiplier": 1,
+      "role": "Maintenir le feu avec peu de puissance électrique."
+    },
+    "ion": {
+      "label": "Ionique",
+      "shieldMultiplier": 2,
+      "hullMultiplier": 0.25,
+      "role": "Faire tomber le bouclier pendant une passe."
+    },
+    "energy": {
+      "label": "Énergétique",
+      "shieldMultiplier": 1,
+      "hullMultiplier": 1,
+      "role": "Toucher précisément une cible qui change de trajectoire."
+    },
+    "plasma": {
+      "label": "Plasma",
+      "shieldMultiplier": 0.75,
+      "hullMultiplier": 1.75,
+      "role": "Ouvrir une brèche à courte portée."
+    },
+    "explosive": {
+      "label": "Explosif",
+      "shieldMultiplier": 0.5,
+      "hullMultiplier": 1.5,
+      "role": "Endommager un groupe de blocs voisins."
+    },
+    "piercing": {
+      "label": "Perforant",
+      "shieldMultiplier": 0.5,
+      "hullMultiplier": 1,
+      "role": "Atteindre les composants derrière une paroi légère."
+    },
+    "fragmentation": {
+      "label": "Fragmentation",
+      "shieldMultiplier": 0.25,
+      "hullMultiplier": 0.75,
+      "role": "Couvrir un cône devant le vaisseau contre les cibles agiles."
+    },
+    "emp": {
+      "label": "EMP",
+      "shieldMultiplier": 0.25,
+      "hullMultiplier": 0,
+      "role": "Mettre temporairement un module hors service."
+    },
+    "disruptor": {
+      "label": "Disruption",
+      "shieldMultiplier": 1.5,
+      "hullMultiplier": 0.1,
+      "role": "Retarder la reprise de charge du bouclier entre deux passes."
+    }
+  },
+  "weapons": [
+    {
+      "id": "gatling",
+      "label": "Gatling",
+      "damageType": "kinetic",
+      "reference": true,
+      "damagePerProjectile": 10,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 10,
+      "rangeM": 400,
+      "projectileSpeedMps": 400,
+      "hitscan": false,
+      "powerAtFullRateKw": 25,
+      "ammo": "Balles",
+      "effects": {},
+      "description": "1 balle traçante par tir. Jusqu’à 20 tirs espacés de 0,1 s, puis 1,1 s de recharge après le dernier tir. La traçante jaune aide à corriger la visée. Une caisse de 100 balles fournit cinq séries de 20. Le convoyeur peut préparer la caisse suivante pendant la pause.",
+      "timing": {
+        "seriesSize": 20,
+        "seriesReloadTicks": 22,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "ion_cannon",
+      "label": "Canon ionique",
+      "damageType": "ion",
+      "reference": true,
+      "damagePerProjectile": 25,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 4,
+      "rangeM": 500,
+      "projectileSpeedMps": 400,
+      "hitscan": false,
+      "powerAtFullRateKw": 400,
+      "ammo": null,
+      "effects": {},
+      "description": "1 impulsion ionique par tir. Jusqu’à 8 tirs espacés de 0,25 s, puis 1,25 s de recharge après le dernier tir. La sphère bleue retire jusqu’à 50 points de bouclier. Huit impacts peuvent en retirer 400. La vitesse de 400 m/s facilite la visée avec la Gatling.",
+      "timing": {
+        "seriesSize": 8,
+        "seriesReloadTicks": 25,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "light_laser",
+      "label": "Laser léger",
+      "damageType": "energy",
+      "reference": true,
+      "damagePerProjectile": 8,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 10,
+      "rangeM": 500,
+      "projectileSpeedMps": null,
+      "hitscan": true,
+      "powerAtFullRateKw": 300,
+      "ammo": null,
+      "effects": {},
+      "description": "1 impulsion laser par tir. Jusqu’à 15 tirs espacés de 0,1 s, puis 0,8 s de recharge après le dernier tir. Le trait rouge touche instantanément le premier obstacle. Les quinze impulsions ont chacune leur point d’impact. Le laser reprend à 2,2 s après une série complète.",
+      "timing": {
+        "seriesSize": 15,
+        "seriesReloadTicks": 16,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "medium_plasma",
+      "label": "Plasma moyen",
+      "damageType": "plasma",
+      "reference": true,
+      "damagePerProjectile": 90,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 1.5,
+      "rangeM": 250,
+      "projectileSpeedMps": 150,
+      "hitscan": false,
+      "powerAtFullRateKw": 900,
+      "ammo": null,
+      "effects": {},
+      "description": "1 charge comprimée par tir. Recharge en 0,667 s à pleine puissance et en 1,333 s à mi-puissance. La sphère verte retire 157,5 PV au premier bloc nu. À 200 m, elle vole environ 1,33 s. Une deuxième charge peut déjà partir avant le premier impact.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "standard_missile",
+      "label": "Missile standard",
+      "damageType": "explosive",
+      "reference": true,
+      "damagePerProjectile": 200,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 0.4,
+      "rangeM": 800,
+      "projectileSpeedMps": 200,
+      "hitscan": false,
+      "powerAtFullRateKw": 50,
+      "ammo": "Missiles",
+      "effects": {
+        "blastRadiusBlocks": 2.5,
+        "falloff": "linear"
+      },
+      "description": "1 missile standard par tir. Recharge en 2,5 s à pleine puissance et en 5 s à mi-puissance. Le souffle du missile décroît sur 2,5 blocs. L’addon espace les lancements de 2,5 s, contre 1 s pour le lance-missiles d’origine.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "railgun",
+      "label": "Railgun",
+      "damageType": "piercing",
+      "reference": true,
+      "damagePerProjectile": 300,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 0.16666666666666666,
+      "rangeM": 1200,
+      "projectileSpeedMps": 1200,
+      "hitscan": false,
+      "powerAtFullRateKw": 1200,
+      "ammo": "Obus perforants",
+      "effects": {
+        "maxBlocks": 3,
+        "carryOver": "unspentHullDamage"
+      },
+      "description": "Un obus perforant par départ. Recharge électrique de 4 s puis maintien obligatoire de 2 s. À mi-puissance, le cycle complet dure 10 s. Maintiens le tir 2 s sans interruption, même si le railgun est prêt. Relâcher avant le départ annule la préparation sans perdre l’obus. La flèche traverse jusqu’à trois blocs.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 40,
+        "minIntervalTicks": 0
+      },
+      "energyPerShotKj": 4800
+    },
+    {
+      "id": "flak",
+      "label": "Canon à fragmentation",
+      "damageType": "fragmentation",
+      "reference": true,
+      "damagePerProjectile": 18,
+      "projectilesPerShot": 8,
+      "shotsPerSecond": 1.5,
+      "rangeM": 300,
+      "projectileSpeedMps": 450,
+      "hitscan": false,
+      "powerAtFullRateKw": 75,
+      "ammo": "Cartouches à éclats",
+      "effects": {
+        "coneHalfAngleDeg": 4
+      },
+      "description": "8 éclats simultanés par tir. Recharge en 0,667 s à pleine puissance et en 1,333 s à mi-puissance. Une cartouche libère huit éclats dorés en même temps dans un cône de 4° de demi-angle. Chaque éclat suit sa trajectoire et inflige 18 dégâts bruts.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "emp_cannon",
+      "label": "Canon EMP",
+      "damageType": "emp",
+      "reference": true,
+      "damagePerProjectile": 60,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 1,
+      "rangeM": 400,
+      "projectileSpeedMps": 320,
+      "hitscan": false,
+      "powerAtFullRateKw": 750,
+      "ammo": null,
+      "effects": {
+        "empPoints": 200,
+        "empRadiusBlocks": 3,
+        "maxAffectedModules": 1,
+        "requiresShieldDown": true
+      },
+      "description": "Une impulsion violette par tir. Recharge en 1 s à pleine puissance et 2 s à mi-puissance. Vise deux fois le même module en moins de 5 s. Chaque impact sans bouclier ajoute 200 points EMP. À 400 points, le module s’arrête 3 s, puis reste immunisé 8 s. Chaque tir affecte uniquement le module le plus proche à 3 blocs ou moins de l’impact.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      },
+      "energyPerShotKj": 750
+    },
+    {
+      "id": "disruptor",
+      "label": "Disrupteur",
+      "damageType": "disruptor",
+      "reference": true,
+      "damagePerProjectile": 40,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 2,
+      "rangeM": 450,
+      "projectileSpeedMps": 600,
+      "hitscan": false,
+      "powerAtFullRateKw": 500,
+      "ammo": null,
+      "effects": {
+        "shieldRechargeDelayRule": "disruption"
+      },
+      "description": "Un anneau par tir. Recharge en 0,5 s à pleine puissance ou 1 s à mi-puissance. L’anneau cyan retire jusqu’à 60 points au champ ou 4 PV au bloc nu. Il retarde la reprise de charge à 6 s au lieu de 4 s. Une seule application par cible toutes les 12 s.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "heavy_machinegun",
+      "label": "Mitrailleuse lourde",
+      "damageType": "kinetic",
+      "reference": false,
+      "damagePerProjectile": 20,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 6,
+      "rangeM": 450,
+      "projectileSpeedMps": 450,
+      "hitscan": false,
+      "powerAtFullRateKw": 40,
+      "ammo": "Balles lourdes",
+      "effects": {},
+      "description": "1 balle renforcée par tir. Jusqu’à 10 tirs espacés de 0,167 s, puis 1 s de recharge après le dernier tir. La balle orange renforcée vise les modules exposés. Après dix coups, passe au canon automatique pendant que la mitrailleuse se recharge.",
+      "timing": {
+        "seriesSize": 10,
+        "seriesReloadTicks": 20,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "autocannon",
+      "label": "Canon automatique",
+      "damageType": "kinetic",
+      "reference": false,
+      "damagePerProjectile": 40,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 3,
+      "rangeM": 600,
+      "projectileSpeedMps": 500,
+      "hitscan": false,
+      "powerAtFullRateKw": 60,
+      "ammo": "Obus",
+      "effects": {},
+      "description": "1 obus cinétique par tir. Jusqu’à 7 tirs espacés de 0,333 s, puis 1 s de recharge après le dernier tir. L’obus cinétique à traînée orange frappe le premier bloc rencontré. Le septième obus part à 2 s. Le prochain peut partir à 3 s.",
+      "timing": {
+        "seriesSize": 7,
+        "seriesReloadTicks": 20,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "heavy_cannon",
+      "label": "Canon lourd",
+      "damageType": "kinetic",
+      "reference": false,
+      "damagePerProjectile": 100,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 1.5,
+      "rangeM": 700,
+      "projectileSpeedMps": 550,
+      "hitscan": false,
+      "powerAtFullRateKw": 100,
+      "ammo": "Obus lourds",
+      "effects": {},
+      "description": "1 obus lourd par tir. Recharge en 0,667 s à pleine puissance et en 1,333 s à mi-puissance. Un obus rouge orangé retire 100 PV sur une coque nue. Deux coups au même endroit suffisent pour ouvrir une plaque légère de 200 PV.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "heavy_ion",
+      "label": "Canon ionique lourd",
+      "damageType": "ion",
+      "reference": false,
+      "damagePerProjectile": 80,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 1.5,
+      "rangeM": 650,
+      "projectileSpeedMps": 350,
+      "hitscan": false,
+      "powerAtFullRateKw": 800,
+      "ammo": null,
+      "effects": {},
+      "description": "1 impulsion concentrée par tir. Recharge en 0,667 s à pleine puissance et en 1,333 s à mi-puissance. La sphère bleu électrique coûte jusqu’à 160 points au bouclier adverse. Deux canons synchronisés délivrent deux impulsions simultanées.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "heavy_laser",
+      "label": "Laser lourd",
+      "damageType": "energy",
+      "reference": false,
+      "damagePerProjectile": 40,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 2.5,
+      "rangeM": 750,
+      "projectileSpeedMps": null,
+      "hitscan": true,
+      "powerAtFullRateKw": 700,
+      "ammo": null,
+      "effects": {},
+      "description": "1 impulsion concentrée par tir. Recharge en 0,4 s à pleine puissance et en 0,8 s à mi-puissance. Un rayon rouge à cœur blanc atteint instantanément le bloc visé. Il reste 0,4 s à attendre avant le départ suivant à pleine puissance.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "light_plasma",
+      "label": "Plasma léger",
+      "damageType": "plasma",
+      "reference": false,
+      "damagePerProjectile": 40,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 3,
+      "rangeM": 200,
+      "projectileSpeedMps": 180,
+      "hitscan": false,
+      "powerAtFullRateKw": 500,
+      "ammo": null,
+      "effects": {},
+      "description": "1 boule de plasma par tir. Jusqu’à 4 tirs espacés de 0,333 s, puis 1 s de recharge après le dernier tir. Chaque boule vert clair enlève 70 PV au premier bloc nu. Trois impacts ouvrent une plaque de 200 PV. Le quatrième peut atteindre un module derrière elle.",
+      "timing": {
+        "seriesSize": 4,
+        "seriesReloadTicks": 20,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "heavy_plasma",
+      "label": "Plasma lourd",
+      "damageType": "plasma",
+      "reference": false,
+      "damagePerProjectile": 180,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 0.8,
+      "rangeM": 300,
+      "projectileSpeedMps": 120,
+      "hitscan": false,
+      "powerAtFullRateKw": 1500,
+      "ammo": null,
+      "effects": {},
+      "description": "1 charge lourde par tir. Recharge en 1,25 s à pleine puissance et en 2,5 s à mi-puissance. Le projectile vert à cœur blanc retire 315 PV au premier bloc nu. À portée maximale, la cible a 2,5 s pour esquiver. Trois impacts détruisent une plaque lourde de 660 PV.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "light_missile",
+      "label": "Missile léger",
+      "damageType": "explosive",
+      "reference": false,
+      "damagePerProjectile": 100,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 0.8,
+      "rangeM": 600,
+      "projectileSpeedMps": 240,
+      "hitscan": false,
+      "powerAtFullRateKw": 40,
+      "ammo": "Missile léger",
+      "effects": {
+        "blastRadiusBlocks": 1.5,
+        "falloff": "linear"
+      },
+      "description": "1 missile léger par tir. Jusqu’à 2 tirs espacés de 1,25 s, puis 2 s de recharge après le dernier tir. Chaque roquette vole droit et son souffle porte sur 1,5 bloc. La première part à 0 s, la deuxième à 1,25 s. La paire suivante peut commencer à 3,25 s.",
+      "timing": {
+        "seriesSize": 2,
+        "seriesReloadTicks": 40,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "heavy_missile",
+      "label": "Missile lourd",
+      "damageType": "explosive",
+      "reference": false,
+      "damagePerProjectile": 400,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 0.2,
+      "rangeM": 900,
+      "projectileSpeedMps": 165,
+      "hitscan": false,
+      "powerAtFullRateKw": 80,
+      "ammo": "Missile lourd",
+      "effects": {
+        "blastRadiusBlocks": 3.5,
+        "falloff": "linear"
+      },
+      "description": "1 missile lourd par tir. Recharge en 5 s à pleine puissance et en 10 s à mi-puissance. Un missile à propulsion orange vif. Son explosion atteint plusieurs blocs sur un rayon de 3,5 blocs. Le lanceur engage le missile suivant pendant le cycle.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "torpedo",
+      "label": "Torpille lourde",
+      "damageType": "explosive",
+      "reference": false,
+      "damagePerProjectile": 800,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 0.1,
+      "rangeM": 1000,
+      "projectileSpeedMps": 100,
+      "hitscan": false,
+      "powerAtFullRateKw": 100,
+      "ammo": "Torpille lourde",
+      "effects": {
+        "blastRadiusBlocks": 4,
+        "falloff": "linear"
+      },
+      "description": "1 torpille lourde par tir. Recharge en 10 s à pleine puissance et en 20 s à mi-puissance. Une torpille à traînée rouge orangé. Son souffle porte sur 4 blocs. À 1 000 m, elle met 10 s à atteindre une cible immobile par rapport au tireur.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    },
+    {
+      "id": "artillery",
+      "label": "Artillerie explosive",
+      "damageType": "explosive",
+      "reference": false,
+      "damagePerProjectile": 150,
+      "projectilesPerShot": 1,
+      "shotsPerSecond": 0.5,
+      "rangeM": 700,
+      "projectileSpeedMps": 250,
+      "hitscan": false,
+      "powerAtFullRateKw": 80,
+      "ammo": "Artillerie explosive",
+      "effects": {
+        "blastRadiusBlocks": 2,
+        "falloff": "linear"
+      },
+      "description": "1 obus explosif par tir. Recharge en 2 s à pleine puissance et en 4 s à mi-puissance. Un obus à traînée orange explose au contact dans un rayon de 2 blocs. Il faut un nouvel obus pour chaque tir.",
+      "timing": {
+        "seriesSize": 0,
+        "seriesReloadTicks": 0,
+        "holdTicks": 0,
+        "minIntervalTicks": 0
+      }
+    }
+  ],
+  "mechanics": {
+    "shieldMode": "spacecraft_native_typed_once",
+    "hullMode": "individual_blocks",
+    "moduleOfflineAtIntegrityFraction": 0.1,
+    "emp": {
+      "thresholdPoints": 400,
+      "disableSeconds": 3,
+      "immunityAfterRecoverySeconds": 8,
+      "resetIfNoHitSeconds": 5,
+      "allowStackDuringDisable": false,
+      "accumulationScope": "module_instance",
+      "windowEndExclusive": true,
+      "retargetOnImmunity": false,
+      "allowStackDuringImmunity": false
+    },
+    "power": "Le champ powerAtFullRateKw donne la puissance maximale de recharge. Prendre energyPerShotKj si présent, sinon diviser cette puissance par shotsPerSecond.",
+    "timing": {
+      "ticksPerSecond": 20,
+      "resetPartialSeriesAfterIdle": true,
+      "seriesReloadOverlapsEnergy": true,
+      "holdRequiresReadyWeapon": true,
+      "releaseCancelsHold": true,
+      "repeatWhileHeld": true
+    },
+    "shieldReference": {
+      "authority": "read_server_settings",
+      "points": 4000,
+      "pointsPerBlock": 10,
+      "idleKw": 20,
+      "idleWattsPerBlock": 400,
+      "chargingKw": 300,
+      "chargingWattsPerBlock": 1000,
+      "chargeSeconds": 60,
+      "hitPauseTicks": 80,
+      "breakPauseTicks": 400,
+      "riseFraction": 0.05,
+      "breakBelowFraction": 0.002
+    },
+    "avaries": {
+      "onlyCompletedModules": true,
+      "curvePercent": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          55
+        ],
+        [
+          50,
+          70
+        ],
+        [
+          60,
+          80
+        ],
+        [
+          70,
+          90
+        ],
+        [
+          80,
+          95
+        ],
+        [
+          90,
+          100
+        ],
+        [
+          100,
+          100
+        ]
+      ]
+    },
+    "emergencyReserve": {
+      "presetsPercent": [
+        0,
+        10,
+        25,
+        40
+      ],
+      "defaultPercent": 0,
+      "restartMarginPercent": 2,
+      "scope": "connected_usable_batteries",
+      "inhibit": "offensive_weapon_recharge",
+      "manualOverride": "hold_by_pilot",
+      "keepPaidShots": true
+    },
+    "trajectoryPreview": {
+      "mode": "optional",
+      "focus": "selected_groups",
+      "convergence": false,
+      "autoAim": false,
+      "rangeSource": [
+        "manual",
+        "observed"
+      ],
+      "showObstructions": true,
+      "showTimeOfFlight": true,
+      "showOutOfRange": true
+    },
+    "disruption": {
+      "hitPauseTicks": 120,
+      "cooldownTicks": 240,
+      "scope": "defending_ship",
+      "resetOnHit": false,
+      "appliesTo": "active_surviving_shield",
+      "stacks": false
+    },
+    "loadShedding": {
+      "requiresBlock": "load_shedding_relay",
+      "requiresPowerDistributor": false,
+      "scope": "same_ship_electrical_network",
+      "activation": "functional_powered_authorized_relay_only",
+      "activeControllersPerNetwork": 1,
+      "activeKw": 10,
+      "standbyKw": 0,
+      "blockSize": [
+        1,
+        1,
+        1
+      ],
+      "targetIntegrity": 350,
+      "offlineAtFraction": 0.1,
+      "empTarget": true,
+      "effectOfDamage": "slower_restoration",
+      "defaultCutOrder": [
+        "industry",
+        "secondary_weapons",
+        "primary_weapons"
+      ],
+      "protectedByDefault": [
+        "life_support",
+        "control",
+        "propulsion",
+        "shields",
+        "anti_emp"
+      ],
+      "neverShed": [
+        "life_support",
+        "control",
+        "relay",
+        "unmanaged_loads"
+      ],
+      "weaponsAction": "limit_recharge",
+      "machinesAction": "pause_without_loss",
+      "stableTicksPerRestore": 40,
+      "releaseOnFault": true,
+      "preserveManualOff": true,
+      "demo": {
+        "initialSupplyKw": 10000,
+        "reducedSupplyKw": 5000,
+        "baseControlAndLifeKw": 190,
+        "propulsionKw": 2000,
+        "shieldKw": 1300,
+        "primaryKw": 3000,
+        "secondaryKw": 1500,
+        "industryKw": 1000
+      }
+    },
+    "targeting": {
+      "models": [
+        {
+          "id": "targeting_computer_basic",
+          "label": "Basique",
+          "activeKw": 25,
+          "leadMode": "none",
+          "shieldEstimate": false
+        },
+        {
+          "id": "targeting_computer_advanced",
+          "label": "Avancé",
+          "activeKw": 100,
+          "leadMode": "selected_weapon",
+          "shieldEstimate": false
+        },
+        {
+          "id": "targeting_computer_military",
+          "label": "Militaire",
+          "activeKw": 250,
+          "leadMode": "groups_by_ballistics",
+          "shieldEstimate": true
+        }
+      ],
+      "scope": "same_ship_control_network",
+      "activeComputersPerNetwork": 1,
+      "requiresPowerDistributor": false,
+      "requiresLoadSheddingRelay": false,
+      "requiresFullServicePower": true,
+      "requiresCompletedBlock": true,
+      "powerCategory": "special",
+      "offlineAtFraction": 0.1,
+      "empTarget": true,
+      "baseMeasurementIntervalTicks": 2,
+      "damageScaling": "ceil_interval_divided_by_efficiency",
+      "observation": {
+        "selection": "manual_visible_grid",
+        "maxTrackedTargetsPerPilot": 1,
+        "requireServerVisibility": true,
+        "clearOnLostContact": true,
+        "persistTarget": false,
+        "allowForcedChunkLoads": false,
+        "rangeAndRelativeVelocity": true,
+        "shieldOnlyIfObservable": true,
+        "shieldRoundingStepPercent": 10,
+        "unknownShield": "hide"
+      },
+      "lead": {
+        "solver": "constant_relative_velocity",
+        "useMuzzleVelocityInheritance": true,
+        "rangeCheck": "relative_travel_after_launch",
+        "separateHoldAndFlightTime": true,
+        "hitscanLeadSeconds": 0,
+        "convergence": false,
+        "autoAim": false,
+        "autoFire": false,
+        "guidance": false,
+        "manualFireWithoutTarget": true
+      },
+      "hud": {
+        "reticle": "fixed_cross",
+        "reticleColor": "#FFFFFF",
+        "targetFrame": "open_corners",
+        "targetColor": "#36E7EC",
+        "flightTimeDecimals": 2,
+        "groupStyles": [
+          {
+            "group": 1,
+            "shape": "diamond",
+            "color": "#FFD166"
+          },
+          {
+            "group": 2,
+            "shape": "square",
+            "color": "#FF79C6"
+          }
+        ],
+        "showGroupIdentifier": true,
+        "groupStylesFollowSlots": true,
+        "separateAxesAndLead": true
+      },
+      "demo": {
+        "rangeM": 200,
+        "targetWidthM": 12,
+        "targetLateralSpeedMps": 40,
+        "shooterSpeedMps": 0,
+        "initialHeadingDegrees": 5.7,
+        "secondHeadingDegrees": 15.5,
+        "observableShieldPercent": 60,
+        "groups": [
+          {
+            "group": 1,
+            "weaponId": "ion_cannon"
+          },
+          {
+            "group": 2,
+            "weaponId": "medium_plasma"
+          }
+        ]
+      }
+    }
+  },
+  "example": {
+    "rangeM": 200,
+    "alignedTimeFraction": 0.4,
+    "hitFractionWhileAligned": 0.4,
+    "availablePowerKw": 5000,
+    "quantities": {
+      "gatling": 6,
+      "ion_cannon": 4,
+      "medium_plasma": 4,
+      "standard_missile": 2
+    }
+  },
+  "target": {
+    "spacecraft": "0.4.0",
+    "revision": "ca500c845d9ee5549226c082965e6d525bff8015",
+    "minecraft": "26.2",
+    "java": 25,
+    "loaderMin": "0.19.5"
+  },
+  "features": {
+    "cloaking": false,
+    "reveal": false,
+    "shieldProvider": "spacecraft",
+    "pointDefense": true,
+    "emergencyReserve": true,
+    "trajectoryPreview": true,
+    "automaticLoadShedding": true,
+    "alternativeAmmo": false,
+    "targetingComputers": true
+  },
+  "defense": {
+    "antiEmp": {
+      "id": "anti_emp_turret",
+      "targets": [
+        "emp_cannon"
+      ],
+      "rangeM": 160,
+      "coneFullAngleDegrees": 120,
+      "scanIntervalTicks": 1,
+      "reactionTicks": 3,
+      "interceptorSpeedMps": 960,
+      "activeIdleKw": 50,
+      "rechargeMaxKw": 1000,
+      "shotCostKj": 3000,
+      "minIntervalTicks": 60,
+      "roundsPerMagazine": 4,
+      "reloadTicks": 160,
+      "parallelReload": true,
+      "roundItem": "anti_emp_cartridge",
+      "recipeBenchmark": "standard_missile",
+      "defaultMode": "economy",
+      "modes": [
+        "off",
+        "economy",
+        "full"
+      ],
+      "maxIntegrityTarget": 350,
+      "disableAtIntegrityFraction": 0.1,
+      "canTargetShips": false,
+      "damage": 0,
+      "traverseDegreesPerSecond": 360,
+      "recipeProposal": {
+        "iron": 6,
+        "nickel": 2,
+        "silicon": 1,
+        "magnesiumPowder": 4,
+        "platinum": 1,
+        "craftSeconds": 6
+      }
+    }
+  },
+  "exampleShip": {
+    "blocks": 1000,
+    "largeReactors": 2,
+    "ionThrusters": 4,
+    "antiEmpTurrets": 2,
+    "shieldState": "charging",
+    "antiEmpMode": "economy",
+    "batteryCount": 0,
+    "advancedBatteryCount": 0,
+    "otherKw": 0,
+    "reservePercent": 0,
+    "loadSheddingRelayCount": 0
+  },
+  "experiments": {
+    "heavyCannonShield": {
+      "enabled": false,
+      "weaponId": "heavy_cannon",
+      "shieldMultiplierOverride": 0.55
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/ion_cannon",
+	"textures": {
+		"skin": "spacecraft_combat:block/ion_cannon_damaged"
+	}
+}

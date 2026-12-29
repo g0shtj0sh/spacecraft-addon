@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/anti_emp_turret",
+	"textures": {
+		"skin": "spacecraft_combat:block/anti_emp_turret_damaged"
+	}
+}

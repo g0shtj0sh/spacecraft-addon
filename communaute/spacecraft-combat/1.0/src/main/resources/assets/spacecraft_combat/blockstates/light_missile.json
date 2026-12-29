@@ -1,0 +1,1020 @@
+{
+	"variants": {
+		"build_stage=complete,orientation=down_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=complete,orientation=down_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=complete,orientation=down_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 90
+		},
+		"build_stage=complete,orientation=down_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90
+		},
+		"build_stage=complete,orientation=down_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=complete,orientation=down_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=complete,orientation=down_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=complete,orientation=down_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=complete,orientation=east_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=complete,orientation=east_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=complete,orientation=east_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=complete,orientation=east_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=complete,orientation=east_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=complete,orientation=east_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=complete,orientation=east_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"y": 90
+		},
+		"build_stage=complete,orientation=east_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 90
+		},
+		"build_stage=complete,orientation=north_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"z": 180
+		},
+		"build_stage=complete,orientation=north_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 180
+		},
+		"build_stage=complete,orientation=north_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"z": 90
+		},
+		"build_stage=complete,orientation=north_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 90
+		},
+		"build_stage=complete,orientation=north_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile"
+		},
+		"build_stage=complete,orientation=north_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell"
+		},
+		"build_stage=complete,orientation=north_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"z": 270
+		},
+		"build_stage=complete,orientation=north_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 270
+		},
+		"build_stage=complete,orientation=south_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 180
+		},
+		"build_stage=complete,orientation=south_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180
+		},
+		"build_stage=complete,orientation=south_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=complete,orientation=south_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=complete,orientation=south_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"y": 180
+		},
+		"build_stage=complete,orientation=south_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180
+		},
+		"build_stage=complete,orientation=south_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=complete,orientation=south_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=complete,orientation=up_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=complete,orientation=up_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=complete,orientation=up_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=complete,orientation=up_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=complete,orientation=up_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 270
+		},
+		"build_stage=complete,orientation=up_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270
+		},
+		"build_stage=complete,orientation=up_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=complete,orientation=up_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=complete,orientation=west_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=complete,orientation=west_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=complete,orientation=west_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=complete,orientation=west_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=complete,orientation=west_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=complete,orientation=west_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=complete,orientation=west_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile",
+			"y": 270
+		},
+		"build_stage=complete,orientation=west_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 270
+		},
+		"build_stage=damaged,orientation=down_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=damaged,orientation=down_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=damaged,orientation=down_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 90
+		},
+		"build_stage=damaged,orientation=down_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90
+		},
+		"build_stage=damaged,orientation=down_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=damaged,orientation=down_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=damaged,orientation=down_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=damaged,orientation=down_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=damaged,orientation=east_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=damaged,orientation=east_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=damaged,orientation=east_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=damaged,orientation=east_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=damaged,orientation=east_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=damaged,orientation=east_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=damaged,orientation=east_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"y": 90
+		},
+		"build_stage=damaged,orientation=east_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 90
+		},
+		"build_stage=damaged,orientation=north_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"z": 180
+		},
+		"build_stage=damaged,orientation=north_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 180
+		},
+		"build_stage=damaged,orientation=north_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"z": 90
+		},
+		"build_stage=damaged,orientation=north_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 90
+		},
+		"build_stage=damaged,orientation=north_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged"
+		},
+		"build_stage=damaged,orientation=north_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell"
+		},
+		"build_stage=damaged,orientation=north_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"z": 270
+		},
+		"build_stage=damaged,orientation=north_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 270
+		},
+		"build_stage=damaged,orientation=south_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 180
+		},
+		"build_stage=damaged,orientation=south_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180
+		},
+		"build_stage=damaged,orientation=south_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=damaged,orientation=south_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=damaged,orientation=south_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"y": 180
+		},
+		"build_stage=damaged,orientation=south_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180
+		},
+		"build_stage=damaged,orientation=south_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=damaged,orientation=south_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=damaged,orientation=up_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=damaged,orientation=up_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=damaged,orientation=up_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=damaged,orientation=up_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=damaged,orientation=up_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 270
+		},
+		"build_stage=damaged,orientation=up_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270
+		},
+		"build_stage=damaged,orientation=up_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=damaged,orientation=up_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=damaged,orientation=west_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=damaged,orientation=west_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=damaged,orientation=west_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=damaged,orientation=west_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=damaged,orientation=west_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=damaged,orientation=west_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=damaged,orientation=west_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_damaged",
+			"y": 270
+		},
+		"build_stage=damaged,orientation=west_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 270
+		},
+		"build_stage=frame,orientation=down_east,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=frame,orientation=down_east,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=frame,orientation=down_north,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 90
+		},
+		"build_stage=frame,orientation=down_north,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 90
+		},
+		"build_stage=frame,orientation=down_south,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=frame,orientation=down_south,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=frame,orientation=down_west,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=frame,orientation=down_west,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=frame,orientation=east_down,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=frame,orientation=east_down,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=frame,orientation=east_north,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=frame,orientation=east_north,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=frame,orientation=east_south,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=frame,orientation=east_south,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=frame,orientation=east_up,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"y": 90
+		},
+		"build_stage=frame,orientation=east_up,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"y": 90
+		},
+		"build_stage=frame,orientation=north_down,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"z": 180
+		},
+		"build_stage=frame,orientation=north_down,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"z": 180
+		},
+		"build_stage=frame,orientation=north_east,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"z": 90
+		},
+		"build_stage=frame,orientation=north_east,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"z": 90
+		},
+		"build_stage=frame,orientation=north_up,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61"
+		},
+		"build_stage=frame,orientation=north_up,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62"
+		},
+		"build_stage=frame,orientation=north_west,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"z": 270
+		},
+		"build_stage=frame,orientation=north_west,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"z": 270
+		},
+		"build_stage=frame,orientation=south_down,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 180
+		},
+		"build_stage=frame,orientation=south_down,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 180
+		},
+		"build_stage=frame,orientation=south_east,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=frame,orientation=south_east,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=frame,orientation=south_up,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"y": 180
+		},
+		"build_stage=frame,orientation=south_up,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"y": 180
+		},
+		"build_stage=frame,orientation=south_west,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=frame,orientation=south_west,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=frame,orientation=up_east,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=frame,orientation=up_east,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=frame,orientation=up_north,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=frame,orientation=up_north,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=frame,orientation=up_south,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 270
+		},
+		"build_stage=frame,orientation=up_south,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 270
+		},
+		"build_stage=frame,orientation=up_west,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=frame,orientation=up_west,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=frame,orientation=west_down,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=frame,orientation=west_down,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=frame,orientation=west_north,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=frame,orientation=west_north,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=frame,orientation=west_south,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=frame,orientation=west_south,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=frame,orientation=west_up,part=0": {
+			"model": "spacecraft:block/construction_frame_cage_61",
+			"y": 270
+		},
+		"build_stage=frame,orientation=west_up,part=1": {
+			"model": "spacecraft:block/construction_frame_cage_62",
+			"y": 270
+		},
+		"build_stage=partial,orientation=down_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=partial,orientation=down_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 90
+		},
+		"build_stage=partial,orientation=down_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 90
+		},
+		"build_stage=partial,orientation=down_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90
+		},
+		"build_stage=partial,orientation=down_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=partial,orientation=down_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 180
+		},
+		"build_stage=partial,orientation=down_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=partial,orientation=down_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"y": 270
+		},
+		"build_stage=partial,orientation=east_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=partial,orientation=east_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180,
+			"y": 270
+		},
+		"build_stage=partial,orientation=east_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=partial,orientation=east_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"z": 270
+		},
+		"build_stage=partial,orientation=east_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=partial,orientation=east_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"z": 90
+		},
+		"build_stage=partial,orientation=east_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"y": 90
+		},
+		"build_stage=partial,orientation=east_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 90
+		},
+		"build_stage=partial,orientation=north_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"z": 180
+		},
+		"build_stage=partial,orientation=north_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 180
+		},
+		"build_stage=partial,orientation=north_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"z": 90
+		},
+		"build_stage=partial,orientation=north_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 90
+		},
+		"build_stage=partial,orientation=north_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial"
+		},
+		"build_stage=partial,orientation=north_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell"
+		},
+		"build_stage=partial,orientation=north_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"z": 270
+		},
+		"build_stage=partial,orientation=north_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"z": 270
+		},
+		"build_stage=partial,orientation=south_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 180
+		},
+		"build_stage=partial,orientation=south_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180
+		},
+		"build_stage=partial,orientation=south_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=partial,orientation=south_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180,
+			"z": 90
+		},
+		"build_stage=partial,orientation=south_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"y": 180
+		},
+		"build_stage=partial,orientation=south_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180
+		},
+		"build_stage=partial,orientation=south_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=partial,orientation=south_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 180,
+			"z": 270
+		},
+		"build_stage=partial,orientation=up_east,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=partial,orientation=up_east,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 270
+		},
+		"build_stage=partial,orientation=up_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=partial,orientation=up_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 180
+		},
+		"build_stage=partial,orientation=up_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 270
+		},
+		"build_stage=partial,orientation=up_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270
+		},
+		"build_stage=partial,orientation=up_west,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=partial,orientation=up_west,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"y": 90
+		},
+		"build_stage=partial,orientation=west_down,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=partial,orientation=west_down,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 180,
+			"y": 90
+		},
+		"build_stage=partial,orientation=west_north,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=partial,orientation=west_north,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 90,
+			"z": 90
+		},
+		"build_stage=partial,orientation=west_south,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=partial,orientation=west_south,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"x": 270,
+			"z": 270
+		},
+		"build_stage=partial,orientation=west_up,part=0": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_partial",
+			"y": 270
+		},
+		"build_stage=partial,orientation=west_up,part=1": {
+			"fabric:type": "spacecraft_combat:mesh",
+			"model": "spacecraft_combat:block/light_missile_cell",
+			"y": 270
+		}
+	}
+}

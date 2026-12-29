@@ -1,0 +1,1242 @@
+{
+  "weapon.gatling": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/gatling_1",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/gatling_2",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/gatling_3",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.gatling"
+  },
+  "weapon.gatling.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/gatling_1_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/gatling_2_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/gatling_3_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.gatling"
+  },
+  "weapon.heavy_machinegun": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_machinegun_1",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_machinegun_2",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_machinegun_3",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_machinegun"
+  },
+  "weapon.heavy_machinegun.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_machinegun_1_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_machinegun_2_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_machinegun_3_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_machinegun"
+  },
+  "weapon.autocannon": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/autocannon_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/autocannon_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/autocannon_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.autocannon"
+  },
+  "weapon.autocannon.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/autocannon_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/autocannon_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/autocannon_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.autocannon"
+  },
+  "weapon.heavy_cannon": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_cannon_1",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_cannon_2",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_cannon_3",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_cannon"
+  },
+  "weapon.heavy_cannon.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_cannon_1_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_cannon_2_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_cannon_3_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_cannon"
+  },
+  "weapon.flak": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/flak_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/flak_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/flak_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.flak"
+  },
+  "weapon.flak.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/flak_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/flak_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/flak_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.flak"
+  },
+  "weapon.artillery": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/artillery_1",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/artillery_2",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/artillery_3",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.artillery"
+  },
+  "weapon.artillery.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/artillery_1_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/artillery_2_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/artillery_3_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.artillery"
+  },
+  "weapon.railgun": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_1",
+        "preload": true,
+        "attenuation_distance": 144
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_2",
+        "preload": true,
+        "attenuation_distance": 144
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_3",
+        "preload": true,
+        "attenuation_distance": 144
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun"
+  },
+  "weapon.railgun.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_1_muffled",
+        "preload": true,
+        "attenuation_distance": 144
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_2_muffled",
+        "preload": true,
+        "attenuation_distance": 144
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_3_muffled",
+        "preload": true,
+        "attenuation_distance": 144
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun"
+  },
+  "weapon.ion_cannon": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/ion_cannon_1",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/ion_cannon_2",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/ion_cannon_3",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.ion_cannon"
+  },
+  "weapon.ion_cannon.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/ion_cannon_1_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/ion_cannon_2_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/ion_cannon_3_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.ion_cannon"
+  },
+  "weapon.heavy_ion": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_ion_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_ion_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_ion_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_ion"
+  },
+  "weapon.heavy_ion.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_ion_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_ion_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_ion_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_ion"
+  },
+  "weapon.light_laser": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/light_laser_1",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_laser_2",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_laser_3",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.light_laser"
+  },
+  "weapon.light_laser.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/light_laser_1_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_laser_2_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_laser_3_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.light_laser"
+  },
+  "weapon.heavy_laser": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_laser_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_laser_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_laser_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_laser"
+  },
+  "weapon.heavy_laser.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_laser_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_laser_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_laser_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_laser"
+  },
+  "weapon.light_plasma": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/light_plasma_1",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_plasma_2",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_plasma_3",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.light_plasma"
+  },
+  "weapon.light_plasma.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/light_plasma_1_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_plasma_2_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_plasma_3_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.light_plasma"
+  },
+  "weapon.medium_plasma": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/medium_plasma_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/medium_plasma_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/medium_plasma_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.medium_plasma"
+  },
+  "weapon.medium_plasma.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/medium_plasma_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/medium_plasma_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/medium_plasma_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.medium_plasma"
+  },
+  "weapon.heavy_plasma": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_plasma_1",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_plasma_2",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_plasma_3",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_plasma"
+  },
+  "weapon.heavy_plasma.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_plasma_1_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_plasma_2_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_plasma_3_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_plasma"
+  },
+  "weapon.light_missile": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/light_missile_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_missile_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_missile_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.light_missile"
+  },
+  "weapon.light_missile.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/light_missile_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_missile_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/light_missile_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.light_missile"
+  },
+  "weapon.standard_missile": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/standard_missile_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/standard_missile_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/standard_missile_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.standard_missile"
+  },
+  "weapon.standard_missile.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/standard_missile_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/standard_missile_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/standard_missile_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.standard_missile"
+  },
+  "weapon.heavy_missile": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_missile_1",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_missile_2",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_missile_3",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_missile"
+  },
+  "weapon.heavy_missile.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/heavy_missile_1_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_missile_2_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/heavy_missile_3_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.heavy_missile"
+  },
+  "weapon.torpedo": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/torpedo_1",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/torpedo_2",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/torpedo_3",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.torpedo"
+  },
+  "weapon.torpedo.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/torpedo_1_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/torpedo_2_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/torpedo_3_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.torpedo"
+  },
+  "weapon.emp_cannon": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/emp_cannon_1",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/emp_cannon_2",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/emp_cannon_3",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.emp_cannon"
+  },
+  "weapon.emp_cannon.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/emp_cannon_1_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/emp_cannon_2_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/emp_cannon_3_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.emp_cannon"
+  },
+  "weapon.disruptor": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/disruptor_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/disruptor_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/disruptor_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.disruptor"
+  },
+  "weapon.disruptor.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/disruptor_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/disruptor_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/disruptor_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.disruptor"
+  },
+  "weapon.interceptor": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/interceptor_1",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/interceptor_2",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/interceptor_3",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.interceptor"
+  },
+  "weapon.interceptor.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/interceptor_1_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/interceptor_2_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "spacecraft_combat:weapon/interceptor_3_muffled",
+        "preload": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.interceptor"
+  },
+  "weapon.intercepted": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/intercepted_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/intercepted_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/intercepted_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.intercepted"
+  },
+  "weapon.intercepted.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/intercepted_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/intercepted_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/intercepted_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.intercepted"
+  },
+  "weapon.railgun_charge_1": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_1_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_1_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_1_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_1"
+  },
+  "weapon.railgun_charge_1.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_1_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_1_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_1_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_1"
+  },
+  "weapon.railgun_charge_2": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_2_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_2_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_2_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_2"
+  },
+  "weapon.railgun_charge_2.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_2_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_2_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_2_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_2"
+  },
+  "weapon.railgun_charge_3": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_3_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_3_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_3_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_3"
+  },
+  "weapon.railgun_charge_3.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_3_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_3_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_3_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_3"
+  },
+  "weapon.railgun_charge_4": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_4_1",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_4_2",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_4_3",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_4"
+  },
+  "weapon.railgun_charge_4.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_4_1_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_4_2_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      },
+      {
+        "name": "spacecraft_combat:weapon/railgun_charge_4_3_muffled",
+        "preload": true,
+        "attenuation_distance": 88
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.railgun_charge_4"
+  },
+  "weapon.blast_light_missile": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_light_missile_1",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_light_missile_2",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_light_missile_3",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_light_missile"
+  },
+  "weapon.blast_light_missile.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_light_missile_1_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_light_missile_2_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_light_missile_3_muffled",
+        "preload": true,
+        "attenuation_distance": 112
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_light_missile"
+  },
+  "weapon.blast_artillery": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_artillery_1",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_artillery_2",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_artillery_3",
+        "preload": true,
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_artillery"
+  },
+  "weapon.blast_artillery.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_artillery_1_muffled",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_artillery_2_muffled",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_artillery_3_muffled",
+        "preload": true,
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_artillery"
+  },
+  "weapon.blast_standard_missile": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_standard_missile_1",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_standard_missile_2",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_standard_missile_3",
+        "preload": true,
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_standard_missile"
+  },
+  "weapon.blast_standard_missile.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_standard_missile_1_muffled",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_standard_missile_2_muffled",
+        "preload": true,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_standard_missile_3_muffled",
+        "preload": true,
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_standard_missile"
+  },
+  "weapon.blast_heavy_missile": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_heavy_missile_1",
+        "preload": true,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_heavy_missile_2",
+        "preload": true,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_heavy_missile_3",
+        "preload": true,
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_heavy_missile"
+  },
+  "weapon.blast_heavy_missile.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_heavy_missile_1_muffled",
+        "preload": true,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_heavy_missile_2_muffled",
+        "preload": true,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_heavy_missile_3_muffled",
+        "preload": true,
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_heavy_missile"
+  },
+  "weapon.blast_torpedo": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_torpedo_1",
+        "preload": true,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_torpedo_2",
+        "preload": true,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_torpedo_3",
+        "preload": true,
+        "attenuation_distance": 192
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_torpedo"
+  },
+  "weapon.blast_torpedo.muffled": {
+    "sounds": [
+      {
+        "name": "spacecraft_combat:weapon/blast_torpedo_1_muffled",
+        "preload": true,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_torpedo_2_muffled",
+        "preload": true,
+        "attenuation_distance": 192
+      },
+      {
+        "name": "spacecraft_combat:weapon/blast_torpedo_3_muffled",
+        "preload": true,
+        "attenuation_distance": 192
+      }
+    ],
+    "subtitle": "subtitles.spacecraft_combat.weapon.blast_torpedo"
+  }
+}

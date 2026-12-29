@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/emp_cannon",
+	"textures": {
+		"skin": "spacecraft_combat:block/emp_cannon_damaged"
+	}
+}

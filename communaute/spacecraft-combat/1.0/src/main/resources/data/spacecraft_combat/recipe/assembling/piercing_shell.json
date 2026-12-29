@@ -1,0 +1,17 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:nickel_ingot"
+    }
+  ],
+  "result": {
+    "id": "spacecraft_combat:piercing_shell"
+  },
+  "time": 80
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/railgun",
+	"textures": {
+		"skin": "spacecraft_combat:block/railgun_damaged"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "spacecraft_combat:item/load_shedding_relay"
+	}
+}

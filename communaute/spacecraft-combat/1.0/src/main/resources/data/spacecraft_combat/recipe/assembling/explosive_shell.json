@@ -1,0 +1,20 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "count": 3,
+      "ingredient": "spacecraft:magnesium_powder"
+    }
+  ],
+  "result": {
+    "id": "spacecraft_combat:explosive_shell"
+  },
+  "time": 60
+}

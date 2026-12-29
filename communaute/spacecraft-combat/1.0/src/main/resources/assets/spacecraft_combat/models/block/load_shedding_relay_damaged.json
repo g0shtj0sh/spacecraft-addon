@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/load_shedding_relay",
+	"textures": {
+		"skin": "spacecraft_combat:block/load_shedding_relay_damaged"
+	}
+}

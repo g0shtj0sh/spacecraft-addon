@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/targeting_computer_basic",
+	"textures": {
+		"skin": "spacecraft_combat:block/targeting_computer_basic_damaged"
+	}
+}

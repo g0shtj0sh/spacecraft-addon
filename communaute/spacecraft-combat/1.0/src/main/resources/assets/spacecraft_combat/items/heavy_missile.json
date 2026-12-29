@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "spacecraft_combat:item/heavy_missile"
+	}
+}

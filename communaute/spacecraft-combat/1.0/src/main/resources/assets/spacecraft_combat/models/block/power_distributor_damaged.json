@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/power_distributor",
+	"textures": {
+		"skin": "spacecraft_combat:block/power_distributor_damaged"
+	}
+}

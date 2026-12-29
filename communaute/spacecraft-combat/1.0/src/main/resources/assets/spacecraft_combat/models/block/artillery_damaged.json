@@ -1,0 +1,6 @@
+{
+	"parent": "spacecraft_combat:block/artillery",
+	"textures": {
+		"skin": "spacecraft_combat:block/artillery_damaged"
+	}
+}

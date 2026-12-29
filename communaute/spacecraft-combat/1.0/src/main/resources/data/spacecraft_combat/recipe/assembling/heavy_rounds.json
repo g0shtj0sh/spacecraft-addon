@@ -1,0 +1,20 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 5,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:magnesium_powder"
+    }
+  ],
+  "result": {
+    "id": "spacecraft_combat:heavy_rounds"
+  },
+  "time": 60
+}

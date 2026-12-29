@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "spacecraft_combat_test",
+	"version": "1.0.0",
+	"name": "SpaceCraft Combat - tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["com.spacecraftcombat.test.ListingGameTests", "com.spacecraftcombat.test.WeaponGameTests", "com.spacecraftcombat.test.CombatGameTests"],
+		"fabric-client-gametest": ["com.spacecraftcombat.test.CombatClientGameTest"]
+	},
+	"depends": { "spacecraft_combat": "*", "fabric-api": "*" }
+}
