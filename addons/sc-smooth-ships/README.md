@@ -39,16 +39,17 @@ Mets le .jar dans ton dossier `mods`, avec Fabric API et SpaceCraft 0.4.1. **Che
 Il marche tout seul. Pour le couper ou le rallumer : options vidéo de Sodium, page « Vaisseaux », ou une touche à choisir dans les options, catégorie SpaceCraft.
 
 ## À savoir
-- **Avec un shader** : le mod est allumé avec tous les shaders. Essayé avec BSL et Photon, pour la vue et pour les ombres. Bliss, Body Camera et les autres n'ont pas été essayés.
+- **Avec un shader** : le mod est allumé avec tous les shaders. Essayé avec BSL et Photon, pour la vue et pour les ombres. Bliss marche aussi (version 0.2.1). Body Camera : regardé seulement à l'œil. Les autres n'ont pas été essayés.
 - **Si les vaisseaux s'affichent mal avec un shader** : décoche « Tous les shaders » (options vidéo de Sodium, page « Vaisseaux »). Le mod ne sert alors qu'avec BSL et Photon, et SpaceCraft dessine lui-même les vaisseaux avec les autres. Si ça ne suffit pas, décoche aussi « Vaisseaux fluides ».
-- **Avec Horizon et un shader** : pas de gain sur un vaisseau éloigné, à partir d'une centaine de blocs avec une distance de rendu de 12 (essayé jusqu'à 235 blocs). Il est dessiné comme d'habitude.
+- **Avec Horizon et BSL** : depuis la 0.2.2, le gain reste quand le vaisseau dépasse ta distance de rendu. Un Caterpillar dont un bout dépasse : 4 images par seconde sans le mod, 81 à 101 avec. Tout le vaisseau au-delà : 76 à 92 sans, 107 à 130 avec (deux parties).
+- **Avec Horizon et Photon** : le mod sert aussi quand un bout du vaisseau dépasse ta distance de rendu, comme avant la 0.2.2. Gain pas mesuré à cette distance. Autres shaders : pas essayé dans ce cas.
 - **Les vitres des vaisseaux** sont toujours dessinées par SpaceCraft : pas de gain sur elles.
 - Il utilise de la mémoire de la carte graphique : 53 Mo pour un gros vaisseau et 317 Mo pour six sans shader, 98 Mo pour un et 589 Mo pour six avec un shader.
 - Au premier regard sur plusieurs gros vaisseaux, une image peut durer un tiers de seconde.
 - Si SpaceCraft change sa façon de dessiner les vaisseaux, ou en cas d'erreur, le mod se coupe seul jusqu'au redémarrage du jeu.
 - Essayé en local, et sur un serveur avec un seul joueur : l'image est la même avec et sans le mod.
 - Essayé avec BSL v10.1.10 et Photon v1.4, changés en pleine partie : le mod reprend en une à deux secondes. L'image est la même, aux scintillements du shader près.
-- Pas encore essayé avec un deuxième joueur, ni sur une carte AMD ou Intel.
+- Essayé à deux joueurs sur un serveur, avec deux jeux ouverts sur le même PC : l'image est la même. Pas encore essayé sur une carte AMD ou Intel.
 
 **Lien avec SpaceCraft** : le mod appelle la fonction de SpaceCraft qui écrit les blocs d'un vaisseau et lit une de ses valeurs internes, l'ombrage des faces. Pour garder la même image, il applique la même règle de lumière, réécrite par nous. Il ne contient aucune copie du code de SpaceCraft.
 
@@ -99,16 +100,17 @@ Put the .jar in your `mods` folder, with Fabric API and SpaceCraft 0.4.1. **Clie
 It works on its own. To turn it off or on: Sodium video settings, "Ships" page, or a key of your choice in the controls, SpaceCraft category.
 
 ## Good to know
-- **With a shader**: the mod is on with every shader. Tested with BSL and Photon, for the view and for the shadows. Bliss, Body Camera and the others have not been tested.
+- **With a shader**: the mod is on with every shader. Tested with BSL and Photon, for the view and for the shadows. Bliss works too (version 0.2.1). Body Camera was only checked by eye. The others have not been tested.
 - **If ships look wrong with a shader**: untick "Every shader pack" (Sodium video settings, "Ships" page). The mod then only runs with BSL and Photon, and SpaceCraft draws the ships itself with the others. If that is not enough, untick "Smooth ships" too.
-- **With Horizon and a shader**: no gain on a distant ship, from about a hundred blocks away with a render distance of 12 (tested up to 235 blocks). It is drawn as usual.
+- **With Horizon and BSL**: since 0.2.2, the gain stays when the ship goes past your render distance. A Caterpillar with one end past it: 4 frames per second without the mod, 81 to 101 with it. The whole ship past it: 76 to 92 without, 107 to 130 with (two sessions).
+- **With Horizon and Photon**: the mod also works when one end of the ship is past your render distance, as it did before 0.2.2. Gain not measured at that distance. Other shaders: not tested in this case.
 - **Ship windows** are still drawn by SpaceCraft: no gain on them.
 - It uses graphics card memory: 53 MB for one big ship and 317 MB for six without a shader, 98 MB for one and 589 MB for six with a shader.
 - The first time several big ships come into view, one frame can take a third of a second.
 - If SpaceCraft changes the way it draws ships, or if something goes wrong, the mod turns itself off until the game restarts.
 - Tested in single player, and on a server with one player: the picture is the same with and without the mod.
 - Tested with BSL v10.1.10 and Photon v1.4, switched while playing: the mod resumes within one or two seconds. The picture is the same, apart from the shader's own flicker.
-- Not tested yet with a second player, nor on an AMD or Intel graphics card.
+- Tested with two players on a server, with two games open on the same PC: the picture is the same. Not tested yet on an AMD or Intel graphics card.
 
 **Link with SpaceCraft**: the mod calls the SpaceCraft function that writes the blocks of a ship and reads one of its internal values, face shading. To keep the same picture, it applies the same lighting rule, rewritten by us. It contains no copy of SpaceCraft code.
 
@@ -123,4 +125,4 @@ Pas de Gradle : `build.sh` appelle directement `javac`. Il faut Java 25, `zip`, 
 - Sodium 0.9.2 et Iris 1.11.4 pour Minecraft 26.2 : https://modrinth.com
 - SpaceCraft 0.4.1 : copie son jar depuis ton dossier `mods`.
 
-Puis `bash build.sh`, qui crée `sc-smooth-ships-0.2.1.jar`.
+Puis `bash build.sh`, qui crée `sc-smooth-ships-0.2.2.jar`.

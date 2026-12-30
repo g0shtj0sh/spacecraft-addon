@@ -3,6 +3,7 @@ package fr.scaddons.smoothships.mixin;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;
+import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -30,7 +31,7 @@ public final class Retrait implements IMixinConfigPlugin {
 		return c.fields.stream().anyMatch(f -> f.name.equals(nom) && f.desc.equals(type) && (f.access & Opcodes.ACC_STATIC) == 0);
 	}
 
-	@Override public boolean shouldApplyMixin(String cible, String mixin) { return reconnu; }
+	@Override public boolean shouldApplyMixin(String cible, String mixin) { return reconnu && (!mixin.endsWith("IrisFarMixin") || FabricLoader.getInstance().isModLoaded("iris")); }
 	@Override public String getRefMapperConfig() { return null; }
 	@Override public void acceptTargets(Set<String> miennes, Set<String> autres) {}
 	@Override public List<String> getMixins() { return null; }

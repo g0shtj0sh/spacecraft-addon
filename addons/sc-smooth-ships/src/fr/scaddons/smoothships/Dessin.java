@@ -262,6 +262,7 @@ public final class Dessin {
 		String qui = !Reglages.actif || panne ? "" : !Packs.actif() ? "game" : pannePack || !Packs.accepte() ? "" : Packs.nom();
 		ClientLevel ici = Minecraft.getInstance().level;
 		Memoire.finImage(!qui.equals(etait) || ici != monde); // autre shader, autre monde ou retour au menu : rien de l'ancien ne resservira
+		Loin.finImage(qui);
 		monde = ici;
 		etait = qui;
 		if (JOURNAL) journal();
@@ -271,8 +272,8 @@ public final class Dessin {
 		images++;
 		long t = System.nanoTime();
 		if (t - depuis < 1_000_000_000L) return;
-		SmoothShips.LOG.info(String.format(java.util.Locale.ROOT, "SHIPS by=%s failed=%b/%b | %d frames, %.2f ms/frame here, %d faces/frame, %d buffers, %.1f MB, %d created, %d vertices recoloured/frame (%d twice)",
-			etait.isEmpty() ? "none" : etait, panne, pannePack, images, temps / 1e6 / images, faces / images, Memoire.nombre(), Memoire.octets() / 1048576.0, Memoire.crees, Habit.recrits / images, Habit.doubles));
+		SmoothShips.LOG.info(String.format(java.util.Locale.ROOT, "SHIPS by=%s failed=%b/%b far=%b | %d frames, %.2f ms/frame here, %d faces/frame, %d buffers, %.1f MB, %d created, %d vertices recoloured/frame (%d twice)",
+			etait.isEmpty() ? "none" : etait, panne, pannePack, Loin.actif(), images, temps / 1e6 / images, faces / images, Memoire.nombre(), Memoire.octets() / 1048576.0, Memoire.crees, Habit.recrits / images, Habit.doubles));
 		depuis = t;
 		images = faces = Memoire.crees = 0;
 		Habit.recrits = Habit.doubles = 0;
