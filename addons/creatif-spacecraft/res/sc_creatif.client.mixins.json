@@ -20,7 +20,11 @@
     "RenderPipelinesAccessor",
     "RenderTypeInvoker",
     "ShipLayerMeshAccessor",
-    "EntityRendererMixin"
+    "EntityRendererMixin",
+    "DepanneurClicMixin",
+    "DepanneurMoletteMixin",
+    "DepanneurModeleMixin",
+    "DepanneurEcranMixin"
   ],
   "injectors": {
     "defaultRequire": 1

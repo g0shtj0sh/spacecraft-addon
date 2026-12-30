@@ -35,10 +35,11 @@ public final class Creatif {
     public static final String KEY = "sc_creatif";
     private static final CompoundTag MARK = mark();
 
-    private static final String BATON = "sc_creatif_baton";
-    private static final CompoundTag MARQUE_BATON = new CompoundTag();
+    private static final String BATON = "sc_creatif_baton", DEPANNEUR = "sc_creatif_depanneur";
+    private static final CompoundTag MARQUE_BATON = new CompoundTag(), MARQUE_DEPANNEUR = new CompoundTag();
     static {
         MARQUE_BATON.putBoolean(BATON, true);
+        MARQUE_DEPANNEUR.putBoolean(DEPANNEUR, true);
     }
 
     private static CompoundTag mark() {
@@ -129,11 +130,34 @@ public final class Creatif {
         return d != null && d.matchedBy(MARQUE_BATON);
     }
 
+    /** Dépanneur : un bâton du jeu marqué, comme le Bâton à vaisseaux. */
+    public static ItemStack depanneur() {
+        ItemStack s = new ItemStack(net.minecraft.world.item.Items.STICK);
+        CompoundTag t = MARK.copy();
+        t.putBoolean(DEPANNEUR, true);
+        s.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
+        s.set(DataComponents.MAX_STACK_SIZE, 1);
+        s.set(DataComponents.RARITY, Rarity.EPIC);
+        s.set(DataComponents.ITEM_NAME, Component.translatable("item.sc_creatif.depanneur").withStyle(ChatFormatting.LIGHT_PURPLE));
+        s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(MOD_ID, "depanneur"));
+        List<Component> lignes = new java.util.ArrayList<>();
+        for (int i = 1; i <= 4; i++) lignes.add(Component.translatable("item.sc_creatif.depanneur.l" + i).withStyle(ChatFormatting.GRAY));
+        lignes.add(Component.literal("SpaceCraft Créatif (créatif / op)").withStyle(ChatFormatting.DARK_PURPLE));
+        s.set(DataComponents.LORE, new ItemLore(lignes));
+        return s;
+    }
+
+    public static boolean estDepanneur(ItemStack s) {
+        CustomData d = s.get(DataComponents.CUSTOM_DATA);
+        return d != null && d.matchedBy(MARQUE_DEPANNEUR);
+    }
+
     /** Tout le contenu de l'onglet « SpaceCraft Créatif ». */
     public static List<ItemStack> all() {
         return List.of(
             planCreatif(),
             baton(),
+            depanneur(),
             bloc("battery", "Batterie créative", "Toujours pleine, ne se vide jamais, sortie illimitée."),
             bloc("advanced_battery", "Batterie avancée créative", "Toujours pleine, ne se vide jamais, sortie illimitée."),
             bloc("small_reactor", "Petit réacteur créatif", "Produit 10x sa puissance, sans uranium."),

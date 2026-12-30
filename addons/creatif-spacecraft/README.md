@@ -7,9 +7,9 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
 
 - **Côté** : client **et** serveur.
 - **Dépend de** : SpaceCraft 0.4.1, Fabric API, Minecraft 26.2. Avec SpaceCraft 0.4.0, garde la version 0.9.4 ; avec la 0.3.0, la 0.9.2 ; avec la 0.2.0, la 0.7.2.
-- **Serveur officiel** : pas essayé avec la 0.9.5. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
+- **Serveur officiel** : pas essayé avec la 0.10.0. Il contrôle les mods à l'entrée et peut refuser ceux qui ne sont pas dans le launcher officiel :
   pour y jouer, retire cet addon. Ses fonctions marchent en solo et sur les serveurs qui l'ont.
-- **Shaders** : le Bâton à vaisseaux est essayé avec BSL 10.1.10 et Photon 1.4, le reste de l’addon ne l’est pas.
+- **Shaders** : le Dépanneur et le Bâton à vaisseaux sont essayés avec BSL 10.1.10 et Photon 1.4, le reste de l’addon ne l’est pas.
 
 ## Venir de SpaceCraft 0.3.0
 - Les blocs créatifs et les plans d'un monde ou d'un dossier 0.3.0 sont repris.
@@ -23,6 +23,40 @@ d'un coup d'œil, et ils restent créatifs une fois posés, assemblés dans un v
   Un monde déjà ouvert en 0.3.0 sans Creatif a perdu ses marques violettes : les blocs posés avec un objet créatif redeviennent violets
   tout seuls, ceux venus d'un plan imprimé redeviennent des blocs normaux.
 - **Hologramme** : tout bleu, les blocs créatifs n'y sont plus teintés en violet. Ils redeviennent violets une fois posés.
+
+## Le Dépanneur (0.10.0)
+En mode créatif, ou pour un opérateur. Il vérifie un vaisseau assemblé ou une base au sol, et dit ce qui ne va pas, pourquoi, et quoi faire. Il peut aussi assembler le vaisseau.
+
+| Geste | Effet |
+|---|---|
+| Clic droit | vérifier tout le vaisseau, ou revérifier |
+| Clic gauche | ouvrir la fiche de la panne (Échap la ferme) |
+| Maj + molette | panne suivante |
+| Maj + clic droit | le menu : **Décollage**, ou une des 12 familles de pannes |
+
+- **Décollage** : avant de partir, une réponse nette sur tout le vaisseau, pièces mobiles comprises, même s'il n'est pas encore assemblé.
+  - Cinq réponses : « Prêt à décoller », « Décolle, mais… », « Ne décolle pas », « À assembler d'abord », « Pas tout vérifié ». Chaque point en faute ouvre sa fiche.
+  - Il compare la poussée au poids, là où est le vaisseau, avec le courant et l'hydrogène du moment, et dit le temps de vol à fond et la hauteur atteinte.
+  - Il lit seulement : il ne démarre aucun moteur. Comme dans SpaceCraft, la cargaison ne pèse rien.
+  - Les blocs violets de cet addon comptent comme inépuisables.
+- **12 familles** : air, énergie, gaz et tubes, propulsion, assemblage, machines, commandes, programmes, armement, plans, droits et limites, poids pour le serveur.
+- **Me guider** montre la case où poser le bloc. **Réparer** montre ce qui va changer, demande de confirmer, et s'annule quand un bouton « Annuler » apparaît.
+- Il pose aussi les blocs qui manquent, 64 au plus d'un coup : rien n'est pris en créatif, un opérateur en survie paie les composants (paiement pas encore essayé en jeu).
+- **Remarques** : quand rien n'est cassé, il signale quand même ce qui peut expliquer un souci (train verrouillé, armes coupées sur le serveur…).
+- **Droits** : ceux de SpaceCraft. Il vérifie et répare ton vaisseau et ceux de ton équipe, rien chez les autres. Un opérateur a accès à tout, et tout le monde aussi si la protection des vaisseaux est coupée (cas du solo). Il montre des lignes d'un programme seulement à qui peut déjà l'ouvrir dans le jeu, et ne propose de les corriger qu'à son propriétaire.
+- Assembler oublie les réparations faites avant sur la base : elles restent en place, mais ne s'annulent plus.
+- Pas encore essayé : deux vrais joueurs, « Me guider » en survie.
+- Une panne qu'il ne connaît pas est dite inconnue, avec un rapport à copier, sans pseudo ni position.
+- Il ne travaille que quand on clique, une demi-milliseconde par tick au plus visée, pour tous les joueurs ensemble.
+
+### The Troubleshooter (0.10.0)
+For creative mode and operators. It checks an assembled ship or a ground base and tells you what is wrong, why, and what to do. It can also assemble the ship.
+- **Right click**: check the whole ship. **Left click**: open the fault card. **Shift + wheel**: next fault. **Shift + right click**: the menu, with **Takeoff** or one of the 12 families.
+- **Takeoff** answers one question for the whole ship, assembled or not: can it leave and work? It compares thrust and weight where the ship is, with its current power and hydrogen, and never starts an engine. This addon's purple blocks count as endless.
+- **Guide me** shows where to place the block. **Fix** shows the change and asks first; use "Undo" when the button appears. It can also place missing blocks, 64 at most at a time.
+- When nothing is broken, it still lists remarks that may explain a problem (landing gear locked, weapons turned off on the server…).
+- It follows SpaceCraft's own rights: your ships and your team's. Operators can use it on everything, and so can everyone when ship protection is off (single player). Program lines are only shown to players who can already open that program, and only its owner is offered a fix.
+- Tested with BSL 10.1.10 and Photon 1.4. Not tested yet: two real players, "Guide me" and paying for components in survival. Assembling a base forgets the repairs made on it before: they stay, but can no longer be undone.
 
 ## Le Bâton à vaisseaux (0.9.5)
 En mode créatif seulement. Il attrape un vaisseau assemblé situé à 48 blocs de toi au plus, le porte au bout d'un rayon, le tourne, le fige en l'air ou le lance.
@@ -76,6 +110,7 @@ Idea by Billiwa25 (SpaceCraft Discord).
 | Petit / grand réacteur | 10 fois leur puissance, sans uranium |
 | Réservoirs H2 / O2 | toujours pleins |
 | Petit / grand conteneur | ce qu'on y prend ne diminue jamais |
+| Dépanneur | cherche ce qui ne va pas sur un vaisseau et le répare (voir plus haut) |
 | Bâton à vaisseaux | attrape, porte, tourne, fige ou lance un vaisseau (voir plus haut) |
 | Soudeuse de vaisseau | composants infinis, soude 1 000 fois plus vite |
 

@@ -27,6 +27,7 @@ public final class CreatifClient implements ClientModInitializer {
         });
         SuppressionClient.init();
         BatonClient.init();
+        fr.scaddons.creatif.client.depanneur.DepanneurClient.init();
         ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> mc.execute(ApercuAllege::vider));
         ItemTooltipCallback.EVENT.register((stack, ctx, flag, lines) -> infobulle(stack, lines));
         ClientPlayNetworking.registerGlobalReceiver(PlansPayloads.Nommer.TYPE, (payload, ctx) -> nommer(ctx.client(), payload));

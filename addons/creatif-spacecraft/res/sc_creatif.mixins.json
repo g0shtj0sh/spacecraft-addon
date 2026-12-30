@@ -20,7 +20,7 @@
     "ProjectorMixin",
     "BlueprintDataMixin",
     "BlueprintDataAccess",
-    "PlanGridAccess",
+    "PlanGridAccess", "ShipGridAccess",
     "BlueprintPrinterLayoutMixin",
     "BlueprintPrinterMixin",
     "BlueprintPrinterAccess",
@@ -33,7 +33,8 @@
     "ImportedBlockMixin",
     "LevelChunkMixin",
     "ChunkMixin",
-    "GridDamageMixin"
+    "GridDamageMixin",
+    "InterpreteurMixin"
   ],
   "injectors": {
     "defaultRequire": 1

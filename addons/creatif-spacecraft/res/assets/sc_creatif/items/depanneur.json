@@ -1,0 +1,10 @@
+{
+ "model": {
+  "type": "sc_creatif:depanneur",
+  "icone": {"type": "minecraft:model", "model": "sc_creatif:item/depanneur"},
+  "simple": {"type": "minecraft:model", "model": "sc_creatif:item/depanneur_simple"},
+  "main": {"type": "minecraft:model", "model": "sc_creatif:item/depanneur_main"},
+  "ecran": {"type": "minecraft:special", "base": "sc_creatif:item/depanneur_main", "model": {"type": "sc_creatif:depanneur_ecran"}}
+ },
+ "hand_animation_on_swap": true
+}

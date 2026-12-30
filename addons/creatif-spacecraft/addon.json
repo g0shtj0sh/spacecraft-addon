@@ -4,7 +4,7 @@
   "jar": "sc-creatif",
   "categorie": "Construction",
   "cote": "client-serveur",
-  "resume": "Des objets créatifs pour construire et tester vite : Blueprint qui pose un plan en un clic, Bâton à vaisseaux qui porte et lance un vaisseau, batteries, réacteurs, réservoirs, conteneurs et soudeuse infinis.",
+  "resume": "Construire et tester vite : Blueprint qui pose un plan en un clic, Dépanneur qui trouve et répare les pannes et dit si le vaisseau peut décoller, Bâton qui le porte, blocs créatifs infinis.",
   "dependances": [
     "SpaceCraft 0.4.1",
     "Fabric API"
@@ -34,6 +34,22 @@
     {
       "fichier": "6-baton-de-nuit-bsl.webp",
       "legende": "Le rayon éclaire autour de lui, de nuit avec le shader BSL"
+    },
+    {
+      "fichier": "7-depanneur-tube-manquant.webp",
+      "legende": "Le Dépanneur montre en bleu le tube qui manque pour alimenter le propulseur"
+    },
+    {
+      "fichier": "8-depanneur-remarques.webp",
+      "legende": "Rien de cassé : il signale quand même ce qui peut expliquer un souci"
+    },
+    {
+      "fichier": "9-decollage-pret.webp",
+      "legende": "Décollage : prêt à partir, avec la poussée et la hauteur atteinte"
+    },
+    {
+      "fichier": "10-decollage-bloque.webp",
+      "legende": "Décollage : ce qui empêche de partir, point par point"
     }
   ],
   "minecraft": "26.2",
