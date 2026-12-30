@@ -401,6 +401,8 @@ public final class DepanneurClient {
 			for (VuePose pose : poses) {
 				var etat = s == null ? mc.level.getBlockState(pose.pos()) : s.getBlockState(pose.pos());
 				if (etat.isAir() || etat.canBeReplaced()) { donner(mc, pose.etat().getBlock().asItem()); return; }
+				// Posé en squelette à l'outil de construction : attendre la soudure avant de reprendre l'outil.
+				if (etat.is(pose.etat().getBlock()) && !com.spacecraft.grid.construction.BuildStage.isOperational(etat)) return;
 			}
 			poseFaite = true; avantReprise = 30;
 			return;
