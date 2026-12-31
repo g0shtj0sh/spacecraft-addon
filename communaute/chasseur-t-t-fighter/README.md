@@ -8,5 +8,6 @@ Chasseur monoplace à deux grandes ailes plates, 2 canons, cabine étanche et 9 
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [4.1](4.1/) | CC-BY-4.0 | 2026-12-31 |
 | [4](4/) | CC-BY-4.0 | 2026-12-28 |
 | [3](3/) | CC-BY-4.0 | 2026-12-26 |
