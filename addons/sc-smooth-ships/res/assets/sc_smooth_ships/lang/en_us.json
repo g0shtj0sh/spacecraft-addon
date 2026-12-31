@@ -2,7 +2,7 @@
   "key.sc_smooth_ships.toggle": "Smooth ships on / off",
   "sc_smooth_ships.on": "Smooth ships: on",
   "sc_smooth_ships.off": "Smooth ships: off",
-  "sc_smooth_ships.page": "Ships",
+  "sc_smooth_ships.page": "Rendering",
   "sc_smooth_ships.enabled": "Smooth ships",
   "sc_smooth_ships.enabled.tip": "Ships are drawn from the graphics card's memory instead of being rebuilt every frame. Same image, many more frames per second near big ships. With a shader pack, tested with BSL and Photon.",
   "sc_smooth_ships.any_shader_pack": "Every shader pack",
@@ -13,5 +13,8 @@
   "sc_smooth_ships.report": "Why?",
   "sc_smooth_ships.report.tip": "Show a short report about this computer and the mod",
   "sc_smooth_ships.report.copy": "Copy this report",
-  "sc_smooth_ships.report.copy.tip": "Graphics card, driver, versions and state of the mod. Nothing personal."
+  "sc_smooth_ships.report.copy.tip": "Graphics card, driver, versions and state of the mod. Nothing personal.",
+  "sc_smooth_ships.distant_horizons": "Far terrain",
+  "sc_smooth_ships.distant_horizons.tip": "Distant Horizons terrain is drawn with less work for the processor. Without shaders only; with a shader pack, Distant Horizons stays in charge.",
+  "sc_smooth_ships.stopped.far": "Far terrain: Distant Horizons draws it by itself again, nothing is lost. To try again, turn Far terrain off and on."
 }

@@ -64,6 +64,7 @@ final class Rapport {
 			.append(Memoire.octets() >> 20).append(" MB (up to ").append(Memoire.plafond() >> 20).append(" MB out of sight)\n");
 		s.append("Checked without shaders: ").append(Temoin.JEU.verdict).append("; with shaders: ").append(Temoin.PACK.verdict)
 			.append("\nColours of turning ships: ").append(Voie.verdict);
+		s.append("\nDistant Horizons ").append(EtatLointain.rapport());
 		Dessin.raisons().forEach((ou, raison) -> s.append("\nStopped (").append(ou).append("): ").append(raison));
 		return s.toString();
 	}

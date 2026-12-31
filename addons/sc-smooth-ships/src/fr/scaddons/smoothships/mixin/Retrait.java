@@ -1,5 +1,6 @@
 package fr.scaddons.smoothships.mixin;
 
+import fr.scaddons.smoothships.EtatLointain;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;
@@ -13,10 +14,11 @@ import org.spongepowered.asm.service.MixinService;
 /** Si la classe de SpaceCraft n'a plus la forme attendue, aucun mixin ne s'applique : le jeu démarre, sans nous. */
 public final class Retrait implements IMixinConfigPlugin {
 	private static final String MAILLAGE = "com.spacecraft.client.render.ship.ShipLayerMesh";
-	private boolean reconnu;
+	private boolean reconnu, lointain;
 
 	@Override
 	public void onLoad(String paquet) {
+		lointain = EtatLointain.possible();
 		try {
 			ClassNode c = MixinService.getService().getBytecodeProvider().getClassNode(MAILLAGE);
 			reconnu = champ(c, "quadShades", "[B") && champ(c, "colors", "[I") && champ(c, "lights", "[I")
@@ -31,7 +33,7 @@ public final class Retrait implements IMixinConfigPlugin {
 		return c.fields.stream().anyMatch(f -> f.name.equals(nom) && f.desc.equals(type) && (f.access & Opcodes.ACC_STATIC) == 0);
 	}
 
-	@Override public boolean shouldApplyMixin(String cible, String mixin) { return reconnu && (!mixin.endsWith("IrisFarMixin") || FabricLoader.getInstance().isModLoaded("iris")); }
+	@Override public boolean shouldApplyMixin(String cible, String mixin) { return mixin.endsWith("LointainMixin") ? lointain : reconnu && (!mixin.endsWith("IrisFarMixin") || FabricLoader.getInstance().isModLoaded("iris")); }
 	@Override public String getRefMapperConfig() { return null; }
 	@Override public void acceptTargets(Set<String> miennes, Set<String> autres) {}
 	@Override public List<String> getMixins() { return null; }

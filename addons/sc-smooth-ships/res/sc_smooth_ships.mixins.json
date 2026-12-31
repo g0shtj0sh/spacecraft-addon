@@ -3,6 +3,6 @@
   "package": "fr.scaddons.smoothships.mixin",
   "plugin": "fr.scaddons.smoothships.mixin.Retrait",
   "compatibilityLevel": "JAVA_25",
-  "client": ["ShipLayerMeshMixin", "GroupMixin", "ExecuteMixin", "EndFrameMixin", "IrisFarMixin"],
+  "client": ["ShipLayerMeshMixin", "GroupMixin", "ExecuteMixin", "EndFrameMixin", "IrisFarMixin", "LointainMixin"],
   "injectors": {"defaultRequire": 1}
 }
