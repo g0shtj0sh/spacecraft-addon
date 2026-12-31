@@ -8,4 +8,5 @@ Toutes les interfaces de Minecraft redessinées façon poste de pilotage \: bleu
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [1.0.1](1.0.1/) | CC-BY-4.0 | 2026-12-31 |
 | [1.0.0](1.0.0/) | CC-BY-4.0 | 2026-12-23 |
