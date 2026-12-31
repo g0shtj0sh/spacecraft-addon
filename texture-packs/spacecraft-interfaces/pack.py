@@ -7,7 +7,7 @@ import ecrans as E, affichage, elements as L, conteneurs as K
 
 RES, INDEX, OBJ, P = sys.argv[1:5]
 GUI = RES + '/textures/gui/'
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 shutil.rmtree(P, ignore_errors=True)
 faits = {}
 
@@ -80,16 +80,27 @@ for cle, (f, dessin, en, car) in ECRANS.items():
     pose(im, 'font/' + f)
     prov.append({'type': 'bitmap', 'file': f'minecraft:font/{f}.png', 'height': im.height, 'ascent': 13, 'chars': [car]})
 ecrit({'providers': [{'type': 'space', 'advances': {'\uf5a0': -(8 + M), '\uf5a1': 8 + M - larg - 1}}] + prov}, 'assets/minecraft/font/default.json')
-langues = {'en_us': {k: v[2] for k, v in ECRANS.items()}}
+# 1.0.1 : menus dont un autre pack placé plus bas remplace le nom par un dessin ; on remet le vrai nom du jeu
+BATEAUX = ['acacia', 'birch', 'cherry', 'dark_oak', 'jungle', 'mangrove', 'oak', 'pale_oak', 'spruce']
+TITRES = ['container.' + n for n in ('dropper', 'dispenser', 'enchant', 'repair', 'cartography_table', 'stonecutter', 'upgrade')] \
+    + ['entity.minecraft.chest_minecart', 'entity.minecraft.bamboo_chest_raft'] + [f'entity.minecraft.{b}_chest_boat' for b in BATEAUX]
+CLES = [*ECRANS, *TITRES]
+en = json.load(open(RES + '/lang/en_us.json'))
+langues = {'en_us': {c: en[c] for c in CLES} | {k: v[2] for k, v in ECRANS.items()}}
 for k, v in json.load(open(INDEX))['objects'].items():
     if k.startswith('minecraft/lang/') and k.endswith('.json'):
         f = f"{OBJ}/{v['hash'][:2]}/{v['hash']}"
         d = json.load(open(f)) if os.path.exists(f) else {}
-        d = {c: d[c] for c in ECRANS if c in d}
+        d = {c: d[c] for c in CLES if c in d}
         if d:
             langues[os.path.basename(k)[:-5]] = d
 for l, d in langues.items():
-    ecrit({c: '\u00a7f\uf5a0' + ECRANS[c][3] + '\uf5a1\u00a7r' + nom for c, nom in d.items()}, f'assets/minecraft/lang/{l}.json')
+    ecrit({c: '\u00a7f\uf5a0' + ECRANS[c][3] + '\uf5a1\u00a7r' + nom if c in ECRANS else nom for c, nom in d.items()}, f'assets/minecraft/lang/{l}.json')
+
+# 1.0.1 : texte du jeu dessiné normalement, même si un pack placé plus bas remplace ce programme (lettres envoyées dans le coin de l'écran)
+os.makedirs(P + '/assets/minecraft/shaders/core', exist_ok=True)
+for e in ('vsh', 'fsh'):
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'texte.' + e), f'{P}/assets/minecraft/shaders/core/text.{e}')
 
 # ---------------------------------------------- contrôles
 err = []
