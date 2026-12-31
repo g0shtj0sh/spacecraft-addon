@@ -36,5 +36,5 @@ auteurs sur [addons-spacecraftmc.fr](https://addons-spacecraftmc.fr) puis valid�
 | [SpaceStorage](spacestorage/) | Addon | Maxou | [1.0.1](spacestorage/1.0.1/) | MIT |
 | [SpaceTractor](spacetractor/) | Addon | Maxou | [1.0.1](spacetractor/1.0.1/) | MIT |
 | [SpaceUI](spaceui/) | Texture pack | Maxou | [1.1](spaceui/1.1/) | CC-BY-4.0 |
-| [X\-wing](x-wing/) | Blueprint | ⟡ JOSH ⟡ | [4.1](x-wing/4.1/) | CC-BY-4.0 |
+| [X\-wing](x-wing/) | Blueprint | ⟡ JOSH ⟡ | [4.2](x-wing/4.2/) | CC-BY-4.0 |
 | [🚀 ASTRAL — Assistant de navigation et d’amarrage pour Space](astral-assistant-de-navigation-et-d-amarrage-pour-/) | Addon | Fera | [11](astral-assistant-de-navigation-et-d-amarrage-pour-/11/) | MIT |
