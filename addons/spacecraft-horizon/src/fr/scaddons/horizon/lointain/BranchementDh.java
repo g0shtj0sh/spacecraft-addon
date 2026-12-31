@@ -24,13 +24,24 @@ final class BranchementDh {
     static void appliquer(boolean actif) {
         // Coupé, un serveur en PRE_EXISTING_ONLY enregistrerait chaque chunk jamais visité comme vide et terminé, chez lui et
         // chez les joueurs : il ne serait plus jamais fabriqué. On refuse donc les demandes. Les autres modes reprennent la main.
-        boolean refuser = !actif && Config.Common.WorldGenerator.chunkGeneratorMode.get() == EDhApiDistantGeneratorMode.PRE_EXISTING_ONLY;
+        EDhApiDistantGeneratorMode mode = Config.Common.WorldGenerator.chunkGeneratorMode.getTrueValue();
+        boolean refuser = !actif && mode == EDhApiDistantGeneratorMode.PRE_EXISTING_ONLY;
         Config.Common.WorldGenerator.generatorPlan.setApiValue(refuser ? EDhApiGeneratorPlan.DISABLED : null, NOM);
+        // Avec le relief grossier, PRE_EXISTING_ONLY arrête Distant Horizons au grossier : la passe des chunks complets, que nous
+        // fabriquons quand même, ne serait jamais demandée.
+        boolean completer = actif && mode == EDhApiDistantGeneratorMode.PRE_EXISTING_ONLY;
+        Config.Common.WorldGenerator.chunkGeneratorMode.setApiValue(completer ? EDhApiDistantGeneratorMode.FEATURES : null, NOM);
         int rayon = Math.min(ReglagesServeur.get().lointainRayon, Config.Server.maxGenerationRequestDistance.getTrueValue());
         Config.Server.maxGenerationRequestDistance.setApiValue(actif ? rayon : null, NOM);
     }
 
+    /** Au plus la moitié des processeurs : ces fils servent aussi à charger et afficher le lointain. */
+    static int filsSolo() {
+        return Math.clamp(Runtime.getRuntime().availableProcessors() / 2, 1, Math.max(1, Config.Common.MultiThreading.numberOfThreads.get()));
+    }
+
     static void rendreReglages() {
+        Config.Common.WorldGenerator.chunkGeneratorMode.setApiValue(null, NOM);
         Config.Common.WorldGenerator.generatorPlan.setApiValue(null, NOM);
         Config.Server.maxGenerationRequestDistance.setApiValue(null, NOM);
     }

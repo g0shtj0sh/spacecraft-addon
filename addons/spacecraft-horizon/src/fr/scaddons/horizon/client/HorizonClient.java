@@ -21,6 +21,7 @@ public final class HorizonClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ReglagesClient.charger();
+        ChangementsClient.initialiser();
         ClientPlayNetworking.registerGlobalReceiver(Paquets.FormeVaisseau.TYPE, (p, c) -> Lointains.forme(p));
         ClientPlayNetworking.registerGlobalReceiver(Paquets.Mouvements.TYPE, (p, c) -> Lointains.mouvements(p));
         ClientPlayNetworking.registerGlobalReceiver(Paquets.Retrait.TYPE, (p, c) -> Lointains.retrait(p));

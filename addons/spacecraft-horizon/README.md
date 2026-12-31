@@ -5,7 +5,7 @@
 Les vaisseaux restent visibles de très loin (jusqu'à 4 000 blocs), avec leur forme et leur peinture. Et ton vaisseau ne disparaît plus quand tu voles plus vite que l'arrivée du terrain.
 
 - **Côté** : client **et** serveur (les deux doivent l'avoir pour voir au loin).
-- **Dépend de** : Fabric API, Minecraft 26.2 et SpaceCraft : 0.4.0 ou 0.4.1 pour Horizon 1.0.5 et 1.0.7, 0.3.0 pour Horizon 1.0.3, 0.2.0 pour Horizon 1.0.2 et avant. Distant Horizons est facultatif, SpaceCraft Painter aussi (avec la 0.2.0 seulement : SpaceCraft a sa propre peinture depuis la 0.3.0).
+- **Dépend de** : Fabric API, Minecraft 26.2 et SpaceCraft : 0.4.0 ou 0.4.1 à partir de Horizon 1.0.5, 0.3.0 pour Horizon 1.0.3, 0.2.0 pour Horizon 1.0.2 et avant. Distant Horizons est facultatif, SpaceCraft Painter aussi (avec la 0.2.0 seulement : SpaceCraft a sa propre peinture depuis la 0.3.0).
 - **Launcher officiel de SpaceCraft** : il fournit déjà sa propre version de Horizon, la 1.0.2 adaptée à chaque version. Pour essayer celle-ci, **remplace** son fichier `sc-horizon…jar`, n'ajoute pas le nôtre à côté : c'est le même mod.
 - **Serveur officiel** : pas essayé. Son contrôle des mods (« SpaceCraft Garde ») peut refuser cette version, parce que le fichier n'est pas celui du launcher officiel. Pour y jouer, garde la version du launcher.
 - **Serveur sans Horizon** : les vaisseaux lointains ne s'affichent pas.
@@ -23,7 +23,28 @@ Avec Distant Horizons et sans shader, ses paysages recouvraient aussi un grand v
 Depuis la 1.0.3, un grand vaisseau reste entier à l'écran au lieu de perdre son avant ou son arrière : avec Distant Horizons, sans lui, et avec un shader comme BSL. Le serveur compte aussi la distance depuis la coque et non depuis le centre : il lui faut la 1.0.3 pour cette partie. Au-delà d'environ 250 blocs de long, SpaceCraft peut figer le vaisseau en vol ; Horizon n'y change rien.
 
 ## Terrain lointain, avec Distant Horizons
-Depuis la 1.0.5, si le serveur a aussi Distant Horizons (3.4.1 ou 3.5.0), Horizon lui fabrique le terrain au loin là où personne n'est encore allé, sur Terre et dans l'espace. Les joueurs ont seulement besoin de Distant Horizons. Rien n'est écrit dans le monde, et les constructions des joueurs ne sont pas remplacées. La Terre se remplit lentement, l'espace beaucoup plus vite, et la fabrication s'arrête seule quand le serveur est chargé.
+Depuis la 1.0.5, si le serveur a aussi Distant Horizons (3.4.1 ou 3.5.0), Horizon lui fabrique le terrain au loin là où personne n'est encore allé, sur Terre et dans l'espace. En solo aussi. Rien n'est écrit dans le monde, et les constructions des joueurs ne sont pas remplacées.
+
+**Depuis la 1.0.8, ce qui est miné se voit de loin.** Un astéroïde creusé à la foreuse, un cratère, une tour posée ou enlevée : le paysage lointain suit, sur Terre comme dans l'espace. Si le serveur n'a pas Distant Horizons, un changement fait loin de toi apparaît quand tu repasses à côté. Avec Distant Horizons sur le serveur, une grotte fermée ou une mine à une seule entrée peut paraître bouchée de loin.
+
+**Depuis la 1.0.8, le relief arrive vite.** Un relief simplifié s'affiche d'abord, puis les vrais détails le remplacent peu à peu. Dans un monde neuf en solo, tout était couvert jusqu'à 128 chunks en 3 minutes, contre 5 % avec la 1.0.7.
+
+**Ce que ça coûte.** Plus de paysage à l'écran, donc un peu moins d'images par seconde. Mesuré sur une RTX 5060 Ti, sans shader, avec 256 chunks de paysage :
+
+- presque aucun relief affiché : 311 images par seconde ;
+- relief complet, détails encore en fabrication : 265 ;
+- relief complet, fabrication arrêtée : 285.
+
+Pas mesuré avec 512 chunks une fois le relief complet, ni sur un PC plus modeste. Si ton jeu ralentit, baisse la distance de rendu de Distant Horizons.
+
+### Le réglage à vérifier
+Le relief rapide demande le réglage `generatorPlan` de Distant Horizons sur `SURFACE_THEN_CHUNKS`. C'est sa valeur d'origine : si tu n'y as jamais touché, il n'y a rien à faire. Certains modpacks le changent. Pour vérifier :
+
+1. Ferme le jeu, ou arrête le serveur.
+2. Ouvre `config/DistantHorizons.toml` avec le Bloc-notes.
+3. Cherche la ligne `generatorPlan` et mets `generatorPlan = "SURFACE_THEN_CHUNKS"`.
+
+En multijoueur, le serveur et le joueur doivent l'avoir tous les deux. Pour revenir à l'ancien fonctionnement, plus lent mais tout de suite détaillé : `"CHUNKS_ONLY"`. Le suivi des blocs minés marche avec les deux.
 
 ## Vie privée
 Depuis la 1.0.7, Horizon ne montre plus aucun joueur au loin : le serveur n'envoie plus ni leur position ni leur pseudo, quel que soit l'ancien réglage. Les joueurs s'affichent à la distance normale de Minecraft.

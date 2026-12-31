@@ -25,7 +25,7 @@ public final class ReglagesServeur {
     public boolean lointain = true;
     /** Durée moyenne des ticks (ms) au-dessus de laquelle la fabrication attend ; un tick dispose de 50 ms. */
     public int lointainSeuilMs = 30;
-    /** Sections de 4 x 4 chunks fabriquées à la fois (au plus le nombre de fils de Distant Horizons). */
+    /** Serveur dédié : fabrications à la fois (au plus le nombre de fils de Distant Horizons). En solo, ce nombre de fils s'applique. */
     public int lointainFils = 1;
     /** Distance maximale en chunks autour de chaque joueur (au plus celle réglée dans Distant Horizons). */
     public int lointainRayon = 512;

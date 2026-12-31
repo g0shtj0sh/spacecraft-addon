@@ -2,6 +2,6 @@
   "required": true,
   "package": "fr.scaddons.horizon.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["SuiviMixin"],
+  "mixins": ["DhDiffusionMixin", "DhEnvoiMixin", "DhFileMixin", "SuiviMixin", "TrancheMixin"],
   "injectors": { "defaultRequire": 0 }
 }

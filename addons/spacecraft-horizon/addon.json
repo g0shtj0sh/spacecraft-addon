@@ -26,6 +26,10 @@
     {
       "fichier": "4-espace.webp",
       "legende": "Dans l'espace, un X-wing à 600 blocs (image agrandie)"
+    },
+    {
+      "fichier": "5-asteroide-mine.webp",
+      "legende": "Le même astéroïde percé d'un tunnel, vu de loin : à gauche avec la 1.0.7, à droite avec la 1.0.8 (image agrandie)"
     }
   ],
   "minecraft": "26.2",

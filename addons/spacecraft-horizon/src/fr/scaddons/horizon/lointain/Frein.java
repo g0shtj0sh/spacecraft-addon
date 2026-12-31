@@ -30,6 +30,9 @@ final class Frein {
 
     private static final Object VERROU = new Object();
     private static final ArrayDeque<Tache> FILE = new ArrayDeque<>();
+    /** Relief grossier : servi à tour de rôle avec les chunks complets, sinon l'un ferait attendre l'autre. */
+    private static final ArrayDeque<Tache> FILE_GROSSIER = new ArrayDeque<>();
+    private static boolean tourGrossier;
     private static int enCours;
     /** Lance les tâches ; un fil neuf par monde, car Distant Horizons lui attache des références au niveau. */
     private static ExecutorService lanceur;
@@ -92,19 +95,19 @@ final class Frein {
 
     static int enAttente() {
         synchronized (VERROU) {
-            return FILE.size();
+            return FILE.size() + FILE_GROSSIER.size();
         }
     }
 
     /** Lance {@code travail} dès que possible. Le résultat est annulé si le monde ferme avant. */
-    static CompletableFuture<Void> demander(Object proprietaire, Supplier<CompletableFuture<Void>> travail) {
+    static CompletableFuture<Void> demander(Object proprietaire, boolean grossier, Supplier<CompletableFuture<Void>> travail) {
         CompletableFuture<Void> resultat = new CompletableFuture<>();
         synchronized (VERROU) {
             if (lanceur == null) {
                 resultat.completeExceptionally(new CancellationException("monde fermé"));
                 return resultat;
             }
-            FILE.add(new Tache(proprietaire, travail, resultat));
+            (grossier ? FILE_GROSSIER : FILE).add(new Tache(proprietaire, travail, resultat));
         }
         reveiller();
         return resultat;
@@ -114,18 +117,20 @@ final class Frein {
     static void annuler(Object proprietaire) {
         List<Tache> abandonnees = new ArrayList<>();
         synchronized (VERROU) {
-            FILE.removeIf(t -> {
-                boolean oui = proprietaire == null || t.proprietaire == proprietaire;
-                if (oui) abandonnees.add(t);
-                return oui;
-            });
+            for (ArrayDeque<Tache> file : List.of(FILE_GROSSIER, FILE)) {
+                file.removeIf(t -> {
+                    boolean oui = proprietaire == null || t.proprietaire == proprietaire;
+                    if (oui) abandonnees.add(t);
+                    return oui;
+                });
+            }
         }
         for (Tache t : abandonnees) t.resultat.completeExceptionally(new CancellationException("monde fermé"));
     }
 
     private static void reveiller() {
         synchronized (VERROU) {
-            if (lanceur == null || FILE.isEmpty()) return;
+            if (lanceur == null || FILE.isEmpty() && FILE_GROSSIER.isEmpty()) return;
             try {
                 lanceur.execute(Frein::pomper);
             } catch (RejectedExecutionException fermeture) {
@@ -145,8 +150,9 @@ final class Frein {
             ExecutorService mien;
             synchronized (VERROU) {
                 mien = lanceur;
-                if (mien == null || enCours >= ReglagesServeur.get().lointainFils) return;
-                t = FILE.poll();
+                if (mien == null || enCours >= Lointain.fils()) return;
+                tourGrossier = !tourGrossier;
+                t = (FILE.isEmpty() || tourGrossier && !FILE_GROSSIER.isEmpty() ? FILE_GROSSIER : FILE).poll();
                 if (t == null) return;
                 enCours++;
             }

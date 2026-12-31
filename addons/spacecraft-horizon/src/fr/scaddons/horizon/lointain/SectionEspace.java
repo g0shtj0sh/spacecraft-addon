@@ -1,5 +1,6 @@
 package fr.scaddons.horizon.lointain;
 
+import com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep;
 import com.seibel.distanthorizons.common.wrappers.chunk.ChunkWrapper;
 import com.seibel.distanthorizons.common.wrappers.world.ServerLevelWrapper;
 import com.seibel.distanthorizons.common.wrappers.worldGeneration.chunkFileHandling.ChunkCompoundTagParser;
@@ -40,6 +41,7 @@ final class SectionEspace {
     private final ServerLevel monde;
     private final ChunkGenerator generateur;
     private final Path regions;
+    private final ChampLointain champ;
 
     SectionEspace(ServerLevelWrapper niveau, IDhServerLevel niveauDh) {
         this.niveau = niveau;
@@ -47,9 +49,19 @@ final class SectionEspace {
         this.monde = niveau.getLevel();
         this.generateur = monde.getChunkSource().getGenerator();
         this.regions = niveau.getMcSaveFolder().toPath().resolveSibling("region");
+        this.champ = new ChampLointain(niveau);
     }
 
-    void remplir(FullDataSourceV2 section, int chunkX, int chunkZ) {
+    void remplir(FullDataSourceV2 section, int chunkX, int chunkZ, byte detail) {
+        if (detail > 0) {
+            champ.remplir(section, chunkX << 4, chunkZ << 4, detail, EDhApiWorldGenerationStep.SURFACE);
+            return;
+        }
+        // Presque tout l'espace est vide : rien à fabriquer s'il n'y a ni astéroïde ni chunk enregistré.
+        if (!enregistree(chunkX, chunkZ) && champ.vide(chunkX << 4, chunkZ << 4, COTE << 4)) {
+            champ.remplir(section, chunkX << 4, chunkZ << 4, detail, EDhApiWorldGenerationStep.LIGHT);
+            return;
+        }
         ArrayList<IChunkWrapper> chunks = new ArrayList<>(COTE * COTE);
         boolean relu = false;
         for (int x = chunkX; x < chunkX + COTE; x++) {
@@ -88,7 +100,7 @@ final class SectionEspace {
      */
     private ChunkWrapper lire(ChunkPos pos) {
         // Lire une région absente créerait son fichier.
-        if (!Files.exists(regions.resolve("r." + (pos.x() >> 5) + "." + (pos.z() >> 5) + ".mca"))) return null;
+        if (!enregistree(pos.x(), pos.z())) return null;
         CompoundTag tag = monde.getChunkSource().chunkMap.read(pos).join().orElse(null);
         if (tag == null || !ChunkStatus.byName(tag.getStringOr("Status", "minecraft:empty")).isOrAfter(ChunkStatus.NOISE)) return null;
         ChunkWrapper c = ChunkCompoundTagParser.createFromTag(monde, niveauDh, pos, tag);
@@ -103,6 +115,10 @@ final class SectionEspace {
             c.setIsDhSkyLightCorrect(true);
         }
         return c;
+    }
+
+    private boolean enregistree(int chunkX, int chunkZ) {
+        return Files.exists(regions.resolve("r." + (chunkX >> 5) + "." + (chunkZ >> 5) + ".mca"));
     }
 
     private ChunkWrapper fabriquer(ChunkPos pos, boolean blocs) {
