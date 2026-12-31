@@ -8,4 +8,5 @@ Astral est un addon conçu pour faciliter le pilotage et automatiser les manœuv
 
 | Version | Licence | Publiée le |
 |---|---|---|
+| [12](12/) | MIT | 2026-12-31 |
 | [11](11/) | MIT | 2026-12-30 |

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "fr.astral.clientmix",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "SteerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
