@@ -6,5 +6,12 @@
   "sc_smooth_ships.enabled": "Smooth ships",
   "sc_smooth_ships.enabled.tip": "Ships are drawn from the graphics card's memory instead of being rebuilt every frame. Same image, many more frames per second near big ships. With a shader pack, tested with BSL and Photon.",
   "sc_smooth_ships.any_shader_pack": "Every shader pack",
-  "sc_smooth_ships.any_shader_pack.tip": "Use it with every shader pack. Image compared with the original under BSL and Photon only; turn it off to keep just those two if ships look wrong with another one."
+  "sc_smooth_ships.any_shader_pack.tip": "Use it with every shader pack. Image compared with the original under BSL and Photon only; turn it off to keep just those two if ships look wrong with another one.",
+  "sc_smooth_ships.stopped.game": "Smooth ships stopped: SpaceCraft draws its ships itself, nothing is lost. To try again, turn Smooth ships off and on.",
+  "sc_smooth_ships.stopped.pack": "Smooth ships stopped with %s only: SpaceCraft draws its ships itself, nothing is lost. To try again, turn Smooth ships off and on.",
+  "sc_smooth_ships.stopped.packs": "Smooth ships stopped with shader packs: SpaceCraft draws its ships itself, nothing is lost. To try again, turn Smooth ships off and on.",
+  "sc_smooth_ships.report": "Why?",
+  "sc_smooth_ships.report.tip": "Show a short report about this computer and the mod",
+  "sc_smooth_ships.report.copy": "Copy this report",
+  "sc_smooth_ships.report.copy.tip": "Graphics card, driver, versions and state of the mod. Nothing personal."
 }

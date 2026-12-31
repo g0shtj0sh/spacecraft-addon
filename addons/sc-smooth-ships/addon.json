@@ -1,7 +1,7 @@
 {
   "slug": "sc-smooth-ships",
-  "nom": "SC Smooth Ships",
-  "jar": "sc-smooth-ships",
+  "nom": "SC Smooth Render",
+  "jar": "sc-smooth-render",
   "categorie": "Interface",
   "cote": "client",
   "resume": "Plus d'images par seconde près des gros vaisseaux, avec la même image : ils sont gardés dans la carte graphique. Essayé sans shader, avec BSL et avec Photon.",
@@ -13,7 +13,7 @@
   "captures": [
     {
       "fichier": "1-six-vaisseaux.webp",
-      "legende": "Six Caterpillar de 15 709 blocs, en 1440p sans shader : 4 images par seconde sans le mod, 80 avec, sur notre PC"
+      "legende": "Six Caterpillar de 15 709 blocs, en 1440p sans shader : 4 images par seconde sans le mod, 80 avec, sur notre PC (version 0.1.1)"
     },
     {
       "fichier": "2-soute-sans-avec.webp",

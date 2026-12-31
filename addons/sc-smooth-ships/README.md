@@ -1,11 +1,11 @@
-# SC Smooth Ships
+# SC Smooth Render
 
 *Addon non officiel pour SpaceCraft. English below.*
 
-SC Smooth Ships garde les vaisseaux dans la carte graphique au lieu de les recalculer à chaque image. **Près d'un gros vaisseau, à bord ou devant, tu gagnes beaucoup d'images par seconde**, et l'image reste la même.
+SC Smooth Render (anciennement SC Smooth Ships) garde les vaisseaux dans la carte graphique au lieu de les recalculer à chaque image. **Près d'un gros vaisseau, à bord ou devant, tu gagnes beaucoup d'images par seconde**, et l'image reste la même.
 
 ## Ce que ça change
-Sur un seul PC : RTX 5060 Ti 16 Go, i5-12400F, 32 Go, écran 1440p, SpaceCraft 0.4.1, seul en local, avec Distant Horizons et les mods de notre pack. Vaisseau : un Caterpillar de 15 709 blocs, sauf les deux dernières lignes. Images par seconde, sans shader :
+Sur un seul PC : RTX 5060 Ti 16 Go, i5-12400F, 32 Go, écran 1440p, SpaceCraft 0.4.1, seul en local, avec Distant Horizons et les mods de notre pack. Vaisseau : un Caterpillar de 15 709 blocs, sauf les deux dernières lignes. Images par seconde, sans shader, mesurées avec la version 0.1.1 du mod :
 
 | Scène | Sans | Avec |
 |---|---|---|
@@ -17,6 +17,10 @@ Sur un seul PC : RTX 5060 Ti 16 Go, i5-12400F, 32 Go, écran 1440p, SpaceCraft 0
 | 6 vaisseaux, dans la soute | 6 | 93 |
 | 1 X-wing, bien plus petit | 122 | 190 |
 | 5 X-wing | 51 | 167 |
+
+Avec la version 0.3.0, dans une autre partie, 1 Caterpillar vu de dehors : 20 sans le mod, 193 à 240 avec.
+
+Avec un seul petit vaisseau, le gain change d'une partie à l'autre : si le jeu tourne déjà vers 180 images par seconde, il peut être nul.
 
 Avec un shader, même PC et mêmes mods, dans une autre partie, version 0.2.0 du mod :
 
@@ -34,9 +38,23 @@ Avec six Caterpillar dehors et le mod : 23 images par seconde sous BSL, 30 sous 
 Chez toi les chiffres seront différents. Avec un petit vaisseau, ou loin des vaisseaux, le gain est plus faible ou nul.
 
 ## Installation
-Mets le .jar dans ton dossier `mods`, avec Fabric API et SpaceCraft 0.4.1. **Chez le joueur seulement** : rien à installer sur le serveur.
+Mets le .jar dans ton dossier `mods`, avec Fabric API et SpaceCraft 0.4.1. **Chez le joueur seulement** : rien à installer sur le serveur. Si tu avais SC Smooth Ships, retire son ancien .jar : c'est le même mod.
 
 Il marche tout seul. Pour le couper ou le rallumer : options vidéo de Sodium, page « Vaisseaux », ou une touche à choisir dans les options, catégorie SpaceCraft.
+
+## Quelles cartes graphiques ?
+Depuis la 0.3.0, le mod est pensé pour toutes les cartes : NVIDIA, AMD, Intel et Mac. Au premier vaisseau, il dessine une petite image cachée et la compare à celle du jeu. Si elle est différente, il se retire et rien n'est perdu. S'il n'arrive pas à relire cette image après plusieurs essais, il continue sans ce contrôle.
+
+| Matériel | Où on en est |
+|---|---|
+| NVIDIA, OpenGL (réglage normal du jeu) | essayé en jeu, sans shader et avec |
+| NVIDIA, Vulkan | essayé en jeu sans shader, sans Distant Horizons ni SC Horizon |
+| Mac | seulement simulé sur un PC NVIDIA, jamais sur un vrai Mac. Le shader Photon ne s'est pas chargé dans cette simulation |
+| AMD, Intel | pas essayé sur une vraie carte |
+
+Avec Vulkan, Distant Horizons et Iris installés ensemble ferment le jeu, avec ou sans ce mod : garde OpenGL si tu as les deux.
+
+Un souci sur ta carte ? Tape `/smoothrender` dans le chat et copie le rapport dans les commentaires : carte, pilote et versions, rien de personnel.
 
 ## À savoir
 - **Avec un shader** : le mod est allumé avec tous les shaders. Essayé avec BSL et Photon, pour la vue et pour les ombres. Bliss marche aussi (version 0.2.1). Body Camera : regardé seulement à l'œil. Les autres n'ont pas été essayés.
@@ -46,10 +64,10 @@ Il marche tout seul. Pour le couper ou le rallumer : options vidéo de Sodium, p
 - **Les vitres des vaisseaux** sont toujours dessinées par SpaceCraft : pas de gain sur elles.
 - Il utilise de la mémoire de la carte graphique : 53 Mo pour un gros vaisseau et 317 Mo pour six sans shader, 98 Mo pour un et 589 Mo pour six avec un shader.
 - Au premier regard sur plusieurs gros vaisseaux, une image peut durer un tiers de seconde.
-- Si SpaceCraft change sa façon de dessiner les vaisseaux, ou en cas d'erreur, le mod se coupe seul jusqu'au redémarrage du jeu.
+- Si SpaceCraft change sa façon de dessiner les vaisseaux, si l'image n'est pas bonne sur ta carte ou en cas d'erreur, le mod se retire seul et SpaceCraft reprend le dessin. Une ligne te le dit dans le chat. Avec un shader en panne, il ne se retire que pour ce shader. Pour réessayer : décoche puis recoche « Vaisseaux fluides ».
 - Essayé en local, et sur un serveur avec un seul joueur : l'image est la même avec et sans le mod.
 - Essayé avec BSL v10.1.10 et Photon v1.4, changés en pleine partie : le mod reprend en une à deux secondes. L'image est la même, aux scintillements du shader près.
-- Essayé à deux joueurs sur un serveur, avec deux jeux ouverts sur le même PC : l'image est la même. Pas encore essayé sur une carte AMD ou Intel.
+- Essayé à deux joueurs sur un serveur, avec deux jeux ouverts sur le même PC : l'image est la même.
 
 **Lien avec SpaceCraft** : le mod appelle la fonction de SpaceCraft qui écrit les blocs d'un vaisseau et lit une de ses valeurs internes, l'ombrage des faces. Pour garder la même image, il applique la même règle de lumière, réécrite par nous. Il ne contient aucune copie du code de SpaceCraft.
 
@@ -63,10 +81,10 @@ Merci à Oxilac pour SpaceCraft. Code ouvert, licence MIT.
 
 *Unofficial addon for SpaceCraft.*
 
-SC Smooth Ships keeps ships in the graphics card instead of rebuilding them every frame. **Near a big ship, on board or in front of it, you get many more frames per second**, and the picture stays the same.
+SC Smooth Render (formerly SC Smooth Ships) keeps ships in the graphics card instead of rebuilding them every frame. **Near a big ship, on board or in front of it, you get many more frames per second**, and the picture stays the same.
 
 ## What it changes
-On a single PC: RTX 5060 Ti 16 GB, i5-12400F, 32 GB, 1440p screen, SpaceCraft 0.4.1, single player, with Distant Horizons and the mods of our pack. Ship: a Caterpillar of 15,709 blocks, except in the last two rows. Frames per second, no shader:
+On a single PC: RTX 5060 Ti 16 GB, i5-12400F, 32 GB, 1440p screen, SpaceCraft 0.4.1, single player, with Distant Horizons and the mods of our pack. Ship: a Caterpillar of 15,709 blocks, except in the last two rows. Frames per second, no shader, measured with version 0.1.1 of the mod:
 
 | Scene | Without | With |
 |---|---|---|
@@ -78,6 +96,10 @@ On a single PC: RTX 5060 Ti 16 GB, i5-12400F, 32 GB, 1440p screen, SpaceCraft 0.
 | 6 ships, in the cargo bay | 6 | 93 |
 | 1 X-wing, much smaller | 122 | 190 |
 | 5 X-wings | 51 | 167 |
+
+With version 0.3.0, in another session, 1 Caterpillar seen from outside: 20 without the mod, 193 to 240 with it.
+
+With a single small ship, the gain varies from one session to the next: if the game already runs at around 180 frames per second, there may be none.
 
 With a shader, same PC and same mods, in another session, version 0.2.0 of the mod:
 
@@ -95,9 +117,23 @@ With six Caterpillars outside and the mod: 23 frames per second with BSL, 30 wit
 Your numbers will differ. With a small ship, or far from any ship, the gain is smaller or zero.
 
 ## Installation
-Put the .jar in your `mods` folder, with Fabric API and SpaceCraft 0.4.1. **Client only**: nothing to install on the server.
+Put the .jar in your `mods` folder, with Fabric API and SpaceCraft 0.4.1. **Client only**: nothing to install on the server. If you had SC Smooth Ships, remove its old .jar: it is the same mod.
 
 It works on its own. To turn it off or on: Sodium video settings, "Ships" page, or a key of your choice in the controls, SpaceCraft category.
+
+## Which graphics cards?
+Since 0.3.0, the mod is designed with every graphics card in mind: NVIDIA, AMD, Intel and Mac. At the first ship, it draws a small hidden picture and compares it with the game's own. If they differ, it steps aside and nothing is lost. If it cannot read that picture back after several tries, it carries on without this check.
+
+| Hardware | Where we are |
+|---|---|
+| NVIDIA, OpenGL (the game's normal setting) | tested in game, without and with shaders |
+| NVIDIA, Vulkan | tested in game without shaders, without Distant Horizons or SC Horizon |
+| Mac | only simulated on an NVIDIA PC, never on a real Mac. The Photon shader did not load in that simulation |
+| AMD, Intel | not tested on a real card |
+
+With Vulkan, Distant Horizons and Iris installed together close the game, with or without this mod: keep OpenGL if you have both.
+
+A problem on your card? Type `/smoothrender` in the chat and paste the report in the comments: card, driver and versions, nothing personal.
 
 ## Good to know
 - **With a shader**: the mod is on with every shader. Tested with BSL and Photon, for the view and for the shadows. Bliss works too (version 0.2.1). Body Camera was only checked by eye. The others have not been tested.
@@ -107,10 +143,10 @@ It works on its own. To turn it off or on: Sodium video settings, "Ships" page, 
 - **Ship windows** are still drawn by SpaceCraft: no gain on them.
 - It uses graphics card memory: 53 MB for one big ship and 317 MB for six without a shader, 98 MB for one and 589 MB for six with a shader.
 - The first time several big ships come into view, one frame can take a third of a second.
-- If SpaceCraft changes the way it draws ships, or if something goes wrong, the mod turns itself off until the game restarts.
+- If SpaceCraft changes the way it draws ships, if the picture is not right on your graphics card, or if something goes wrong, the mod steps aside by itself and SpaceCraft draws the ships again. One line in the chat tells you. If only one shader fails, it steps aside for that shader only. To try again: untick then tick "Smooth ships".
 - Tested in single player, and on a server with one player: the picture is the same with and without the mod.
 - Tested with BSL v10.1.10 and Photon v1.4, switched while playing: the mod resumes within one or two seconds. The picture is the same, apart from the shader's own flicker.
-- Tested with two players on a server, with two games open on the same PC: the picture is the same. Not tested yet on an AMD or Intel graphics card.
+- Tested with two players on a server, with two games open on the same PC: the picture is the same.
 
 **Link with SpaceCraft**: the mod calls the SpaceCraft function that writes the blocks of a ship and reads one of its internal values, face shading. To keep the same picture, it applies the same lighting rule, rewritten by us. It contains no copy of SpaceCraft code.
 
@@ -125,4 +161,4 @@ Pas de Gradle : `build.sh` appelle directement `javac`. Il faut Java 25, `zip`, 
 - Sodium 0.9.2 et Iris 1.11.4 pour Minecraft 26.2 : https://modrinth.com
 - SpaceCraft 0.4.1 : copie son jar depuis ton dossier `mods`.
 
-Puis `bash build.sh`, qui crée `sc-smooth-ships-0.2.2.jar`.
+Puis `bash build.sh`, qui crée `sc-smooth-render-0.3.0.jar`.

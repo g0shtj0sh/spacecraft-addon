@@ -11,6 +11,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
+import java.util.List;
 import org.lwjgl.system.MemoryUtil;
 
 /**
@@ -21,6 +22,7 @@ import org.lwjgl.system.MemoryUtil;
 final class Disposition {
 	private final int couleur, lumiere, fixe;
 	private final VertexFormat format;
+	private final VertexFormat[] liaisons;
 	/** Dessins du jeu et les nôtres, même programme du pack : [plein, découpé]. */
 	private final RenderPipeline[] duJeu = {RenderPipelines.SOLID_BLOCK, RenderPipelines.CUTOUT_BLOCK}, aNous;
 
@@ -32,7 +34,7 @@ final class Disposition {
 		couleur = c.offset();
 		lumiere = l.offset();
 		fixe = f.getVertexSize() - 8;
-		VertexFormat[] liaisons = {
+		liaisons = new VertexFormat[] {
 			morceau(0, couleur, fixe), morceau(couleur, couleur + 4, 4), morceau(couleur + 4, lumiere, fixe),
 			morceau(lumiere, lumiere + 4, 4), morceau(lumiere + 4, f.getVertexSize(), fixe)};
 		aNous = new RenderPipeline[] {programme("pack_solid", liaisons, false), programme("pack_cutout", liaisons, true)};
@@ -65,6 +67,12 @@ final class Disposition {
 	boolean pret(boolean decoupe) { return Packs.memeProgramme(duJeu[decoupe ? 1 : 0], aNous[decoupe ? 1 : 0]); }
 
 	RenderPipeline programme(boolean decoupe) { return aNous[decoupe ? 1 : 0]; }
+
+	VertexFormat format() { return format; }
+
+	VertexFormat[] liaisons() { return liaisons; }
+
+	List<String> attributs() { return format.getElements().stream().map(VertexFormatElement::name).toList(); }
 
 	int fixe() { return fixe; }
 

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "sc_smooth_ships",
-  "version": "0.2.2",
-  "name": "SC Smooth Ships",
-  "description": "Keeps SpaceCraft ships in the graphics card instead of rebuilding them every frame. Client only.",
+  "version": "0.3.0",
+  "name": "SC Smooth Render",
+  "description": "Keeps SpaceCraft ships in the graphics card instead of rebuilding them every frame. Client only. Formerly SC Smooth Ships.",
   "authors": ["g0shtj0sh"],
   "icon": "assets/sc_smooth_ships/icon.png",
   "license": "MIT",

@@ -1,5 +1,6 @@
 package fr.scaddons.smoothships;
 
+import com.mojang.blaze3d.GpuOutOfMemoryException;
 import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
@@ -43,9 +44,11 @@ import org.joml.Matrix4f;
  * caméra et tout ce qu'on ne reconnaît pas restent au rendu d'origine.
  */
 public final class Dessin {
-	private static final int RANGS = 128, TAILLE = 64 + 16 + RANGS * 4;
+	static final int RANGS = 128;
+	private static final int TAILLE = 64 + 16 + RANGS * 4;
 	private static final boolean JOURNAL = Boolean.getBoolean("sc_smooth_ships.journal");
-	private static final RenderPipeline PLEIN = programme("solid", false), DECOUPE = programme("cutout", true);
+	static final RenderPipeline PLEIN = programme("solid", false);
+	private static final RenderPipeline DECOUPE = programme("cutout", true);
 
 	/** Ce qui change d'une image à l'autre pour un vaisseau. Les ombrages sont comparés par référence : une copie par vaisseau. */
 	private record Etat(Matrix4f pose, int lumiere, float[] ombrages) implements DynamicUniformStorage.DynamicUniform {
@@ -88,11 +91,16 @@ public final class Dessin {
 	private static float[] ombrages = new float[0];
 	private static ClientLevel monde;
 	private static boolean panne, pannePack, essaye;
+	/** Pourquoi nous nous sommes retirés, par façon de dessiner : "game", le nom d'un pack de shaders, ou PACKS pour tous. */
+	private static final Map<String, String> raisons = new HashMap<>();
+	private static final String JEU = "game", PACKS = "every shader pack";
 	private static Disposition disposition;
 	/** Ce qui dessinait à l'image d'avant : "" (rien), "game" ou le nom du pack de shaders. */
-	private static String etait = "game";
+	private static String etait = JEU;
 	private static int images, faces;
-	private static long temps, depuis;
+	private static long temps, tempsImage, depuis;
+	/** Faces dessinées par nous, et toutes celles que SpaceCraft a présentées, sur cette image. */
+	private static int facesImage, facesVues;
 
 	private Dessin() {}
 
@@ -120,15 +128,18 @@ public final class Dessin {
 
 	/** Vrai si ce maillage sera dessiné par nous ; faux, SpaceCraft l'écrit comme d'habitude. */
 	public static boolean prendre(ShipLayerMesh maillage, Matrix4f p, VertexConsumer tampon, int lumiere, float[] o) {
-		if (Capture.vers != null || panne || !Reglages.actif || attendu == null || tampon != attendu) return false;
+		if (Capture.vers != null || !Reglages.actif || attendu == null || tampon != attendu) return false;
+		facesVues += maillage.quadCount();
+		if (Balance.coupe()) return false;
 		boolean pack = Packs.actif();
-		if (pack && pannePack) return false;
+		if (pack ? pannePack : panne) return false;
 		if (maillage.quadCount() == 0) return true;
 		long debut = System.nanoTime();
 		try {
 			Disposition d = pack ? disposition() : null;
 			if (pack && d == null) return false;
 			if (!pack && !essaye) essayer();
+			if (!(pack ? Temoin.PACK : Temoin.JEU).bon()) return false;
 			// Copies : SpaceCraft réutilise ses objets d'une image à l'autre. Une par vaisseau, partagée par toutes ses sections.
 			if (!pose.equals(p)) pose = new Matrix4f(p);
 			if (!Arrays.equals(ombrages, o)) ombrages = o.clone();
@@ -149,11 +160,14 @@ public final class Dessin {
 			}
 			l.pieces.add(new Piece(t, rang, pose));
 			return true;
-		} catch (RuntimeException | LinkageError | OutOfMemoryError e) {
+		} catch (GpuOutOfMemoryException | OutOfMemoryError e) {
+			if (!Memoire.refuser()) tomber(e, pack);
+			return false;
+		} catch (RuntimeException | LinkageError e) {
 			tomber(e, pack);
 			return false;
 		} finally {
-			temps += System.nanoTime() - debut;
+			tempsImage += System.nanoTime() - debut;
 		}
 	}
 
@@ -168,17 +182,44 @@ public final class Dessin {
 	/** Le rangement des sommets sous ce pack, ou null si ce dessin-là doit rester à SpaceCraft. */
 	private static Disposition disposition() {
 		if (!Packs.accepte()) return null;
+		if (SmoothShips.essai("pack")) throw new IllegalStateException("test failure");
 		VertexFormat f = type.pipeline().getVertexFormatBinding(0);
 		if (f == null || f.equals(DefaultVertexFormat.BLOCK)) return null; // hors du monde (menus), Iris n'est pas dans le dessin
 		if (disposition == null || !disposition.pour(f)) disposition = new Disposition(f);
 		return disposition.pret(programme == DECOUPE) ? disposition : null;
 	}
 
-	/** Une panne sous un pack de shaders ne coupe que cette partie. */
-	private static void tomber(Throwable e, boolean pack) {
-		if (pack) pannePack = true;
-		else panne = true;
-		SmoothShips.LOG.error("Ships go back to SpaceCraft's own rendering{} until the game restarts", pack ? " with shader packs" : "", e);
+	/** Une panne sous un pack de shaders ne coupe que ce pack ; les autres et le jeu sans shader continuent. */
+	private static void tomber(Throwable e, boolean pack) { tomber(e, pack ? Packs.nom() : JEU); }
+
+	private static void tomber(Throwable e, String ou) {
+		if (ou.equals(JEU)) panne = true;
+		else pannePack = true;
+		if (raisons.putIfAbsent(ou, String.valueOf(e.getMessage() == null ? e : e.getMessage())) != null) return;
+		SmoothShips.LOG.error("Ships go back to SpaceCraft's own rendering ({}). Turning Smooth ships off and on tries again", ou, e);
+		Rapport.prevenir(ou.equals(JEU) ? "game" : ou.equals(PACKS) ? "packs" : "pack", ou);
+	}
+
+	/** Le mod vient d'être éteint : au rallumage, tout est essayé de nouveau. */
+	private static void oublier() {
+		if (raisons.isEmpty()) return;
+		raisons.clear();
+		panne = pannePack = essaye = false;
+		Temoin.JEU.refaire();
+		Temoin.PACK.refaire();
+		Memoire.reessayer();
+		Balance.reessayer();
+		Voie.refaire();
+	}
+
+	static Map<String, String> raisons() { return raisons; }
+
+	static String etait() { return etait; }
+
+	/** Ces poses sous cette lumière, écrites comme pour un vaisseau. */
+	static GpuBufferSlice[] etats(Matrix4f[] poses, int lumiere, float[] ombrages) {
+		if (etats == null) etats = new DynamicUniformStorage<>("Smooth ships", TAILLE, 64);
+		return etats.writeUniforms(Arrays.stream(poses).map(p -> new Etat(p, lumiere, ombrages)).toArray(Etat[]::new));
 	}
 
 	public static void executer(StagedVertexBuffer.Draw d) {
@@ -191,7 +232,7 @@ public final class Dessin {
 		} catch (RuntimeException | LinkageError e) {
 			tomber(e, l.pack != null);
 		}
-		temps += System.nanoTime() - debut;
+		tempsImage += System.nanoTime() - debut;
 	}
 
 	private static void dessiner(Lot l) {
@@ -206,7 +247,7 @@ public final class Dessin {
 				if (p.etat != etat) r.setUniform("Ship", tranches[etat = p.etat]);
 				r.setVertexBuffer(0, p.tampon.carte().slice());
 				r.drawIndexed(p.tampon.quads * 6, 1, 0, 0, 0);
-				faces += p.tampon.quads;
+				facesImage += p.tampon.quads;
 			}
 		}
 	}
@@ -228,7 +269,7 @@ public final class Dessin {
 					l.pack.lier(r, p.tampon.carte(), p.tampon.habit.couleurs, p.tampon.habit.lumieres);
 					r.drawIndexed(p.tampon.quads * 6, 1, 0, 0, 0);
 					p.tampon.habit.engage = false;
-					faces += p.tampon.quads;
+					facesImage += p.tampon.quads;
 				}
 			} finally {
 				RenderSystem.getModelViewStack().popMatrix();
@@ -252,6 +293,8 @@ public final class Dessin {
 		return r;
 	}
 
+	private static long recritsAvant;
+
 	public static void finImage() {
 		for (Lot l : lots.values()) if (l.pack != null) for (Piece p : l.pieces) p.tampon.habit.engage = false;
 		lots.clear();
@@ -259,13 +302,25 @@ public final class Dessin {
 		dessin = null;
 		type = null;
 		if (etats != null) etats.endFrame();
-		String qui = !Reglages.actif || panne ? "" : !Packs.actif() ? "game" : pannePack || !Packs.accepte() ? "" : Packs.nom();
+		if (!Reglages.actif) oublier();
 		ClientLevel ici = Minecraft.getInstance().level;
+		boolean pack = Packs.actif();
+		if (pack) pannePack = raisons.containsKey(PACKS) || raisons.containsKey(Packs.nom());
+		String qui = !Reglages.actif || (pack ? pannePack || !Packs.accepte() : panne) ? "" : pack ? Packs.nom() : JEU;
 		Memoire.finImage(!qui.equals(etait) || ici != monde); // autre shader, autre monde ou retour au menu : rien de l'ancien ne resservira
-		Loin.finImage(qui);
+		Loin.finImage(Balance.coupe() ? "" : qui); // pendant la comparaison, Horizon reprend ses vaisseaux
+		RuntimeException lent = Balance.finImage(qui, ici, tempsImage, facesVues);
+		if (lent != null) tomber(lent, qui);
+		Voie.finImage(qui, Habit.recrits - recritsAvant);
+		if (ici != null) Packs.sansPack(() -> Temoin.finImage(disposition, e -> tomber(e, JEU), e -> tomber(e, PACKS)));
+		Rapport.finImage();
+		temps += tempsImage;
+		faces += facesImage;
+		tempsImage = facesImage = facesVues = 0;
 		monde = ici;
 		etait = qui;
 		if (JOURNAL) journal();
+		recritsAvant = Habit.recrits;
 	}
 
 	private static void journal() {

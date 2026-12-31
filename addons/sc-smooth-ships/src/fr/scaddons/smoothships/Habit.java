@@ -1,8 +1,11 @@
 package fr.scaddons.smoothships;
 
 import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.blaze3d.systems.CommandEncoder;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.spacecraft.client.render.ship.ShipLayerMesh;
+import java.nio.ByteBuffer;
 import java.util.Arrays;
 import net.minecraft.util.ARGB;
 import org.lwjgl.system.MemoryUtil;
@@ -56,8 +59,16 @@ final class Habit {
 		long t = MemoryUtil.nmemAllocChecked(poids * 2L);
 		try {
 			cuire(maillage, ordre, lumiere, ombrages, t, t + poids);
+			Memoire.peutEtreRefuser(2);
 			couleurs = RenderSystem.getDevice().createBuffer(() -> "Ship colours", USAGE, MemoryUtil.memByteBuffer(t, poids));
-			lumieres = RenderSystem.getDevice().createBuffer(() -> "Ship light", USAGE, MemoryUtil.memByteBuffer(t + poids, poids));
+			GpuBuffer l = null;
+			try {
+				Memoire.peutEtreRefuser(3);
+				l = RenderSystem.getDevice().createBuffer(() -> "Ship light", USAGE, MemoryUtil.memByteBuffer(t + poids, poids));
+			} finally {
+				if (l == null) couleurs.close();
+			}
+			lumieres = l;
 		} finally {
 			MemoryUtil.nmemFree(t);
 		}
@@ -152,9 +163,17 @@ final class Habit {
 			MemoryUtil.memPutInt(t, Math.max(cuites[s] & 65535, bloc) | (cuites[s] >>> 16) * ciel / 15 << 16);
 	}
 
+	/** La carte peut encore lire ce tampon pour l'image d'avant : le pilote copie ou attend, à son choix ; {@link Voie} garde la façon la plus rapide. */
 	private static void envoyer(GpuBuffer vers, long t, int de, int a) {
 		recrits += (a - de) * 4L;
-		RenderSystem.getDevice().createCommandEncoder().writeToBuffer(vers.slice(de * 16L, (a - de) * 16L), MemoryUtil.memByteBuffer(t + de * 16L, (a - de) * 16));
+		CommandEncoder e = RenderSystem.getDevice().createCommandEncoder();
+		GpuBufferSlice place = vers.slice(de * 16L, (a - de) * 16L);
+		ByteBuffer donnees = MemoryUtil.memByteBuffer(t + de * 16L, (a - de) * 16);
+		if (Voie.parCopie()) e.copyToBuffer(e.transientMemory().uploadStaging(donnees, 4, GpuBuffer.USAGE_COPY_SRC), place);
+		else {
+			Voie.peutEtreAttendre();
+			e.writeToBuffer(place, donnees);
+		}
 	}
 
 	long octets() { return couleurs.size() + lumieres.size(); }

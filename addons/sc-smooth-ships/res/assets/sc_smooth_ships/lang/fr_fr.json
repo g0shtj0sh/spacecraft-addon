@@ -6,5 +6,12 @@
   "sc_smooth_ships.enabled": "Vaisseaux fluides",
   "sc_smooth_ships.enabled.tip": "Les vaisseaux sont dessinés depuis la mémoire de la carte graphique au lieu d'être recalculés à chaque image. Même image, bien plus d'images par seconde près des gros vaisseaux. Avec un shader, essayé sous BSL et Photon.",
   "sc_smooth_ships.any_shader_pack": "Tous les shaders",
-  "sc_smooth_ships.any_shader_pack.tip": "S'en servir avec tous les shaders. Image comparée à celle d'origine sous BSL et Photon seulement ; décoche pour ne garder que ces deux-là si les vaisseaux s'affichent mal avec un autre."
+  "sc_smooth_ships.any_shader_pack.tip": "S'en servir avec tous les shaders. Image comparée à celle d'origine sous BSL et Photon seulement ; décoche pour ne garder que ces deux-là si les vaisseaux s'affichent mal avec un autre.",
+  "sc_smooth_ships.stopped.game": "Vaisseaux fluides arrêtés : SpaceCraft dessine lui-même ses vaisseaux, rien n'est perdu. Pour réessayer, éteins puis rallume Vaisseaux fluides.",
+  "sc_smooth_ships.stopped.pack": "Vaisseaux fluides arrêtés avec %s seulement : SpaceCraft dessine lui-même ses vaisseaux, rien n'est perdu. Pour réessayer, éteins puis rallume Vaisseaux fluides.",
+  "sc_smooth_ships.stopped.packs": "Vaisseaux fluides arrêtés avec les shaders : SpaceCraft dessine lui-même ses vaisseaux, rien n'est perdu. Pour réessayer, éteins puis rallume Vaisseaux fluides.",
+  "sc_smooth_ships.report": "Pourquoi ?",
+  "sc_smooth_ships.report.tip": "Afficher un court rapport sur cet ordinateur et le mod",
+  "sc_smooth_ships.report.copy": "Copier ce rapport",
+  "sc_smooth_ships.report.copy.tip": "Carte graphique, pilote, versions et état du mod. Rien de personnel."
 }

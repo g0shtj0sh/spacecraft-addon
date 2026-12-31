@@ -15,9 +15,15 @@ public final class SmoothShips implements ClientModInitializer {
 	public static final String ID = "sc_smooth_ships";
 	public static final Logger LOG = LoggerFactory.getLogger(ID);
 
+	/** Panne demandée exprès par le banc d'essai (-Dsc_smooth_ships.test=...) ; vide chez les joueurs. */
+	private static String essai = System.getProperty("sc_smooth_ships.test", "");
+
+	static boolean essai(String nom) { return !essai.isEmpty() && essai.equals(nom); }
+
 	@Override
 	public void onInitializeClient() {
 		Reglages.lire();
+		Rapport.enregistrer();
 		// Sans touche au départ : le joueur en choisit une s'il en veut une.
 		KeyMapping bascule = KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + ".toggle",
 			InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), ModKeyMappings.CATEGORY));
